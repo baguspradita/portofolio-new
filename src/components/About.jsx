@@ -1,13 +1,28 @@
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { Card, CardContent } from "@/components/ui/card";
-import { Separator } from "@/components/ui/separator";
-import { Calendar, FolderGit2, Cpu, Users } from "lucide-react";
+import { Server, Monitor, GraduationCap, Lightbulb } from "lucide-react";
 
-const stats = [
-  { label: "Years Experience", value: "2+", icon: Calendar },
-  { label: "Projects Completed", value: "15+", icon: FolderGit2 },
-  { label: "Technologies", value: "10+", icon: Cpu },
-  { label: "Happy Clients", value: "8+", icon: Users },
+const focusAreas = [
+  {
+    title: "Backend Development",
+    description: "Membangun API, database, dan logika server",
+    icon: Server,
+  },
+  {
+    title: "Frontend Development",
+    description: "Membuat antarmuka web yang responsif dan intuitif",
+    icon: Monitor,
+  },
+  {
+    title: "Computer Science",
+    description: "Mahasiswa Informatika Semester 6",
+    icon: GraduationCap,
+  },
+  {
+    title: "Continuous Learning",
+    description: "Selalu eksplorasi teknologi dan best practice baru",
+    icon: Lightbulb,
+  },
 ];
 
 export default function About() {
@@ -21,7 +36,7 @@ export default function About() {
                 About Me
               </p>
               <h2 className="text-3xl md:text-4xl font-bold tracking-tight mt-2">
-                Building things for the web
+                Backend & Frontend Developer
               </h2>
             </ScrollReveal>
 
@@ -35,21 +50,23 @@ export default function About() {
                 </p>
               </div>
             </ScrollReveal>
-
-           
           </div>
 
           <ScrollReveal
             direction="right"
             delay={0.15}
-            className="lg:col-span-2 grid grid-cols-2 gap-3"
+            className="lg:col-span-2 grid grid-cols-1 gap-3"
           >
-            {stats.map((stat) => (
-              <Card key={stat.label} className="border-dashed">
-                <CardContent className="p-5">
-                  <stat.icon className="h-4 w-4 text-muted-foreground mb-3" />
-                  <p className="text-2xl font-bold tracking-tight">{stat.value}</p>
-                  <p className="text-xs text-muted-foreground mt-1">{stat.label}</p>
+            {focusAreas.map((area) => (
+              <Card key={area.title} className="border-dashed hover:border-primary/30 transition-colors">
+                <CardContent className="p-4 flex items-start gap-3">
+                  <div className="p-2 rounded-md bg-primary/10 shrink-0">
+                    <area.icon className="h-4 w-4 text-primary" />
+                  </div>
+                  <div>
+                    <p className="text-sm font-semibold">{area.title}</p>
+                    <p className="text-xs text-muted-foreground mt-0.5">{area.description}</p>
+                  </div>
                 </CardContent>
               </Card>
             ))}

@@ -43,30 +43,6 @@ const projects = [
     tech: ["HTML", "CSS", "PHP ", "Laravel 12", "Laravel Passport", "MySQL", "Vite", "Tailwind CSS", "Axios (HTTP client)"],
     github: "https://github.com/baguspradita/restapi-kede.git",
   },
-  {
-    title: "Analytics Dashboard",
-    description:
-      "Real-time analytics with interactive charts, data export, and role-based access control.",
-    tech: ["Next.js", "D3.js", "Prisma", "PostgreSQL"],
-    github: "#",
-    demo: "#",
-  },
-  {
-    title: "Social Media API",
-    description:
-      "Microservices social platform with feed algorithm, notifications, and media pipeline.",
-    tech: ["Go", "gRPC", "Redis", "Kubernetes"],
-    github: "#",
-    demo: "#",
-  },
-  {
-    title: "DevOps Pipeline Tool",
-    description:
-      "CI/CD automation with multi-cloud deployment, monitoring, and rollback capabilities.",
-    tech: ["Docker", "GitHub Actions", "AWS", "Terraform"],
-    github: "#",
-    demo: "#",
-  },
 ];
 
 export default function Projects() {

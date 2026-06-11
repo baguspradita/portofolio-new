@@ -8,10 +8,7 @@ export default function Footer() {
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-muted-foreground">
           <p className="font-medium text-foreground">bagusprdta</p>
           <p>
-            © {new Date().getFullYear()} Muhamad Bagus Pradita K.
-          </p>
-          <p className="text-xs">
-            Built with Next.js
+            © {new Date().getFullYear()} Muhamad Bagus Pradita Kalifatullah
           </p>
         </div>
       </div>

@@ -29,9 +29,8 @@ function LinkedinIcon({ className }) {
 }
 
 const socials = [
-  { label: "GitHub", href: "https://github.com", icon: GithubIcon },
-  { label: "LinkedIn", href: "https://linkedin.com", icon: LinkedinIcon },
-  { label: "Email", href: "baguspradita050205@gmail.com", icon: Mail },
+  { label: "GitHub", href: "https://github.com/baguspradita", icon: GithubIcon },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/bagus-pradita/", icon: LinkedinIcon },
 ];
 
 export default function Contact() {
@@ -71,10 +70,10 @@ export default function Contact() {
               Contact
             </p>
             <h2 className="text-3xl md:text-4xl font-bold tracking-tight mt-2">
-              Let&apos;s work together
+              Siap Berkolaborasi
             </h2>
             <p className="text-muted-foreground mt-3">
-              Have a project in mind? Drop me a message.
+              Tertarik untuk berkolaborasi? Saya siap berdiskusi.
             </p>
           </div>
         </ScrollReveal>
