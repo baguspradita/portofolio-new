@@ -9,17 +9,17 @@ const skillCategories = [
   {
     title: "Backend",
     icon: Server,
-    skills: ["Node.js", "Express.js", "PostgreSQL", "MongoDB", "REST API", "GraphQL"],
+    skills: ["PHP", "Laravel", "CodeIgniter", "Node.js", "Express.js", "MySQL", "PostgreSQL", "REST API", ],
   },
   {
     title: "Frontend",
     icon: Monitor,
-    skills: ["React", "Next.js", "Tailwind CSS", "TypeScript", "HTML/CSS", "Framer Motion"],
+    skills: ["HTML", "CSS", "Tailwind CSS", "Javascript", "Shadcn UI", "Bootstrap", "React"],
   },
   {
-    title: "Tools & DevOps",
+    title: "Tools",
     icon: Wrench,
-    skills: ["Git", "Docker", "Linux", "CI/CD", "AWS", "Vercel"],
+    skills: ["Git", "Github", "Supabase", "Vercel", "Postman", "PGadmin", "XAMPP", "Visual Studio Code", "Antigravity", "Qoder"],
   },
 ];
 
@@ -32,7 +32,7 @@ export default function Skills() {
             Skills
           </p>
           <h2 className="text-3xl md:text-4xl font-bold tracking-tight mt-2 mb-12">
-            Technologies I work with
+            Teknologi dan Tools
           </h2>
         </ScrollReveal>
 

@@ -18,7 +18,7 @@ export default function About() {
           <div className="lg:col-span-3 space-y-6">
             <ScrollReveal>
               <p className="text-sm font-medium text-muted-foreground uppercase tracking-widest">
-                About
+                About Me
               </p>
               <h2 className="text-3xl md:text-4xl font-bold tracking-tight mt-2">
                 Building things for the web
@@ -28,28 +28,15 @@ export default function About() {
             <ScrollReveal delay={0.05}>
               <div className="space-y-4 text-muted-foreground leading-relaxed">
                 <p>
-                  I&apos;m a developer who cares about writing code that&apos;s not just
-                  functional, but maintainable and enjoyable to work with. My focus
-                  spans from designing database schemas to polishing UI details.
+                  Saya adalah mahasiswa semester 6 program studi informatika yang memiliki minat dalam pengembangan aplikasi web. saya tertarik pada pengembangan backend maupun frontend, mulai dari merancang database dan logika aplikasi hingga membangun antarmuka yang responsif dan mudah digunakan.
                 </p>
                 <p>
-                  I believe good software comes from understanding the problem deeply
-                  before jumping into solutions. Every project is an opportunity to
-                  learn something new and push my craft further.
-                </p>
-                <p>
-                  Outside of work, I contribute to open-source projects and enjoy
-                  sharing what I learn with the developer community.
+                  Saya senang mempelajari teknologi baru, mengembangkan keterampilan pemrograman, dan menerapkan pengetahuan yang saya pelajari melalui berbagai proyek pengembangan web. Bagi saya, setiap proyek merupakan kesempatan untuk terus belajar dan berkembang sebagai developer.
                 </p>
               </div>
             </ScrollReveal>
 
-            <ScrollReveal delay={0.1}>
-              <Separator />
-              <p className="text-sm text-muted-foreground/60 mt-4 italic">
-                &quot;The best code is the code you don&apos;t have to write.&quot;
-              </p>
-            </ScrollReveal>
+           
           </div>
 
           <ScrollReveal

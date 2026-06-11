@@ -11,7 +11,7 @@ export default function Hero() {
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         <ScrollReveal>
           <Badge variant="secondary" className="mb-8 font-mono text-xs">
-            Available for work
+            Available for work & internships
           </Badge>
         </ScrollReveal>
 
@@ -29,8 +29,8 @@ export default function Hero() {
               Backend & Frontend Developer
             </p>
             <p className="text-base text-muted-foreground/80 leading-relaxed">
-              I build scalable systems and craft intuitive interfaces.
-              Focused on clean code, performance, and thoughtful design.
+              Mengembangkan aplikasi web yang fungsional dan responsif
+              Berfokus pada backend yang kuat dan antarmuka yang intuitif
             </p>
           </div>
         </ScrollReveal>
