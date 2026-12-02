@@ -31,6 +31,8 @@ const PROFILE_FIELDS = [
   "about_bio_2",
   "contact_heading",
   "contact_subheading",
+  "contact_email",
+  "cv_url",
   "formspree_endpoint",
 ];
 
@@ -40,12 +42,16 @@ const SKILL_ITEM_FIELDS = ["category_id", "name", "sort_order"];
 const PROJECT_FIELDS = [
   "title",
   "project_type",
+  "role",
+  "problem",
+  "solution",
   "description",
   "tech_stack",
   "github_url",
   "github_backend_url",
   "github_frontend_url",
   "demo_url",
+  "media_url",
   "is_published",
   "sort_order",
 ];

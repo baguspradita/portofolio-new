@@ -2,7 +2,8 @@ import { Fragment } from "react";
 import { Button } from "@/components/ui/button";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { defaultContent } from "@/lib/default-content";
-import { Mail } from "lucide-react";
+import { getSafeMediaUrl } from "@/lib/utils";
+import { Download, Mail } from "lucide-react";
 
 export default function Hero({ profile = defaultContent.profile }) {
   const displayName =
@@ -20,6 +21,7 @@ export default function Hero({ profile = defaultContent.profile }) {
   const heroFocus = profile?.hero_focus || defaultContent.profile.hero_focus;
   const heroCoreStack =
     profile?.hero_core_stack || defaultContent.profile.hero_core_stack;
+  const cvUrl = getSafeMediaUrl(profile?.cv_url);
 
   return (
     <section className="pt-28 pb-20 md:pt-36 md:pb-28 border-b border-border">
@@ -59,6 +61,29 @@ export default function Hero({ profile = defaultContent.profile }) {
                     Get in Touch
                   </a>
                 </Button>
+                {cvUrl ? (
+                  <Button variant="outline" asChild>
+                    <a
+                      href={cvUrl}
+                      download
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <Download className="h-4 w-4" aria-hidden="true" />
+                      <span>Download CV (PDF)</span>
+                    </a>
+                  </Button>
+                ) : (
+                  // TODO: Set cv_url in /admin/profile (e.g. /cv.pdf) once public/cv.pdf is uploaded.
+                  <Button
+                    variant="outline"
+                    disabled
+                    title="Upload public/cv.pdf and set /cv.pdf in /admin/profile"
+                  >
+                    <Download className="h-4 w-4" aria-hidden="true" />
+                    <span>CV (Coming Soon)</span>
+                  </Button>
+                )}
               </div>
             </ScrollReveal>
           </div>

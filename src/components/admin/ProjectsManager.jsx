@@ -108,6 +108,81 @@ function ProjectForm({
         </div>
       </div>
 
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div className="space-y-2">
+          <Label htmlFor="project-role">Your role (optional)</Label>
+          <Input
+            id="project-role"
+            name="role"
+            maxLength={120}
+            defaultValue={initialProject?.role ?? ""}
+            placeholder="Solo Full-Stack Developer"
+          />
+          {fieldErrors?.role?.[0] && (
+            <p className="text-xs text-red-700 dark:text-red-400" role="alert">
+              {fieldErrors.role[0]}
+            </p>
+          )}
+        </div>
+
+        <div className="space-y-2">
+          <Label htmlFor="project-media-url">
+            Screenshot / Video URL (optional)
+          </Label>
+          <Input
+            id="project-media-url"
+            name="media_url"
+            maxLength={500}
+            defaultValue={initialProject?.media_url ?? ""}
+            placeholder="/projects/aethernote.png or https://..."
+          />
+          <p className="text-xs text-muted-foreground">
+            Supports image (.png, .jpg, .webp) or video (.mp4, .webm) URLs or /public paths.
+          </p>
+          {fieldErrors?.media_url?.[0] && (
+            <p className="text-xs text-red-700 dark:text-red-400" role="alert">
+              {fieldErrors.media_url[0]}
+            </p>
+          )}
+        </div>
+      </div>
+
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div className="space-y-2">
+          <Label htmlFor="project-problem">Problem (optional)</Label>
+          <Textarea
+            id="project-problem"
+            name="problem"
+            rows={3}
+            maxLength={600}
+            defaultValue={initialProject?.problem ?? ""}
+            placeholder="What concrete problem did this project solve?"
+          />
+          {fieldErrors?.problem?.[0] && (
+            <p className="text-xs text-red-700 dark:text-red-400" role="alert">
+              {fieldErrors.problem[0]}
+            </p>
+          )}
+        </div>
+
+        <div className="space-y-2">
+          <Label htmlFor="project-solution">Solution (optional)</Label>
+          <Textarea
+            id="project-solution"
+            name="solution"
+            rows={3}
+            maxLength={600}
+            defaultValue={initialProject?.solution ?? ""}
+            placeholder="How did you architect and build the solution?"
+          />
+          {fieldErrors?.solution?.[0] && (
+            <p className="text-xs text-red-700 dark:text-red-400" role="alert">
+              {fieldErrors.solution[0]}
+            </p>
+          )}
+        </div>
+      </div>
+
       <div className="space-y-2">
         <Label htmlFor="project-description">Description</Label>
         <Textarea
@@ -391,6 +466,11 @@ export default function ProjectsManager({ projects }) {
                       <h3 className="text-base font-semibold leading-snug text-foreground">
                         {project.title}
                       </h3>
+                      {project.role && (
+                        <p className="font-mono text-xs text-muted-foreground">
+                          Role: {project.role}
+                        </p>
+                      )}
                       <p className="text-sm text-muted-foreground leading-relaxed">
                         {project.description}
                       </p>

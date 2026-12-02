@@ -11,7 +11,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { defaultContent } from "@/lib/default-content";
 import { GithubIcon } from "@/lib/icons";
-import { getSafeHttpUrl } from "@/lib/utils";
+import { getSafeHttpUrl, getSafeMediaUrl, isVideoMediaUrl } from "@/lib/utils";
 import { ExternalLink } from "lucide-react";
 
 const MAX_VISIBLE_TECH = 6;
@@ -59,6 +59,14 @@ export default function Projects({ projects = defaultContent.projects }) {
                 project?.github_frontend_url
               );
               const demoUrl = getSafeHttpUrl(project?.demo_url);
+              const mediaUrl = getSafeMediaUrl(project?.media_url);
+              const isVideo = isVideoMediaUrl(mediaUrl);
+              const role = typeof project?.role === "string" ? project.role.trim() : "";
+              const problem =
+                typeof project?.problem === "string" ? project.problem.trim() : "";
+              const solution =
+                typeof project?.solution === "string" ? project.solution.trim() : "";
+              const hasProblemSolution = Boolean(problem || solution);
               const hasSplitRepos = Boolean(
                 githubBackendUrl || githubFrontendUrl
               );
@@ -71,20 +79,70 @@ export default function Projects({ projects = defaultContent.projects }) {
                   key={project?.id ?? `${project?.title ?? "project"}-${idx}`}
                   delay={idx * 0.05}
                 >
-                  <Card className="h-full flex flex-col border-border bg-card shadow-none transition-colors hover:border-primary/50">
+                  <Card className="h-full flex flex-col border-border bg-card shadow-none transition-colors hover:border-primary/50 overflow-hidden">
+                    {mediaUrl && (
+                      <div className="aspect-video w-full border-b border-border bg-muted/40 overflow-hidden">
+                        {isVideo ? (
+                          <video
+                            src={mediaUrl}
+                            controls
+                            preload="metadata"
+                            className="h-full w-full object-cover"
+                          />
+                        ) : (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img
+                            src={mediaUrl}
+                            alt={`Preview of ${project?.title ?? "project"}`}
+                            width={1280}
+                            height={720}
+                            loading="lazy"
+                            className="h-full w-full object-cover"
+                          />
+                        )}
+                      </div>
+                    )}
                     <CardHeader>
-                      <div className="flex items-center justify-between gap-2 text-xs font-mono text-primary mb-1">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-primary mb-1">
                         <span className="font-semibold">
                           {String(idx + 1).padStart(2, "0")}
                         </span>
-                        <span>{project?.project_type}</span>
+                        <span>
+                          {project?.project_type}
+                          {role ? ` · ${role}` : ""}
+                        </span>
                       </div>
                       <CardTitle className="text-base leading-snug">
                         {project?.title}
                       </CardTitle>
-                      <CardDescription className="leading-relaxed">
-                        {project?.description}
-                      </CardDescription>
+                      {hasProblemSolution ? (
+                        <dl className="space-y-2 pt-1 text-sm leading-relaxed">
+                          {problem && (
+                            <div>
+                              <dt className="font-mono text-xs font-medium text-foreground">
+                                Problem
+                              </dt>
+                              <dd className="text-muted-foreground mt-0.5">
+                                {problem}
+                              </dd>
+                            </div>
+                          )}
+                          {solution && (
+                            <div>
+                              <dt className="font-mono text-xs font-medium text-foreground">
+                                Solution
+                              </dt>
+                              <dd className="text-muted-foreground mt-0.5">
+                                {solution}
+                              </dd>
+                            </div>
+                          )}
+                        </dl>
+                      ) : (
+                        <CardDescription className="leading-relaxed">
+                          {project?.description}
+                        </CardDescription>
+                      )}
                     </CardHeader>
                     <CardContent>
                       <div className="flex flex-wrap gap-1.5">

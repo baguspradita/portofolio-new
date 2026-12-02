@@ -37,7 +37,7 @@ export default async function AdminProfilePage() {
       <AdminPageHeader
         sectionLabel="Profile & Hero"
         title="Profile Settings"
-        description="Edit your identity, hero copy, availability status, about bio, and Formspree endpoint."
+        description="Edit your identity, hero copy, availability status, about bio, and public contact details."
       />
 
       <ProfileForm

@@ -44,9 +44,25 @@ CREATE TABLE IF NOT EXISTS public.site_profile (
   about_bio_2 text NOT NULL,
   contact_heading text NOT NULL,
   contact_subheading text NOT NULL,
-  formspree_endpoint text NOT NULL CHECK (formspree_endpoint ~ '^https://formspree\.io/'),
+  contact_email text NOT NULL DEFAULT '',
+  cv_url text NOT NULL DEFAULT '',
+  formspree_endpoint text DEFAULT '',
   updated_at timestamptz NOT NULL DEFAULT now()
 );
+
+ALTER TABLE public.site_profile
+  ADD COLUMN IF NOT EXISTS contact_email text NOT NULL DEFAULT '';
+
+ALTER TABLE public.site_profile
+  ADD COLUMN IF NOT EXISTS cv_url text NOT NULL DEFAULT '';
+
+ALTER TABLE public.site_profile
+  ADD COLUMN IF NOT EXISTS formspree_endpoint text DEFAULT '';
+
+ALTER TABLE public.site_profile
+  ALTER COLUMN formspree_endpoint DROP NOT NULL,
+  ALTER COLUMN formspree_endpoint SET DEFAULT '',
+  DROP CONSTRAINT IF EXISTS site_profile_formspree_endpoint_check;
 
 CREATE TABLE IF NOT EXISTS public.focus_areas (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -84,17 +100,27 @@ CREATE TABLE IF NOT EXISTS public.projects (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   title text NOT NULL,
   project_type text NOT NULL,
+  role text NOT NULL DEFAULT '',
+  problem text NOT NULL DEFAULT '',
+  solution text NOT NULL DEFAULT '',
   description text NOT NULL,
   tech_stack text[] NOT NULL DEFAULT '{}',
   github_url text CHECK (github_url IS NULL OR github_url ~* '^https?://'),
   github_backend_url text CHECK (github_backend_url IS NULL OR github_backend_url ~* '^https?://'),
   github_frontend_url text CHECK (github_frontend_url IS NULL OR github_frontend_url ~* '^https?://'),
   demo_url text CHECK (demo_url IS NULL OR demo_url ~* '^https?://'),
+  media_url text CHECK (media_url IS NULL OR media_url ~* '^(https?://|/[^/])'),
   is_published boolean NOT NULL DEFAULT true,
   sort_order integer NOT NULL DEFAULT 0,
   created_at timestamptz NOT NULL DEFAULT now(),
   updated_at timestamptz NOT NULL DEFAULT now()
 );
+
+ALTER TABLE public.projects
+  ADD COLUMN IF NOT EXISTS role text NOT NULL DEFAULT '',
+  ADD COLUMN IF NOT EXISTS problem text NOT NULL DEFAULT '',
+  ADD COLUMN IF NOT EXISTS solution text NOT NULL DEFAULT '',
+  ADD COLUMN IF NOT EXISTS media_url text;
 
 CREATE TABLE IF NOT EXISTS public.social_links (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -407,6 +433,7 @@ INSERT INTO public.site_profile (
   about_bio_2,
   contact_heading,
   contact_subheading,
+  contact_email,
   formspree_endpoint
 ) VALUES (
   1,
@@ -423,7 +450,8 @@ INSERT INTO public.site_profile (
   'I am a 6th-semester Informatics student focused on full-stack web application development. My work spans both backend and frontend engineering, from designing database schemas and server logic to building responsive, easy-to-use interfaces.',
   'I enjoy learning new tools, strengthening my programming fundamentals, and applying what I study across real web projects. For me, each project is an opportunity to solve concrete problems and improve as a developer.',
   'Get in Touch',
-  'Interested in working together? Send a message below.',
+  'Interested in working together? Reach out directly by email or through the profiles below.',
+  'baguspradita050205@gmail.com',
   'https://formspree.io/f/xrevajbn'
 )
 ON CONFLICT (id) DO NOTHING;
@@ -500,12 +528,16 @@ INSERT INTO public.projects (
   id,
   title,
   project_type,
+  role,
+  problem,
+  solution,
   description,
   tech_stack,
   github_url,
   github_backend_url,
   github_frontend_url,
   demo_url,
+  media_url,
   is_published,
   sort_order
 ) VALUES
@@ -513,12 +545,16 @@ INSERT INTO public.projects (
     '44444444-4444-4444-8444-444444444401',
     'AetherNote',
     'Full-Stack',
+    'Solo Full-Stack Developer',
+    'Needed a lightweight personal notes and journaling app with persistent cloud storage and private user access.',
+    'Built an Express.js REST API backed by PostgreSQL on Supabase with JWT authentication and a vanilla HTML, CSS, and JavaScript client deployed on Vercel.',
     'A digital notes and journaling web application built with an Express.js REST API, PostgreSQL on Supabase, JWT authentication, and a vanilla HTML, CSS, and JavaScript frontend configured for Vercel deployment.',
     ARRAY['JavaScript', 'Express', 'Supabase'],
     'https://github.com/baguspradita/AetherNote.git',
     NULL,
     NULL,
     'https://aether-note-beta.vercel.app/',
+    NULL,
     true,
     1
   ),
@@ -526,12 +562,16 @@ INSERT INTO public.projects (
     '44444444-4444-4444-8444-444444444402',
     'Web-Based Library Information System with Automated Fine Calculation',
     'Web System',
+    'Full-Stack Developer',
+    'Manual book lending records and overdue fine calculations made school library tracking slow and error-prone.',
+    'Developed a Laravel 12 and MySQL web system automating borrowing, returns, and overdue fine calculations with role-based access for students, teachers, and librarians.',
     'A school library management system supporting book borrowing, returns, automated overdue fine calculation, and catalog management, with role-based access control for students, teachers, and librarians.',
     ARRAY['Laravel 12', 'Blade', 'Tailwind CSS v4', 'Vite', 'MySQL'],
     'https://github.com/baguspradita/perpustakaan-muhi.git',
     NULL,
     NULL,
     'https://baguspradita.my.id/',
+    NULL,
     true,
     2
   ),
@@ -539,9 +579,13 @@ INSERT INTO public.projects (
     '44444444-4444-4444-8444-444444444403',
     'E-Commerce Backend with Laravel Passport',
     'REST API',
+    'Backend Developer',
+    'E-commerce storefronts require secure OAuth2 token handling and consistent endpoints across products, carts, orders, and notifications.',
+    'Engineered Kede REST API in Laravel 12 with Laravel Passport OAuth2, request validation, eager loading, pagination, search/filtering, and seeded demo data.',
     'Kede REST API is a Laravel 12 e-commerce backend with OAuth2 authentication via Laravel Passport. It provides RESTful modules for users, products, carts, orders, reviews, favorites, notifications, and payments, complete with request validation, eager loading, pagination, search, filtering, and seeded demo data.',
     ARRAY['Laravel 12', 'Laravel Passport', 'MySQL', 'Vite', 'Tailwind CSS', 'Axios (HTTP client)'],
     'https://github.com/baguspradita/restapi-kede.git',
+    NULL,
     NULL,
     NULL,
     NULL,
@@ -552,11 +596,15 @@ INSERT INTO public.projects (
     '44444444-4444-4444-8444-444444444404',
     'Fitness Tracker',
     'Full-Stack',
+    'Solo Full-Stack Developer',
+    'Tracking workouts, nutrition, and body measurements across separate tools makes long-term progress hard to review.',
+    'Built a decoupled React and Express application with PostgreSQL, Prisma, and JWT auth to log daily fitness metrics and visualize goal progress.',
     'A full-stack fitness tracking application built with React, Express, and PostgreSQL for logging workouts, nutrition, body measurements, and personal goals with progress charts.',
     ARRAY['React', 'Express', 'PostgreSQL', 'Prisma', 'Tailwind CSS', 'JWT'],
     NULL,
     'https://github.com/baguspradita/fitnes-tracker-backend.git',
     'https://github.com/baguspradita/fitnes-tracker-frontend.git',
+    NULL,
     NULL,
     true,
     4

@@ -55,3 +55,33 @@ export function getSafeFormspreeUrl(value) {
     return null;
   }
 }
+
+export function getSafeMediaUrl(value) {
+  if (typeof value !== "string" || CONTROL_CHAR_PATTERN.test(value)) {
+    return null;
+  }
+
+  const trimmed = value.trim();
+  if (!trimmed) {
+    return null;
+  }
+
+  if (
+    trimmed.startsWith("/") &&
+    !trimmed.startsWith("//") &&
+    !trimmed.includes("..") &&
+    !trimmed.includes("\\")
+  ) {
+    return trimmed;
+  }
+
+  return getSafeHttpUrl(trimmed);
+}
+
+export function isVideoMediaUrl(value) {
+  if (typeof value !== "string") {
+    return false;
+  }
+  const cleanPath = value.split("?")[0].split("#")[0].toLowerCase();
+  return cleanPath.endsWith(".mp4") || cleanPath.endsWith(".webm");
+}

@@ -17,7 +17,10 @@ export const defaultContent = {
     about_bio_2:
       "I enjoy learning new tools, strengthening my programming fundamentals, and applying what I study across real web projects. For me, each project is an opportunity to solve concrete problems and improve as a developer.",
     contact_heading: "Get in Touch",
-    contact_subheading: "Interested in working together? Send a message below.",
+    contact_subheading:
+      "Interested in working together? Reach out directly by email or through the profiles below.",
+    contact_email: "baguspradita050205@gmail.com",
+    cv_url: "",
     formspree_endpoint: "https://formspree.io/f/xrevajbn",
   },
   focusAreas: [
@@ -234,6 +237,11 @@ export const defaultContent = {
       id: "44444444-4444-4444-8444-444444444401",
       title: "AetherNote",
       project_type: "Full-Stack",
+      role: "Solo Full-Stack Developer",
+      problem:
+        "Needed a lightweight personal notes and journaling app with persistent cloud storage and private user access.",
+      solution:
+        "Built an Express.js REST API backed by PostgreSQL on Supabase with JWT authentication and a vanilla HTML, CSS, and JavaScript client deployed on Vercel.",
       description:
         "A digital notes and journaling web application built with an Express.js REST API, PostgreSQL on Supabase, JWT authentication, and a vanilla HTML, CSS, and JavaScript frontend configured for Vercel deployment.",
       tech_stack: ["JavaScript", "Express", "Supabase"],
@@ -241,6 +249,7 @@ export const defaultContent = {
       github_backend_url: null,
       github_frontend_url: null,
       demo_url: "https://aether-note-beta.vercel.app/",
+      media_url: null,
       is_published: true,
       sort_order: 1,
     },
@@ -249,6 +258,11 @@ export const defaultContent = {
       title:
         "Web-Based Library Information System with Automated Fine Calculation",
       project_type: "Web System",
+      role: "Full-Stack Developer",
+      problem:
+        "Manual book lending records and overdue fine calculations made school library tracking slow and error-prone.",
+      solution:
+        "Developed a Laravel 12 and MySQL web system automating borrowing, returns, and overdue fine calculations with role-based access for students, teachers, and librarians.",
       description:
         "A school library management system supporting book borrowing, returns, automated overdue fine calculation, and catalog management, with role-based access control for students, teachers, and librarians.",
       tech_stack: ["Laravel 12", "Blade", "Tailwind CSS v4", "Vite", "MySQL"],
@@ -256,6 +270,7 @@ export const defaultContent = {
       github_backend_url: null,
       github_frontend_url: null,
       demo_url: "https://baguspradita.my.id/",
+      media_url: null,
       is_published: true,
       sort_order: 2,
     },
@@ -263,6 +278,11 @@ export const defaultContent = {
       id: "44444444-4444-4444-8444-444444444403",
       title: "E-Commerce Backend with Laravel Passport",
       project_type: "REST API",
+      role: "Backend Developer",
+      problem:
+        "E-commerce storefronts require secure OAuth2 token handling and consistent endpoints across products, carts, orders, and notifications.",
+      solution:
+        "Engineered Kede REST API in Laravel 12 with Laravel Passport OAuth2, request validation, eager loading, pagination, search/filtering, and seeded demo data.",
       description:
         "Kede REST API is a Laravel 12 e-commerce backend with OAuth2 authentication via Laravel Passport. It provides RESTful modules for users, products, carts, orders, reviews, favorites, notifications, and payments, complete with request validation, eager loading, pagination, search, filtering, and seeded demo data.",
       tech_stack: [
@@ -277,6 +297,7 @@ export const defaultContent = {
       github_backend_url: null,
       github_frontend_url: null,
       demo_url: null,
+      media_url: null,
       is_published: true,
       sort_order: 3,
     },
@@ -284,6 +305,11 @@ export const defaultContent = {
       id: "44444444-4444-4444-8444-444444444404",
       title: "Fitness Tracker",
       project_type: "Full-Stack",
+      role: "Solo Full-Stack Developer",
+      problem:
+        "Tracking workouts, nutrition, and body measurements across separate tools makes long-term progress hard to review.",
+      solution:
+        "Built a decoupled React and Express application with PostgreSQL, Prisma, and JWT auth to log daily fitness metrics and visualize goal progress.",
       description:
         "A full-stack fitness tracking application built with React, Express, and PostgreSQL for logging workouts, nutrition, body measurements, and personal goals with progress charts.",
       tech_stack: [
@@ -300,6 +326,7 @@ export const defaultContent = {
       github_frontend_url:
         "https://github.com/baguspradita/fitnes-tracker-frontend.git",
       demo_url: null,
+      media_url: null,
       is_published: true,
       sort_order: 4,
     },

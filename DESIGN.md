@@ -37,7 +37,7 @@ Light and dark themes are both supported via `next-themes` because the portfolio
   2. **About:** Asymmetric `3:2` split pairing two prose bio paragraphs with a hairline-divided focus list (`divide-y divide-border border-y border-border`).
   3. **Skills (`Technologies & Tools`):** Open 3-column index (`grid md:grid-cols-3 gap-8`) anchored by top hairline borders (`border-t border-border pt-6`) and `--primary` category icons instead of boxed cards.
   4. **Projects (`Selected Projects`):** Balanced `2x2` grid (`grid md:grid-cols-2 gap-6`) presenting 4 concrete projects with numbered mono index labels (`01` to `04`), project type tags, `hover:border-primary/50` border feedback, up to 6 core stack tags per card, and repository/demo links.
-  5. **Contact (`Get in Touch`):** Narrow single-column form (`max-w-2xl`) with associated labels, accessible live feedback states, and external profile links.
+  5. **Contact (`Get in Touch`):** Asymmetric `5:7` desktop split (`lg:grid-cols-12`) pairing the heading, subheading, and availability status on the left with a channel card (`bg-card border-border`, no form) on the right featuring a Direct Email panel (`mailto:` link and button + Copy action with live feedback) and external profile links.
   6. **Footer:** Compact single-row bar with handle and copyright separated by a hairline rule.
 
 ## Motion & Accessibility (MOTION 1)

@@ -205,6 +205,21 @@ export default function ProfileForm({ initialProfile, hasSavedProfile }) {
             <FieldError errors={fieldErrors} name="hero_core_stack" />
           </div>
         </div>
+
+        <div className="space-y-2">
+          <Label htmlFor="profile-cv-url">CV PDF URL (optional)</Label>
+          <Input
+            id="profile-cv-url"
+            name="cv_url"
+            maxLength={500}
+            defaultValue={initialProfile?.cv_url ?? ""}
+            placeholder="/cv.pdf or https://..."
+          />
+          <p className="text-xs text-muted-foreground">
+            Place a PDF file in public/cv.pdf and enter /cv.pdf, or paste an external PDF link.
+          </p>
+          <FieldError errors={fieldErrors} name="cv_url" />
+        </div>
       </section>
 
       <section className="space-y-4 border-t border-border pt-6">
@@ -263,7 +278,7 @@ export default function ProfileForm({ initialProfile, hasSavedProfile }) {
             Contact Section
           </h2>
           <p className="text-sm text-muted-foreground">
-            Copy and Formspree endpoint for the public contact form.
+            Copy and public contact email shown in the Contact section.
           </p>
         </div>
 
@@ -282,31 +297,33 @@ export default function ProfileForm({ initialProfile, hasSavedProfile }) {
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="profile-formspree-endpoint">
-              Formspree endpoint URL
-            </Label>
+            <Label htmlFor="contact_email">Public Contact Email</Label>
             <Input
-              id="profile-formspree-endpoint"
-              name="formspree_endpoint"
-              type="url"
-              required
-              maxLength={500}
-              defaultValue={initialProfile?.formspree_endpoint ?? ""}
-              placeholder="https://formspree.io/f/your-form-id"
+              id="contact_email"
+              name="contact_email"
+              type="email"
+              maxLength={160}
+              defaultValue={initialProfile?.contact_email ?? ""}
+              placeholder="you@example.com"
             />
-            <FieldError errors={fieldErrors} name="formspree_endpoint" />
+            <p className="text-xs text-muted-foreground">
+              Shown as a direct email channel in the Contact section. Leave blank to hide.
+            </p>
+            <FieldError errors={fieldErrors} name="contact_email" />
           </div>
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor="profile-contact-subheading">Contact subheading</Label>
+          <Label htmlFor="profile-contact-subheading">
+            Contact subheading
+          </Label>
           <Input
             id="profile-contact-subheading"
             name="contact_subheading"
             required
             maxLength={300}
             defaultValue={initialProfile?.contact_subheading ?? ""}
-            placeholder="Interested in working together? Send a message below."
+            placeholder="Interested in working together? Reach out directly by email or through the profiles below."
           />
           <FieldError errors={fieldErrors} name="contact_subheading" />
         </div>

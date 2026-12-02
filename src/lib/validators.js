@@ -3,6 +3,7 @@ import {
   CONTROL_CHAR_PATTERN,
   getSafeFormspreeUrl,
   getSafeHttpUrl,
+  getSafeMediaUrl,
 } from "./utils.js";
 
 export const FOCUS_ICON_KEYS = [
@@ -42,6 +43,7 @@ const MAX_URL_LENGTH = 500;
 const MAX_SORT_ORDER = 9999;
 const MAX_TECH_STACK_ITEMS = 20;
 const MAX_TECH_TAG_LENGTH = 60;
+const MAX_CONTACT_EMAIL = 160;
 
 function isHttpOrHttpsUrl(value) {
   return getSafeHttpUrl(value) !== null;
@@ -49,6 +51,10 @@ function isHttpOrHttpsUrl(value) {
 
 function isSafeFormspreeUrl(value) {
   return getSafeFormspreeUrl(value) !== null;
+}
+
+function isSafeMediaUrl(value) {
+  return getSafeMediaUrl(value) !== null;
 }
 
 function createSafeUrlSchema({
@@ -97,12 +103,45 @@ const optionalHttpUrlSchema = z.preprocess(
   }).nullable()
 );
 
+const optionalMediaUrlSchema = z.preprocess(
+  (value) => {
+    if (value === undefined || value === null) return null;
+    if (typeof value === "string" && value.trim() === "") return null;
+    return value;
+  },
+  createSafeUrlSchema({
+    requiredMessage: "Media URL must be text.",
+    invalidMessage: "Media URL must use https://, http://, or a local / path.",
+    validator: isSafeMediaUrl,
+    normalizer: getSafeMediaUrl,
+    enforceMinLength: false,
+  }).nullable()
+);
+
 const formspreeEndpointSchema = createSafeUrlSchema({
   requiredMessage: "Formspree endpoint URL is required.",
   invalidMessage: "Formspree endpoint must use https://formspree.io/.",
   validator: isSafeFormspreeUrl,
   normalizer: getSafeFormspreeUrl,
 });
+
+const optionalContactEmailSchema = z.preprocess(
+  (value) => (value === null ? "" : value),
+  z
+    .string({ error: "Public contact email must be text." })
+    .refine((value) => !CONTROL_CHAR_PATTERN.test(value), {
+      message: "Public contact email cannot contain control characters.",
+    })
+    .trim()
+    .max(
+      MAX_CONTACT_EMAIL,
+      `Public contact email must be ${MAX_CONTACT_EMAIL} characters or fewer.`
+    )
+    .refine((value) => value === "" || z.email().safeParse(value).success, {
+      message: "Please enter a valid email address.",
+    })
+    .optional()
+);
 
 // Only parse strict integer strings so invalid text triggers validation errors instead of NaN/0 coercion.
 const sortOrderSchema = z.preprocess(
@@ -232,7 +271,9 @@ export const profileSchema = z.object({
     .trim()
     .min(1, "Contact subheading is required.")
     .max(MAX_MEDIUM_TEXT, `Contact subheading must be ${MAX_MEDIUM_TEXT} characters or fewer.`),
-  formspree_endpoint: formspreeEndpointSchema,
+  contact_email: optionalContactEmailSchema,
+  cv_url: optionalMediaUrlSchema.transform((value) => value ?? ""),
+  formspree_endpoint: formspreeEndpointSchema.optional(),
 });
 
 export const focusAreaSchema = z.object({
@@ -285,6 +326,27 @@ export const projectSchema = z.object({
     .trim()
     .min(1, "Project type is required.")
     .max(60, "Project type must be 60 characters or fewer."),
+  role: z.preprocess(
+    (value) => (value === undefined || value === null ? "" : value),
+    z
+      .string({ error: "Role must be text." })
+      .trim()
+      .max(120, "Role must be 120 characters or fewer.")
+  ),
+  problem: z.preprocess(
+    (value) => (value === undefined || value === null ? "" : value),
+    z
+      .string({ error: "Problem summary must be text." })
+      .trim()
+      .max(600, "Problem summary must be 600 characters or fewer.")
+  ),
+  solution: z.preprocess(
+    (value) => (value === undefined || value === null ? "" : value),
+    z
+      .string({ error: "Solution summary must be text." })
+      .trim()
+      .max(600, "Solution summary must be 600 characters or fewer.")
+  ),
   description: z
     .string({ error: "Project description is required." })
     .trim()
@@ -295,6 +357,7 @@ export const projectSchema = z.object({
   github_backend_url: optionalHttpUrlSchema,
   github_frontend_url: optionalHttpUrlSchema,
   demo_url: optionalHttpUrlSchema,
+  media_url: optionalMediaUrlSchema,
   is_published: booleanInputSchema,
   sort_order: sortOrderSchema,
 });
