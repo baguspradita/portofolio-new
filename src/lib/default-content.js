@@ -1,0 +1,323 @@
+export const defaultContent = {
+  profile: {
+    id: 1,
+    brand_handle: "bagusprdta",
+    full_name: "Muhamad Bagus Pradita Kalifatullah",
+    display_name: "Muhamad Bagus\nPradita K.",
+    role_title: "Backend & Frontend Developer",
+    hero_description:
+      "Building functional, responsive web applications with reliable backend architecture and clear user interfaces.",
+    is_available: true,
+    availability_text: "Open to work & internships",
+    hero_focus: "REST APIs, Databases & Web UI",
+    hero_core_stack: "Laravel, Express.js, React, SQL",
+    about_heading: "Building across backend and frontend",
+    about_bio_1:
+      "I am a 6th-semester Informatics student focused on full-stack web application development. My work spans both backend and frontend engineering, from designing database schemas and server logic to building responsive, easy-to-use interfaces.",
+    about_bio_2:
+      "I enjoy learning new tools, strengthening my programming fundamentals, and applying what I study across real web projects. For me, each project is an opportunity to solve concrete problems and improve as a developer.",
+    contact_heading: "Get in Touch",
+    contact_subheading: "Interested in working together? Send a message below.",
+    formspree_endpoint: "https://formspree.io/f/xrevajbn",
+  },
+  focusAreas: [
+    {
+      id: "11111111-1111-4111-8111-111111111101",
+      title: "Backend Development",
+      description:
+        "Designing REST APIs, database schemas, and server-side application logic.",
+      icon_key: "server",
+      sort_order: 1,
+    },
+    {
+      id: "11111111-1111-4111-8111-111111111102",
+      title: "Frontend Development",
+      description:
+        "Building responsive, accessible, and maintainable web interfaces.",
+      icon_key: "monitor",
+      sort_order: 2,
+    },
+    {
+      id: "11111111-1111-4111-8111-111111111103",
+      title: "Computer Science",
+      description: "6th-semester Informatics undergraduate student.",
+      icon_key: "graduation-cap",
+      sort_order: 3,
+    },
+    {
+      id: "11111111-1111-4111-8111-111111111104",
+      title: "Continuous Learning",
+      description:
+        "Exploring new engineering tools and practical development standards.",
+      icon_key: "lightbulb",
+      sort_order: 4,
+    },
+  ],
+  skillCategories: [
+    {
+      id: "22222222-2222-4222-8222-222222222201",
+      title: "Backend",
+      icon_key: "server",
+      sort_order: 1,
+      skills: [
+        {
+          id: "33333333-3333-4333-8333-333333333101",
+          category_id: "22222222-2222-4222-8222-222222222201",
+          name: "PHP",
+          sort_order: 1,
+        },
+        {
+          id: "33333333-3333-4333-8333-333333333102",
+          category_id: "22222222-2222-4222-8222-222222222201",
+          name: "Laravel",
+          sort_order: 2,
+        },
+        {
+          id: "33333333-3333-4333-8333-333333333103",
+          category_id: "22222222-2222-4222-8222-222222222201",
+          name: "CodeIgniter",
+          sort_order: 3,
+        },
+        {
+          id: "33333333-3333-4333-8333-333333333104",
+          category_id: "22222222-2222-4222-8222-222222222201",
+          name: "Node.js",
+          sort_order: 4,
+        },
+        {
+          id: "33333333-3333-4333-8333-333333333105",
+          category_id: "22222222-2222-4222-8222-222222222201",
+          name: "Express.js",
+          sort_order: 5,
+        },
+        {
+          id: "33333333-3333-4333-8333-333333333106",
+          category_id: "22222222-2222-4222-8222-222222222201",
+          name: "MySQL",
+          sort_order: 6,
+        },
+        {
+          id: "33333333-3333-4333-8333-333333333107",
+          category_id: "22222222-2222-4222-8222-222222222201",
+          name: "PostgreSQL",
+          sort_order: 7,
+        },
+        {
+          id: "33333333-3333-4333-8333-333333333108",
+          category_id: "22222222-2222-4222-8222-222222222201",
+          name: "REST API",
+          sort_order: 8,
+        },
+      ],
+    },
+    {
+      id: "22222222-2222-4222-8222-222222222202",
+      title: "Frontend",
+      icon_key: "monitor",
+      sort_order: 2,
+      skills: [
+        {
+          id: "33333333-3333-4333-8333-333333333201",
+          category_id: "22222222-2222-4222-8222-222222222202",
+          name: "HTML",
+          sort_order: 1,
+        },
+        {
+          id: "33333333-3333-4333-8333-333333333202",
+          category_id: "22222222-2222-4222-8222-222222222202",
+          name: "CSS",
+          sort_order: 2,
+        },
+        {
+          id: "33333333-3333-4333-8333-333333333203",
+          category_id: "22222222-2222-4222-8222-222222222202",
+          name: "Tailwind CSS",
+          sort_order: 3,
+        },
+        {
+          id: "33333333-3333-4333-8333-333333333204",
+          category_id: "22222222-2222-4222-8222-222222222202",
+          name: "JavaScript",
+          sort_order: 4,
+        },
+        {
+          id: "33333333-3333-4333-8333-333333333205",
+          category_id: "22222222-2222-4222-8222-222222222202",
+          name: "shadcn/ui",
+          sort_order: 5,
+        },
+        {
+          id: "33333333-3333-4333-8333-333333333206",
+          category_id: "22222222-2222-4222-8222-222222222202",
+          name: "Bootstrap",
+          sort_order: 6,
+        },
+        {
+          id: "33333333-3333-4333-8333-333333333207",
+          category_id: "22222222-2222-4222-8222-222222222202",
+          name: "React",
+          sort_order: 7,
+        },
+      ],
+    },
+    {
+      id: "22222222-2222-4222-8222-222222222203",
+      title: "Tools",
+      icon_key: "wrench",
+      sort_order: 3,
+      skills: [
+        {
+          id: "33333333-3333-4333-8333-333333333301",
+          category_id: "22222222-2222-4222-8222-222222222203",
+          name: "Git",
+          sort_order: 1,
+        },
+        {
+          id: "33333333-3333-4333-8333-333333333302",
+          category_id: "22222222-2222-4222-8222-222222222203",
+          name: "GitHub",
+          sort_order: 2,
+        },
+        {
+          id: "33333333-3333-4333-8333-333333333303",
+          category_id: "22222222-2222-4222-8222-222222222203",
+          name: "Supabase",
+          sort_order: 3,
+        },
+        {
+          id: "33333333-3333-4333-8333-333333333304",
+          category_id: "22222222-2222-4222-8222-222222222203",
+          name: "Vercel",
+          sort_order: 4,
+        },
+        {
+          id: "33333333-3333-4333-8333-333333333305",
+          category_id: "22222222-2222-4222-8222-222222222203",
+          name: "Postman",
+          sort_order: 5,
+        },
+        {
+          id: "33333333-3333-4333-8333-333333333306",
+          category_id: "22222222-2222-4222-8222-222222222203",
+          name: "pgAdmin",
+          sort_order: 6,
+        },
+        {
+          id: "33333333-3333-4333-8333-333333333307",
+          category_id: "22222222-2222-4222-8222-222222222203",
+          name: "XAMPP",
+          sort_order: 7,
+        },
+        {
+          id: "33333333-3333-4333-8333-333333333308",
+          category_id: "22222222-2222-4222-8222-222222222203",
+          name: "Visual Studio Code",
+          sort_order: 8,
+        },
+        {
+          id: "33333333-3333-4333-8333-333333333309",
+          category_id: "22222222-2222-4222-8222-222222222203",
+          name: "Antigravity",
+          sort_order: 9,
+        },
+        {
+          id: "33333333-3333-4333-8333-333333333310",
+          category_id: "22222222-2222-4222-8222-222222222203",
+          name: "Qoder",
+          sort_order: 10,
+        },
+      ],
+    },
+  ],
+  projects: [
+    {
+      id: "44444444-4444-4444-8444-444444444401",
+      title: "AetherNote",
+      project_type: "Full-Stack",
+      description:
+        "A digital notes and journaling web application built with an Express.js REST API, PostgreSQL on Supabase, JWT authentication, and a vanilla HTML, CSS, and JavaScript frontend configured for Vercel deployment.",
+      tech_stack: ["JavaScript", "Express", "Supabase"],
+      github_url: "https://github.com/baguspradita/AetherNote.git",
+      github_backend_url: null,
+      github_frontend_url: null,
+      demo_url: "https://aether-note-beta.vercel.app/",
+      is_published: true,
+      sort_order: 1,
+    },
+    {
+      id: "44444444-4444-4444-8444-444444444402",
+      title:
+        "Web-Based Library Information System with Automated Fine Calculation",
+      project_type: "Web System",
+      description:
+        "A school library management system supporting book borrowing, returns, automated overdue fine calculation, and catalog management, with role-based access control for students, teachers, and librarians.",
+      tech_stack: ["Laravel 12", "Blade", "Tailwind CSS v4", "Vite", "MySQL"],
+      github_url: "https://github.com/baguspradita/perpustakaan-muhi.git",
+      github_backend_url: null,
+      github_frontend_url: null,
+      demo_url: "https://baguspradita.my.id/",
+      is_published: true,
+      sort_order: 2,
+    },
+    {
+      id: "44444444-4444-4444-8444-444444444403",
+      title: "E-Commerce Backend with Laravel Passport",
+      project_type: "REST API",
+      description:
+        "Kede REST API is a Laravel 12 e-commerce backend with OAuth2 authentication via Laravel Passport. It provides RESTful modules for users, products, carts, orders, reviews, favorites, notifications, and payments, complete with request validation, eager loading, pagination, search, filtering, and seeded demo data.",
+      tech_stack: [
+        "Laravel 12",
+        "Laravel Passport",
+        "MySQL",
+        "Vite",
+        "Tailwind CSS",
+        "Axios (HTTP client)",
+      ],
+      github_url: "https://github.com/baguspradita/restapi-kede.git",
+      github_backend_url: null,
+      github_frontend_url: null,
+      demo_url: null,
+      is_published: true,
+      sort_order: 3,
+    },
+    {
+      id: "44444444-4444-4444-8444-444444444404",
+      title: "Fitness Tracker",
+      project_type: "Full-Stack",
+      description:
+        "A full-stack fitness tracking application built with React, Express, and PostgreSQL for logging workouts, nutrition, body measurements, and personal goals with progress charts.",
+      tech_stack: [
+        "React",
+        "Express",
+        "PostgreSQL",
+        "Prisma",
+        "Tailwind CSS",
+        "JWT",
+      ],
+      github_url: null,
+      github_backend_url:
+        "https://github.com/baguspradita/fitnes-tracker-backend.git",
+      github_frontend_url:
+        "https://github.com/baguspradita/fitnes-tracker-frontend.git",
+      demo_url: null,
+      is_published: true,
+      sort_order: 4,
+    },
+  ],
+  socialLinks: [
+    {
+      id: "55555555-5555-4555-8555-555555555501",
+      label: "GitHub",
+      url: "https://github.com/baguspradita",
+      icon_key: "github",
+      sort_order: 1,
+    },
+    {
+      id: "55555555-5555-4555-8555-555555555502",
+      label: "LinkedIn",
+      url: "https://www.linkedin.com/in/bagus-pradita/",
+      icon_key: "linkedin",
+      sort_order: 2,
+    },
+  ],
+};

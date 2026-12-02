@@ -15,13 +15,13 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata = {
-  title: "Muhamad Bagus Pradita Kalimatullah — Portfolio",
+  title: "Bagus Pradita",
   description:
-    "Backend & Frontend Developer crafting scalable, beautiful web experiences.",
+    "Backend & Frontend Developer building functional, responsive web applications with reliable backend architecture and clear user interfaces.",
   openGraph: {
-    title: "Muhamad Bagus Pradita Kalimatullah — Portfolio",
+    title: "Muhamad Bagus Pradita Kalifatullah | Portfolio",
     description:
-      "Backend & Frontend Developer crafting scalable, beautiful web experiences.",
+      "Backend & Frontend Developer building functional, responsive web applications with reliable backend architecture and clear user interfaces.",
     type: "website",
   },
 };

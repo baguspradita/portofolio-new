@@ -1,63 +1,105 @@
+import { Fragment } from "react";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
-import { ArrowDown, Mail } from "lucide-react";
+import { defaultContent } from "@/lib/default-content";
+import { Mail } from "lucide-react";
 
-export default function Hero() {
+export default function Hero({ profile = defaultContent.profile }) {
+  const displayName =
+    profile?.display_name || defaultContent.profile.display_name;
+  const nameLines = displayName.split(/\r?\n/);
+  const roleTitle = profile?.role_title || defaultContent.profile.role_title;
+  const heroDescription =
+    profile?.hero_description || defaultContent.profile.hero_description;
+  const isAvailable =
+    typeof profile?.is_available === "boolean"
+      ? profile.is_available
+      : defaultContent.profile.is_available;
+  const availabilityText =
+    profile?.availability_text || defaultContent.profile.availability_text;
+  const heroFocus = profile?.hero_focus || defaultContent.profile.hero_focus;
+  const heroCoreStack =
+    profile?.hero_core_stack || defaultContent.profile.hero_core_stack;
+
   return (
-    <section className="relative min-h-screen flex items-center overflow-hidden">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--primary)_0%,_transparent_50%)] opacity-[0.03]" />
-
+    <section className="pt-28 pb-20 md:pt-36 md:pb-28 border-b border-border">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-        <ScrollReveal>
-          <Badge variant="secondary" className="mb-8 font-mono text-xs">
-            Available for work & internships
-          </Badge>
-        </ScrollReveal>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-end">
+          <div className="lg:col-span-8">
+            <ScrollReveal>
+              <h1 className="text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight leading-[1.1] mb-6">
+                {nameLines.map((line, index) => (
+                  <Fragment key={`${index}-${line}`}>
+                    {index > 0 && <br />}
+                    {line}
+                  </Fragment>
+                ))}
+              </h1>
+            </ScrollReveal>
 
-        <ScrollReveal delay={0.05}>
-          <h1 className="text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight leading-[1.1] mb-6">
-            Muhamad Bagus
-            <br />
-            Pradita K.
-          </h1>
-        </ScrollReveal>
+            <ScrollReveal delay={0.05}>
+              <div className="max-w-lg space-y-3 mb-8">
+                <p className="text-lg font-medium text-foreground">
+                  {roleTitle}
+                </p>
+                <p className="text-base text-muted-foreground leading-relaxed">
+                  {heroDescription}
+                </p>
+              </div>
+            </ScrollReveal>
 
-        <ScrollReveal delay={0.1}>
-          <div className="max-w-lg space-y-4 mb-10">
-            <p className="text-lg text-muted-foreground">
-              Backend & Frontend Developer
-            </p>
-            <p className="text-base text-muted-foreground/80 leading-relaxed">
-              Mengembangkan aplikasi web yang fungsional dan responsif
-              Berfokus pada backend yang kuat dan antarmuka yang intuitif
-            </p>
+            <ScrollReveal delay={0.1}>
+              <div className="flex flex-wrap items-center gap-3">
+                <Button asChild>
+                  <a href="#projects">View Projects</a>
+                </Button>
+                <Button variant="outline" asChild>
+                  <a href="#contact">
+                    <Mail className="h-4 w-4" aria-hidden="true" />
+                    Get in Touch
+                  </a>
+                </Button>
+              </div>
+            </ScrollReveal>
           </div>
-        </ScrollReveal>
 
-        <ScrollReveal delay={0.15}>
-          <div className="flex items-center gap-3">
-            <Button asChild>
-              <a href="#projects">
-                View Work
-              </a>
-            </Button>
-            <Button variant="outline" asChild>
-              <a href="#contact">
-                <Mail className="h-4 w-4" />
-                Contact
-              </a>
-            </Button>
-          </div>
-        </ScrollReveal>
-
-        <ScrollReveal delay={0.3}>
-          <div className="absolute bottom-12 left-4 sm:left-6 lg:left-8">
-            <a href="#about" className="text-muted-foreground/40 hover:text-muted-foreground transition-colors">
-              <ArrowDown className="h-4 w-4" />
-            </a>
-          </div>
-        </ScrollReveal>
+          <ScrollReveal delay={0.1} className="lg:col-span-4">
+            <dl className="border-t lg:border-t-0 lg:border-l-2 border-border lg:border-primary/60 pt-6 lg:pt-0 lg:pl-5 space-y-4">
+              <div>
+                <dt className="font-mono text-xs text-muted-foreground">
+                  Status
+                </dt>
+                <dd className="mt-1 flex items-center gap-2 text-sm font-medium text-foreground">
+                  <span
+                    className={`h-2 w-2 rounded-full shrink-0 ${
+                      isAvailable
+                        ? "bg-emerald-600 dark:bg-emerald-400"
+                        : "bg-muted-foreground"
+                    }`}
+                    aria-hidden="true"
+                  />
+                  <span>{availabilityText}</span>
+                </dd>
+              </div>
+              <div>
+                <dt className="font-mono text-xs text-muted-foreground">
+                  Focus
+                </dt>
+                <dd className="mt-1 text-sm font-medium text-foreground">
+                  {heroFocus}
+                </dd>
+              </div>
+              <div>
+                <dt className="font-mono text-xs text-muted-foreground">
+                  Core Stack
+                </dt>
+                <dd className="mt-1 text-sm font-medium text-foreground">
+                  {heroCoreStack}
+                </dd>
+              </div>
+            </dl>
+          </ScrollReveal>
+        </div>
       </div>
     </section>
   );
