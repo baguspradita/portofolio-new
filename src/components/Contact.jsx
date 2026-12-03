@@ -1,4 +1,5 @@
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
+import { Button } from "@/components/ui/button";
 import { defaultContent } from "@/lib/default-content";
 import { getIconComponent } from "@/lib/icons";
 import { CONTROL_CHAR_PATTERN, getSafeHttpUrl } from "@/lib/utils";
@@ -101,14 +102,35 @@ export default function Contact({
               )}
 
               {contactEmail && (
-                <div className="space-y-2">
-                  <p className="font-mono text-xs text-muted-foreground">
-                    Direct Email
-                  </p>
-                  <p className="inline-flex items-center gap-2.5 py-2 text-xl sm:text-2xl font-semibold tracking-tight text-foreground break-all select-all">
-                    <Mail className="h-5 w-5 text-primary shrink-0" aria-hidden="true" />
-                    <span>{contactEmail}</span>
-                  </p>
+                <div className="space-y-4">
+                  <div className="space-y-1.5">
+                    <p className="font-mono text-xs text-muted-foreground">
+                      Direct Message
+                    </p>
+                    <h3 className="text-xl font-semibold tracking-tight text-foreground">
+                      Start a conversation
+                    </h3>
+                    <p className="text-sm text-muted-foreground leading-relaxed">
+                      Open a new email draft addressed directly to me for
+                      projects, internships, or collaboration inquiries.
+                    </p>
+                  </div>
+
+                  <div className="pt-1">
+                    <Button
+                      asChild
+                      className="min-h-[44px] md:min-h-[44px] md:h-auto px-5"
+                    >
+                      <a
+                        href={`https://mail.google.com/mail/?view=cm&to=${encodeURIComponent(contactEmail)}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <Mail className="h-4 w-4" aria-hidden="true" />
+                        <span>Send an Email</span>
+                      </a>
+                    </Button>
+                  </div>
                 </div>
               )}
 

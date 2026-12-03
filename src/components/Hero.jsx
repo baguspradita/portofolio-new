@@ -74,11 +74,11 @@ export default function Hero({ profile = defaultContent.profile }) {
                     </a>
                   </Button>
                 ) : (
-                  // TODO: Set cv_url in /admin/profile (e.g. /cv.pdf) once public/cv.pdf is uploaded.
+                  // TODO: Set cv_url in src/lib/default-content.js (e.g. /cv.pdf) once public/cv.pdf is uploaded.
                   <Button
                     variant="outline"
                     disabled
-                    title="Upload public/cv.pdf and set /cv.pdf in /admin/profile"
+                    title="Upload public/cv.pdf and set cv_url in src/lib/default-content.js"
                   >
                     <Download className="h-4 w-4" aria-hidden="true" />
                     <span>CV (Coming Soon)</span>

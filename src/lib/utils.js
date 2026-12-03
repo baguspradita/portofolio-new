@@ -3,7 +3,6 @@ import { twMerge } from "tailwind-merge";
 
 export const CONTROL_CHAR_PATTERN = /[\u0000-\u001F\u007F]/;
 const HTTP_SCHEME_PREFIX_PATTERN = /^https?:\/\//i;
-const FORMSPREE_HOSTNAME = "formspree.io";
 
 export function cn(...inputs) {
   return twMerge(clsx(inputs));
@@ -25,28 +24,6 @@ export function getSafeHttpUrl(value) {
       (parsed.protocol === "http:" || parsed.protocol === "https:") &&
       !parsed.username &&
       !parsed.password
-    ) {
-      return parsed.href;
-    }
-    return null;
-  } catch {
-    return null;
-  }
-}
-
-export function getSafeFormspreeUrl(value) {
-  const safeUrl = getSafeHttpUrl(value);
-  if (!safeUrl) {
-    return null;
-  }
-
-  try {
-    const parsed = new URL(safeUrl);
-    if (
-      parsed.protocol === "https:" &&
-      parsed.hostname === FORMSPREE_HOSTNAME &&
-      !parsed.port &&
-      parsed.href.startsWith("https://formspree.io/")
     ) {
       return parsed.href;
     }

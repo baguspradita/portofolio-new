@@ -21,7 +21,6 @@ export const defaultContent = {
       "Interested in working together? Reach out directly by email or through the profiles below.",
     contact_email: "baguspradita050205@gmail.com",
     cv_url: "",
-    formspree_endpoint: "https://formspree.io/f/xrevajbn",
   },
   focusAreas: [
     {

@@ -5,15 +5,15 @@ import Skills from "@/components/Skills";
 import Projects from "@/components/Projects";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
-import { getLandingPageContent } from "@/lib/supabase/queries";
+import { defaultContent } from "@/lib/default-content";
 
-export default async function Home() {
-  const content = await getLandingPageContent();
+export default function Home() {
+  const content = defaultContent;
 
   return (
     <>
       <Navbar profile={content.profile} />
-      <main>
+      <main id="main-content">
         <Hero profile={content.profile} />
         <About profile={content.profile} focusAreas={content.focusAreas} />
         <Skills categories={content.skillCategories} />
