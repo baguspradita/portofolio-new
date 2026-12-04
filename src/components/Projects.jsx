@@ -80,6 +80,11 @@ export default function Projects({ projects = defaultContent.projects }) {
                 : [];
               const repoLinks = resolveRepoLinks(project);
               const demoUrl = getSafeHttpUrl(project?.demo_url);
+              const demoLabel =
+                typeof project?.demo_label === "string" &&
+                project.demo_label.trim()
+                  ? project.demo_label.trim()
+                  : "Demo";
               const mediaUrl = getSafeMediaUrl(project?.media_url);
               const isVideo = isVideoMediaUrl(mediaUrl);
               const role = typeof project?.role === "string" ? project.role.trim() : "";
@@ -207,7 +212,7 @@ export default function Projects({ projects = defaultContent.projects }) {
                                 className="h-4 w-4"
                                 aria-hidden="true"
                               />
-                              Demo
+                              {demoLabel}
                               <span className="sr-only">
                                 {" "}
                                 for {project?.title}
