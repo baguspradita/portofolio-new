@@ -16,6 +16,33 @@ import { ExternalLink } from "lucide-react";
 
 const MAX_VISIBLE_TECH = 6;
 
+function resolveRepoLinks(project) {
+  if (Array.isArray(project?.repos) && project.repos.length > 0) {
+    return project.repos
+      .map((repo) => {
+        const safeUrl = getSafeHttpUrl(repo?.url);
+        if (!safeUrl) return null;
+        return {
+          label: typeof repo?.label === "string" && repo.label.trim() ? repo.label.trim() : "Code",
+          url: safeUrl,
+        };
+      })
+      .filter(Boolean);
+  }
+
+  const backendUrl = getSafeHttpUrl(project?.github_backend_url);
+  const frontendUrl = getSafeHttpUrl(project?.github_frontend_url);
+  if (backendUrl || frontendUrl) {
+    return [
+      backendUrl ? { label: "Backend", url: backendUrl } : null,
+      frontendUrl ? { label: "Frontend", url: frontendUrl } : null,
+    ].filter(Boolean);
+  }
+
+  const singleUrl = getSafeHttpUrl(project?.github_url);
+  return singleUrl ? [{ label: "Code", url: singleUrl }] : [];
+}
+
 export default function Projects({ projects = defaultContent.projects }) {
   const projectItems = Array.isArray(projects)
     ? projects
@@ -51,13 +78,7 @@ export default function Projects({ projects = defaultContent.projects }) {
               const techStack = Array.isArray(project?.tech_stack)
                 ? project.tech_stack
                 : [];
-              const githubUrl = getSafeHttpUrl(project?.github_url);
-              const githubBackendUrl = getSafeHttpUrl(
-                project?.github_backend_url
-              );
-              const githubFrontendUrl = getSafeHttpUrl(
-                project?.github_frontend_url
-              );
+              const repoLinks = resolveRepoLinks(project);
               const demoUrl = getSafeHttpUrl(project?.demo_url);
               const mediaUrl = getSafeMediaUrl(project?.media_url);
               const isVideo = isVideoMediaUrl(mediaUrl);
@@ -67,12 +88,7 @@ export default function Projects({ projects = defaultContent.projects }) {
               const solution =
                 typeof project?.solution === "string" ? project.solution.trim() : "";
               const hasProblemSolution = Boolean(problem || solution);
-              const hasSplitRepos = Boolean(
-                githubBackendUrl || githubFrontendUrl
-              );
-              const hasLinks = Boolean(
-                hasSplitRepos || githubUrl || demoUrl
-              );
+              const hasLinks = Boolean(repoLinks.length > 0 || demoUrl);
 
               return (
                 <ScrollReveal
@@ -159,59 +175,27 @@ export default function Projects({ projects = defaultContent.projects }) {
                     </CardContent>
                     {hasLinks && (
                       <CardFooter className="mt-auto gap-2 flex-wrap">
-                        {hasSplitRepos ? (
-                          <>
-                            {githubBackendUrl && (
-                              <Button variant="ghost" size="sm" asChild>
-                                <a
-                                  href={githubBackendUrl}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                >
-                                  <GithubIcon className="h-4 w-4" />
-                                  Backend
-                                  <span className="sr-only">
-                                    {" "}
-                                    repository for {project?.title}
-                                  </span>
-                                </a>
-                              </Button>
-                            )}
-                            {githubFrontendUrl && (
-                              <Button variant="ghost" size="sm" asChild>
-                                <a
-                                  href={githubFrontendUrl}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                >
-                                  <GithubIcon className="h-4 w-4" />
-                                  Frontend
-                                  <span className="sr-only">
-                                    {" "}
-                                    repository for {project?.title}
-                                  </span>
-                                </a>
-                              </Button>
-                            )}
-                          </>
-                        ) : (
-                          githubUrl && (
-                            <Button variant="ghost" size="sm" asChild>
-                              <a
-                                href={githubUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                              >
-                                <GithubIcon className="h-4 w-4" />
-                                Code
-                                <span className="sr-only">
-                                  {" "}
-                                  repository for {project?.title}
-                                </span>
-                              </a>
-                            </Button>
-                          )
-                        )}
+                        {repoLinks.map((repo) => (
+                          <Button
+                            key={`${repo.label}-${repo.url}`}
+                            variant="ghost"
+                            size="sm"
+                            asChild
+                          >
+                            <a
+                              href={repo.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              <GithubIcon className="h-4 w-4" />
+                              {repo.label}
+                              <span className="sr-only">
+                                {" "}
+                                repository for {project?.title}
+                              </span>
+                            </a>
+                          </Button>
+                        ))}
                         {demoUrl && (
                           <Button variant="ghost" size="sm" asChild>
                             <a

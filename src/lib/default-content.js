@@ -233,6 +233,68 @@ export const defaultContent = {
   ],
   projects: [
     {
+      id: "44444444-4444-4444-8444-444444444402",
+      title: "Muhi Library: Automated Lending & Fine Management System",
+      project_type: "Full-Stack",
+      role: "Solo Developer",
+      problem:
+        "Manual school library circulation and overdue fine tracking slowed down borrowing workflows and created inconsistent records for students, teachers, and librarians.",
+      solution:
+        "Built a Laravel web dashboard and OAuth2 REST API (Passport, MySQL, DomPDF) paired with a Flutter Riverpod mobile app to automate book loans, returns, overdue fine calculations, and role-based catalog access.",
+      description:
+        "A school library management platform uniting a Laravel web dashboard, OAuth2 REST API, MySQL database, and Flutter mobile client for book lending, automated overdue fine calculation, and PDF reporting.",
+      tech_stack: [
+        "Laravel",
+        "MySQL",
+        "Laravel Passport",
+        "Flutter",
+        "Riverpod",
+        "Tailwind CSS",
+      ],
+      repos: [
+        {
+          label: "Web",
+          url: "https://github.com/baguspradita/perpustakaan-muhi.git",
+        },
+        {
+          label: "Mobile",
+          url: "https://github.com/baguspradita/perpus-muhi-mobile.git",
+        },
+      ],
+      demo_url: "https://baguspradita.my.id/",
+      media_url: "/projects/perpustakaan-muhi.png",
+      is_published: true,
+      sort_order: 1,
+    },
+    {
+      id: "44444444-4444-4444-8444-444444444405",
+      title:
+        "SIMAGANG: Internship Registration & Placement System (Kejaksaan Negeri Sleman)",
+      project_type: "Full-Stack",
+      role: "Solo Developer",
+      problem:
+        "Managing student and vocational internship applications, document verification, dual-pool quotas, and mentor rotations manually across departments created administrative bottlenecks.",
+      solution:
+        "Built a Laravel 13 and MySQL portal featuring an applicant dashboard with private document storage, real-time FCFS quota tracking, automated 14-day prosecutor mentor rotation, period archiving, and PDF reporting.",
+      description:
+        "Internship registration and placement management system for Kejaksaan Negeri Sleman built with Laravel 13, PHP 8.3, MySQL, Blade, Tailwind CSS v4, and Pest PHP.",
+      tech_stack: [
+        "Laravel 13",
+        "PHP 8.3",
+        "MySQL",
+        "Blade",
+        "Tailwind CSS v4",
+        "Pest PHP",
+      ],
+      github_url: "https://github.com/baguspradita/sistem-magangkejaksel.git",
+      github_backend_url: null,
+      github_frontend_url: null,
+      demo_url: null,
+      media_url: "/projects/simagang-sleman.png",
+      is_published: true,
+      sort_order: 2,
+    },
+    {
       id: "44444444-4444-4444-8444-444444444401",
       title: "AetherNote",
       project_type: "Full-Stack",
@@ -250,28 +312,7 @@ export const defaultContent = {
       demo_url: "https://aether-note-beta.vercel.app/",
       media_url: null,
       is_published: true,
-      sort_order: 1,
-    },
-    {
-      id: "44444444-4444-4444-8444-444444444402",
-      title:
-        "Web-Based Library Information System with Automated Fine Calculation",
-      project_type: "Web System",
-      role: "Full-Stack Developer",
-      problem:
-        "Manual book lending records and overdue fine calculations made school library tracking slow and error-prone.",
-      solution:
-        "Developed a Laravel 12 and MySQL web system automating borrowing, returns, and overdue fine calculations with role-based access for students, teachers, and librarians.",
-      description:
-        "A school library management system supporting book borrowing, returns, automated overdue fine calculation, and catalog management, with role-based access control for students, teachers, and librarians.",
-      tech_stack: ["Laravel 12", "Blade", "Tailwind CSS v4", "Vite", "MySQL"],
-      github_url: "https://github.com/baguspradita/perpustakaan-muhi.git",
-      github_backend_url: null,
-      github_frontend_url: null,
-      demo_url: "https://baguspradita.my.id/",
-      media_url: null,
-      is_published: true,
-      sort_order: 2,
+      sort_order: 3,
     },
     {
       id: "44444444-4444-4444-8444-444444444403",
@@ -295,35 +336,6 @@ export const defaultContent = {
       github_url: "https://github.com/baguspradita/restapi-kede.git",
       github_backend_url: null,
       github_frontend_url: null,
-      demo_url: null,
-      media_url: null,
-      is_published: true,
-      sort_order: 3,
-    },
-    {
-      id: "44444444-4444-4444-8444-444444444404",
-      title: "Fitness Tracker",
-      project_type: "Full-Stack",
-      role: "Solo Full-Stack Developer",
-      problem:
-        "Tracking workouts, nutrition, and body measurements across separate tools makes long-term progress hard to review.",
-      solution:
-        "Built a decoupled React and Express application with PostgreSQL, Prisma, and JWT auth to log daily fitness metrics and visualize goal progress.",
-      description:
-        "A full-stack fitness tracking application built with React, Express, and PostgreSQL for logging workouts, nutrition, body measurements, and personal goals with progress charts.",
-      tech_stack: [
-        "React",
-        "Express",
-        "PostgreSQL",
-        "Prisma",
-        "Tailwind CSS",
-        "JWT",
-      ],
-      github_url: null,
-      github_backend_url:
-        "https://github.com/baguspradita/fitnes-tracker-backend.git",
-      github_frontend_url:
-        "https://github.com/baguspradita/fitnes-tracker-frontend.git",
       demo_url: null,
       media_url: null,
       is_published: true,
