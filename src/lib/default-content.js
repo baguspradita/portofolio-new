@@ -16,6 +16,8 @@ export const defaultContent = {
       "I am a 6th-semester Informatics student focused on full-stack web application development. My work spans both backend and frontend engineering, from designing database schemas and server logic to building responsive, easy-to-use interfaces.",
     about_bio_2:
       "I enjoy learning new tools, strengthening my programming fundamentals, and applying what I study across real web projects. For me, each project is an opportunity to solve concrete problems and improve as a developer.",
+    education_program: "Undergraduate Informatics Program",
+    education_status: "6th-semester student",
     contact_heading: "Get in Touch",
     contact_subheading:
       "Interested in working together? Reach out directly by email or through the profiles below.",
@@ -234,6 +236,7 @@ export const defaultContent = {
   projects: [
     {
       id: "44444444-4444-4444-8444-444444444402",
+      slug: "muhi-library",
       title: "Muhi Library: Automated Lending & Fine Management System",
       project_type: "Full-Stack",
       role: "Solo Developer",
@@ -243,6 +246,12 @@ export const defaultContent = {
         "Built a Laravel web dashboard and OAuth2 REST API (Passport, MySQL, DomPDF) paired with a Flutter Riverpod mobile app to automate book loans, returns, overdue fine calculations, and role-based catalog access.",
       description:
         "A school library management platform uniting a Laravel web dashboard, OAuth2 REST API, MySQL database, and Flutter mobile client for book lending, automated overdue fine calculation, and PDF reporting.",
+      highlights: [
+        "Laravel web dashboard with Blade, Tailwind CSS v4, and MySQL persistence.",
+        "Automated book borrowing, returns, overdue fine calculation, and DomPDF report generation.",
+        "Laravel Passport OAuth2 API consumed by a Flutter Riverpod mobile client.",
+        "Role-based access control separating student, teacher, and librarian permissions.",
+      ],
       tech_stack: [
         "Laravel",
         "MySQL",
@@ -268,6 +277,7 @@ export const defaultContent = {
     },
     {
       id: "44444444-4444-4444-8444-444444444405",
+      slug: "simagang-sleman",
       title:
         "SIMAGANG: Internship Registration & Placement System (Kejaksaan Negeri Sleman)",
       project_type: "Full-Stack",
@@ -278,6 +288,12 @@ export const defaultContent = {
         "Built a Laravel 13 and MySQL portal featuring an applicant dashboard with private document storage, real-time FCFS quota tracking, automated 14-day prosecutor mentor rotation, period archiving, and PDF reporting.",
       description:
         "Internship registration and placement management system for Kejaksaan Negeri Sleman built with Laravel 13, PHP 8.3, MySQL, Blade, Tailwind CSS v4, and Pest PHP.",
+      highlights: [
+        "Public landing page tracking active period schedules and real-time FCFS dual-pool quotas.",
+        "Applicant portal with private document uploads and daily YYYYMMDD-NNN registration numbering.",
+        "Admin verification, 14-day prosecutor mentor rotation, period archiving, and PDF report exports.",
+        "Automated test suite built with Pest PHP covering registration and placement workflows.",
+      ],
       tech_stack: [
         "Laravel 13",
         "PHP 8.3",
@@ -296,6 +312,7 @@ export const defaultContent = {
     },
     {
       id: "44444444-4444-4444-8444-444444444401",
+      slug: "aethernote",
       title: "AetherNote",
       project_type: "Full-Stack",
       role: "Solo Full-Stack Developer",
@@ -305,6 +322,11 @@ export const defaultContent = {
         "Built an Express.js REST API backed by PostgreSQL on Supabase with JWT authentication and a vanilla HTML, CSS, and JavaScript client deployed on Vercel.",
       description:
         "A digital notes and journaling web application built with an Express.js REST API, PostgreSQL on Supabase, JWT authentication, and a vanilla HTML, CSS, and JavaScript frontend configured for Vercel deployment.",
+      highlights: [
+        "Express.js REST API connected to PostgreSQL hosted on Supabase.",
+        "JWT authentication protecting user notes and journal entries.",
+        "Lightweight HTML, CSS, and JavaScript frontend deployed on Vercel.",
+      ],
       tech_stack: ["JavaScript", "Express", "Supabase"],
       github_url: "https://github.com/baguspradita/AetherNote.git",
       github_backend_url: null,
@@ -316,6 +338,7 @@ export const defaultContent = {
     },
     {
       id: "44444444-4444-4444-8444-444444444403",
+      slug: "kede-ecommerce-api",
       title: "E-Commerce Backend with Laravel Passport",
       project_type: "REST API",
       role: "Backend Developer",
@@ -325,6 +348,12 @@ export const defaultContent = {
         "Engineered Kede REST API in Laravel 12 with Passport OAuth2, request validation, eager loading, admin management views, a Postman collection, API docs, and Pest PHP tests.",
       description:
         "Kede REST API is a Laravel 12 e-commerce backend with OAuth2 authentication via Laravel Passport, admin management dashboard, Postman collection, and Pest PHP test suite.",
+      highlights: [
+        "OAuth2 authentication and token refresh powered by Laravel Passport.",
+        "RESTful modules for products, categories, carts, orders, reviews, favorites, addresses, and payments.",
+        "Built-in Blade admin dashboard for managing products, orders, users, and reviews.",
+        "Documented with API_DOCUMENTATION.md, Postman collection, and Pest PHP tests.",
+      ],
       tech_stack: [
         "Laravel 12",
         "PHP 8.2+",
@@ -358,6 +387,61 @@ export const defaultContent = {
       url: "https://www.linkedin.com/in/bagus-pradita/",
       icon_key: "linkedin",
       sort_order: 2,
+    },
+  ],
+  // TODO: Replace bracketed placeholder entries below with your real experience details.
+  // Set `is_placeholder: false` once an entry contains real data.
+  workExperiences: [
+    {
+      id: "exp-work-1",
+      role: "[Role / Position Title]",
+      organization: "[Company, Agency, or Client Name]",
+      period: "[Month YYYY - Month YYYY]",
+      location: "[City / Remote]",
+      summary: [
+        "[Key technical responsibility or feature delivered]",
+        "[Architecture decision, API work, or collaboration outcome]",
+      ],
+      tags: ["[Tech 1]", "[Tech 2]", "[Tech 3]"],
+      is_placeholder: true,
+    },
+  ],
+  otherExperiences: [
+    {
+      id: "exp-org-1",
+      role: "[Campus / Organization / Lab Role]",
+      organization: "[Organization, Committee, or Lab Name]",
+      period: "[YYYY - YYYY]",
+      location: "[Campus / City]",
+      summary: [
+        "[Activity coordinated, mentoring, or technical workshop led]",
+        "[Outcome or contribution to the team/community]",
+      ],
+      tags: ["[Leadership]", "[Mentoring]", "[Teamwork]"],
+      is_placeholder: true,
+    },
+  ],
+  educationHistory: [
+    {
+      id: "exp-edu-1",
+      degree: "Bachelor of Informatics",
+      institution: "[University Name]",
+      period: "[Start Year] - Present",
+      location: "[City, Indonesia]",
+      details:
+        "Currently a 6th-semester Informatics student focusing on backend architecture, relational databases, and responsive frontend development.",
+      is_placeholder: false,
+    },
+  ],
+  awardsAndCertifications: [
+    {
+      id: "exp-award-1",
+      title: "[Award, Competition, or Certification Title]",
+      issuer: "[Issuing Organization]",
+      period: "[Month YYYY]",
+      description:
+        "[Brief factual note on what you built, solved, or earned in this recognition.]",
+      is_placeholder: true,
     },
   ],
 };

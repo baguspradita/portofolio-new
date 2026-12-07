@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Fragment } from "react";
 import { Button } from "@/components/ui/button";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
@@ -56,10 +57,10 @@ export default function Hero({ profile = defaultContent.profile }) {
                   <a href="#projects">View Projects</a>
                 </Button>
                 <Button variant="outline" asChild>
-                  <a href="#contact">
+                  <Link href="/contact">
                     <Mail className="h-4 w-4" aria-hidden="true" />
                     Get in Touch
-                  </a>
+                  </Link>
                 </Button>
                 {cvUrl ? (
                   <Button variant="outline" asChild>

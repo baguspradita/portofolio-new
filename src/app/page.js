@@ -3,7 +3,7 @@ import Hero from "@/components/Hero";
 import About from "@/components/About";
 import Skills from "@/components/Skills";
 import Projects from "@/components/Projects";
-import Contact from "@/components/Contact";
+import HomeContactCta from "@/components/HomeContactCta";
 import Footer from "@/components/Footer";
 import { defaultContent } from "@/lib/default-content";
 
@@ -17,8 +17,8 @@ export default function Home() {
         <Hero profile={content.profile} />
         <About profile={content.profile} focusAreas={content.focusAreas} />
         <Skills categories={content.skillCategories} />
-        <Projects projects={content.projects} />
-        <Contact profile={content.profile} socialLinks={content.socialLinks} />
+        <Projects projects={content.projects} limit={2} />
+        <HomeContactCta profile={content.profile} />
       </main>
       <Footer profile={content.profile} />
     </>

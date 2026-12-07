@@ -6,8 +6,6 @@ export default function About({
   profile = defaultContent.profile,
   focusAreas = defaultContent.focusAreas,
 }) {
-  const aboutHeading =
-    profile?.about_heading || defaultContent.profile.about_heading;
   const aboutBio1 =
     profile?.about_bio_1 || defaultContent.profile.about_bio_1;
   const aboutBio2 =
@@ -22,11 +20,8 @@ export default function About({
         <div className="grid lg:grid-cols-5 gap-12 lg:gap-16 items-start">
           <div className="lg:col-span-3 space-y-6">
             <ScrollReveal>
-              <p className="font-mono text-xs font-medium text-primary">
+              <h2 className="text-3xl md:text-4xl font-bold tracking-tight">
                 About
-              </p>
-              <h2 className="text-3xl md:text-4xl font-bold tracking-tight mt-2">
-                {aboutHeading}
               </h2>
             </ScrollReveal>
 

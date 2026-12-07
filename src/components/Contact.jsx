@@ -25,7 +25,11 @@ function getSafeContactEmail(profile) {
 export default function Contact({
   profile = defaultContent.profile,
   socialLinks = defaultContent.socialLinks,
+  headingLevel = "h2",
+  standalone = false,
 }) {
+  const PageHeading = headingLevel === "h1" ? "h1" : "h2";
+  const CardHeading = headingLevel === "h1" ? "h2" : "h3";
 
   const activeProfile = profile ?? defaultContent.profile;
   const contactHeading =
@@ -59,7 +63,12 @@ export default function Contact({
   const hasChannels = Boolean(contactEmail) || safeSocialLinks.length > 0;
 
   return (
-    <section id="contact" className="py-16 md:py-28 bg-muted/30">
+    <section
+      id="contact"
+      className={
+        standalone ? "pt-28 pb-16 md:pt-36 md:pb-24" : "py-16 md:py-28 bg-muted/30"
+      }
+    >
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           <ScrollReveal className="lg:col-span-5 min-w-0">
@@ -67,9 +76,15 @@ export default function Contact({
               <p className="font-mono text-xs font-medium text-primary">
                 Contact
               </p>
-              <h2 className="text-3xl md:text-4xl font-bold tracking-tight mt-2">
+              <PageHeading
+                className={
+                  headingLevel === "h1"
+                    ? "text-3xl sm:text-5xl font-bold tracking-tight mt-2"
+                    : "text-3xl md:text-4xl font-bold tracking-tight mt-2"
+                }
+              >
                 {contactHeading}
-              </h2>
+              </PageHeading>
               <p className="text-muted-foreground mt-3 leading-relaxed">
                 {contactSubheading}
               </p>
@@ -107,9 +122,9 @@ export default function Contact({
                     <p className="font-mono text-xs text-muted-foreground">
                       Direct Message
                     </p>
-                    <h3 className="text-xl font-semibold tracking-tight text-foreground">
+                    <CardHeading className="text-xl font-semibold tracking-tight text-foreground">
                       Start a conversation
-                    </h3>
+                    </CardHeading>
                     <p className="text-sm text-muted-foreground leading-relaxed">
                       Open a new email draft addressed directly to me for
                       projects, internships, or collaboration inquiries.

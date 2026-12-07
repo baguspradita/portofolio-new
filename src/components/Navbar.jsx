@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
@@ -8,13 +10,25 @@ import ThemeToggle from "./ThemeToggle";
 import { Menu, X } from "lucide-react";
 
 const navLinks = [
-  { label: "About", href: "#about" },
-  { label: "Skills", href: "#skills" },
-  { label: "Projects", href: "#projects" },
-  { label: "Contact", href: "#contact" },
+  { label: "Home", href: "/", match: "exact" },
+  { label: "Projects", href: "/projects", match: "prefix" },
+  { label: "Experience", href: "/experience", match: "prefix" },
+  { label: "Contact", href: "/contact", match: "prefix" },
 ];
 
+function isLinkActive(pathname, link) {
+  if (!pathname) return false;
+  if (link.match === "exact") {
+    return pathname === link.href;
+  }
+  if (link.match === "prefix") {
+    return pathname === link.href || pathname.startsWith(`${link.href}/`);
+  }
+  return false;
+}
+
 export default function Navbar({ profile = defaultContent.profile }) {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const menuButtonRef = useRef(null);
@@ -51,19 +65,37 @@ export default function Navbar({ profile = defaultContent.profile }) {
         aria-label="Primary"
         className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-14"
       >
-        <a
-          href="#"
+        <Link
+          href="/"
           className="inline-flex items-center min-h-[44px] md:min-h-9 text-sm font-semibold tracking-tight rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         >
           {brandHandle}
-        </a>
+        </Link>
 
         <div className="hidden md:flex items-center gap-1">
-          {navLinks.map((link) => (
-            <Button key={link.href} variant="ghost" size="sm" asChild>
-              <a href={link.href}>{link.label}</a>
-            </Button>
-          ))}
+          {navLinks.map((link) => {
+            const active = isLinkActive(pathname, link);
+            return (
+              <Button
+                key={link.href}
+                variant="ghost"
+                size="sm"
+                className={
+                  active
+                    ? "text-primary font-semibold bg-primary/10 hover:bg-primary/15 hover:text-primary"
+                    : "text-muted-foreground hover:text-foreground"
+                }
+                asChild
+              >
+                <Link
+                  href={link.href}
+                  aria-current={active ? "page" : undefined}
+                >
+                  {link.label}
+                </Link>
+              </Button>
+            );
+          })}
           <Separator orientation="vertical" className="h-5 mx-2" />
           <ThemeToggle />
         </div>
@@ -95,18 +127,29 @@ export default function Navbar({ profile = defaultContent.profile }) {
           className="md:hidden bg-background border-t border-border"
         >
           <div className="px-4 py-2 space-y-1">
-            {navLinks.map((link) => (
-              <Button
-                key={link.href}
-                variant="ghost"
-                className="w-full justify-start min-h-[44px]"
-                asChild
-              >
-                <a href={link.href} onClick={() => setMobileOpen(false)}>
-                  {link.label}
-                </a>
-              </Button>
-            ))}
+            {navLinks.map((link) => {
+              const active = isLinkActive(pathname, link);
+              return (
+                <Button
+                  key={link.href}
+                  variant="ghost"
+                  className={
+                    active
+                      ? "w-full justify-start min-h-[44px] text-primary font-semibold bg-primary/10"
+                      : "w-full justify-start min-h-[44px]"
+                  }
+                  asChild
+                >
+                  <Link
+                    href={link.href}
+                    aria-current={active ? "page" : undefined}
+                    onClick={() => setMobileOpen(false)}
+                  >
+                    {link.label}
+                  </Link>
+                </Button>
+              );
+            })}
           </div>
         </div>
       )}

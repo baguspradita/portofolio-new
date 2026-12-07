@@ -9,7 +9,7 @@ export default function Skills({ categories = defaultContent.skillCategories }) 
     : defaultContent.skillCategories;
 
   return (
-    <section id="skills" className="py-16 md:py-28 bg-muted/30">
+    <section id="skills" className="py-16 md:py-28 bg-muted/30 border-t border-border">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <ScrollReveal>
           <p className="font-mono text-xs font-medium text-primary">
