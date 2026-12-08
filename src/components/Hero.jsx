@@ -22,7 +22,9 @@ export default function Hero({ profile = defaultContent.profile }) {
   const heroFocus = profile?.hero_focus || defaultContent.profile.hero_focus;
   const heroCoreStack =
     profile?.hero_core_stack || defaultContent.profile.hero_core_stack;
+  const fullName = profile?.full_name || defaultContent.profile.full_name;
   const cvUrl = getSafeMediaUrl(profile?.cv_url);
+  const avatarUrl = getSafeMediaUrl(profile?.avatar_url);
 
   return (
     <section className="pt-28 pb-20 md:pt-36 md:pb-28 border-b border-border">
@@ -89,7 +91,20 @@ export default function Hero({ profile = defaultContent.profile }) {
             </ScrollReveal>
           </div>
 
-          <ScrollReveal delay={0.1} className="lg:col-span-4">
+          <ScrollReveal delay={0.1} className="lg:col-span-4 space-y-6">
+            {avatarUrl && (
+              <div className="w-36 sm:w-40 aspect-[2/3] rounded-lg border border-border bg-zinc-200/80 dark:bg-zinc-800/90 overflow-hidden">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={avatarUrl}
+                  alt={`Portrait of ${fullName}`}
+                  width={412}
+                  height={605}
+                  fetchPriority="high"
+                  className="h-full w-full object-cover object-top"
+                />
+              </div>
+            )}
             <dl className="border-t lg:border-t-0 lg:border-l-2 border-border lg:border-primary/60 pt-6 lg:pt-0 lg:pl-5 space-y-4">
               <div>
                 <dt className="font-mono text-xs text-muted-foreground">

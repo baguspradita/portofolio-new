@@ -27,6 +27,21 @@ export default function ExperiencePage() {
     awardsAndCertifications,
   } = defaultContent;
 
+  const sectionAnchors = [
+    { id: "work", label: "Work & Internship", count: workExperiences.length },
+    {
+      id: "committees",
+      label: "Committees & Civic",
+      count: otherExperiences.length,
+    },
+    { id: "education", label: "Education", count: educationHistory.length },
+    {
+      id: "certifications",
+      label: "Certifications",
+      count: awardsAndCertifications.length,
+    },
+  ];
+
   return (
     <>
       <Navbar profile={profile} />
@@ -45,6 +60,23 @@ export default function ExperiencePage() {
                 background, and certifications.
               </p>
             </div>
+            <nav
+              aria-label="Experience sections"
+              className="flex flex-wrap gap-2 pt-6"
+            >
+              {sectionAnchors.map((section) => (
+                <a
+                  key={section.id}
+                  href={`#${section.id}`}
+                  className="inline-flex items-center gap-1.5 min-h-[44px] md:min-h-9 rounded-md border border-border bg-card px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-primary/60 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                >
+                  <span>{section.label}</span>
+                  <span className="font-mono text-muted-foreground">
+                    ({section.count})
+                  </span>
+                </a>
+              ))}
+            </nav>
           </div>
         </section>
 

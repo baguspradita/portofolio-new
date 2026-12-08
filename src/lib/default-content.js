@@ -23,6 +23,7 @@ export const defaultContent = {
       "Interested in working together? Reach out directly by email or through the profiles below.",
     contact_email: "baguspradita050205@gmail.com",
     cv_url: "",
+    avatar_url: "/assets/bagus.png",
   },
   focusAreas: [
     {
@@ -523,6 +524,12 @@ export const defaultContent = {
         "Pest PHP",
         "ZipArchive",
         "RBAC",
+      ],
+      relatedProjects: [
+        { label: "SIMAGANG", slug: "simagang-sleman" },
+        { label: "E-Retribusi", slug: "e-retribusi-diskominfo-sleman" },
+        { label: "E-Stunting", slug: "e-stunting-diskominfo-sleman" },
+        { label: "BaseFW Engine", slug: "basefw-plugin-manager-engine" },
       ],
       is_placeholder: false,
     },

@@ -89,7 +89,7 @@ export default function CertificatePreviewButton({
 
       {open && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-background/80 backdrop-blur-sm p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-background/85 p-4"
           onClick={(event) => {
             if (event.target === event.currentTarget) {
               handleClose();

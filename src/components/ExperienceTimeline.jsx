@@ -1,28 +1,83 @@
+import Link from "next/link";
 import CertificatePreviewButton from "@/components/CertificatePreviewButton";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { getSafeHttpUrl, getSafeMediaUrl } from "@/lib/utils";
 import { ExternalLink } from "lucide-react";
 
-function TimelineSection({ title, items, emptyMessage, renderEntry }) {
+function isCurrentPeriod(period) {
+  return typeof period === "string" && /\bpresent\b/i.test(period);
+}
+
+function TimelineSection({
+  id,
+  title,
+  subtitle,
+  items,
+  emptyMessage,
+  variant = "cards",
+  withSpine = false,
+  renderEntry,
+}) {
   const list = Array.isArray(items) ? items : [];
 
   return (
-    <section className="py-12 md:py-16 border-t border-border first:border-t-0">
+    <section
+      id={id}
+      className="py-12 md:py-16 border-t border-border first:border-t-0 scroll-mt-20"
+    >
       <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-        <div className="lg:col-span-4 min-w-0">
+        <div className="lg:col-span-4 min-w-0 lg:sticky lg:top-24 space-y-1.5">
           <h2 className="text-xl font-semibold tracking-tight">{title}</h2>
+          {subtitle && (
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              {subtitle}
+            </p>
+          )}
         </div>
 
         <div className="lg:col-span-8 min-w-0">
           {list.length === 0 ? (
             <p className="text-sm text-muted-foreground">{emptyMessage}</p>
-          ) : (
-            <ul className="space-y-6">
+          ) : variant === "hairline" ? (
+            <ul className="divide-y divide-border border-y border-border">
               {list.map((item, idx) => (
                 <li
                   key={item?.id ?? `${title}-${idx}`}
-                  className="rounded-lg border border-border bg-card p-6 space-y-4 min-w-0"
+                  className="py-5 space-y-3 min-w-0"
+                >
+                  {renderEntry(item)}
+                </li>
+              ))}
+            </ul>
+          ) : withSpine ? (
+            <ul className="relative space-y-6 sm:pl-6 sm:border-l sm:border-border">
+              {list.map((item, idx) => {
+                const isLatestOrCurrent = idx === 0 || isCurrentPeriod(item?.period);
+                return (
+                  <li
+                    key={item?.id ?? `${title}-${idx}`}
+                    className="relative rounded-lg border border-border bg-card p-5 sm:p-6 space-y-4 min-w-0"
+                  >
+                    <span
+                      className={`hidden sm:block absolute -left-[29px] top-7 h-2.5 w-2.5 rounded-full border-2 ${
+                        isLatestOrCurrent
+                          ? "border-primary bg-primary"
+                          : "border-border bg-background"
+                      }`}
+                      aria-hidden="true"
+                    />
+                    {renderEntry(item)}
+                  </li>
+                );
+              })}
+            </ul>
+          ) : (
+            <ul className="space-y-4">
+              {list.map((item, idx) => (
+                <li
+                  key={item?.id ?? `${title}-${idx}`}
+                  className="rounded-lg border border-border bg-card p-5 sm:p-6 space-y-4 min-w-0"
                 >
                   {renderEntry(item)}
                 </li>
@@ -74,15 +129,50 @@ function TimelineEntryHeader({
   );
 }
 
-function TimelineEntryDetails({ summary, tags, itemId }) {
+function TimelineEntryDetails({
+  summary,
+  tags,
+  relatedProjects,
+  itemId,
+  compact = false,
+}) {
+  const projectsList = Array.isArray(relatedProjects)
+    ? relatedProjects.filter(
+        (proj) => typeof proj?.slug === "string" && proj.slug.trim()
+      )
+    : [];
+
   return (
     <>
       {Array.isArray(summary) && summary.length > 0 && (
-        <ul className="space-y-2 text-sm text-muted-foreground leading-relaxed list-disc pl-5">
+        <ul
+          className={`${
+            compact ? "space-y-1.5" : "space-y-2"
+          } text-sm text-muted-foreground leading-relaxed list-disc pl-5`}
+        >
           {summary.map((bullet, bIdx) => (
             <li key={`${itemId}-b-${bIdx}`}>{bullet}</li>
           ))}
         </ul>
+      )}
+
+      {projectsList.length > 0 && (
+        <div className="pt-1 space-y-2 border-t border-border/60">
+          <p className="font-mono text-xs text-muted-foreground pt-2">
+            Case Studies Built
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {projectsList.map((proj) => (
+              <Link
+                key={proj.slug}
+                href={`/projects/${proj.slug}`}
+                className="inline-flex items-center min-h-[44px] sm:min-h-8 rounded-md border border-border bg-background px-3 py-1 text-xs font-medium text-foreground transition-colors hover:border-primary/60 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              >
+                {proj.label}
+              </Link>
+            ))}
+          </div>
+        </div>
       )}
 
       {Array.isArray(tags) && tags.length > 0 && (
@@ -108,12 +198,28 @@ export default function ExperienceTimeline({
   educationHistory = [],
   awardsAndCertifications = [],
 }) {
+  const workCount = Array.isArray(workExperiences) ? workExperiences.length : 0;
+  const committeeCount = Array.isArray(otherExperiences)
+    ? otherExperiences.length
+    : 0;
+  const educationCount = Array.isArray(educationHistory)
+    ? educationHistory.length
+    : 0;
+  const certCount = Array.isArray(awardsAndCertifications)
+    ? awardsAndCertifications.length
+    : 0;
+
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
       <TimelineSection
+        id="work"
         title="Work &amp; Internship"
+        subtitle={`${workCount} engineering ${
+          workCount === 1 ? "internship" : "internships"
+        } across Sleman, Yogyakarta.`}
         items={workExperiences}
         emptyMessage="No work or internship entries added yet."
+        withSpine
         renderEntry={(item) => (
           <>
             <TimelineEntryHeader
@@ -126,6 +232,7 @@ export default function ExperienceTimeline({
             <TimelineEntryDetails
               summary={item.summary}
               tags={item.tags}
+              relatedProjects={item.relatedProjects}
               itemId={item.id}
             />
           </>
@@ -133,9 +240,12 @@ export default function ExperienceTimeline({
       />
 
       <TimelineSection
+        id="committees"
         title="Committees &amp; Civic Experience"
+        subtitle={`${committeeCount} public & electoral committee roles in Bantul.`}
         items={otherExperiences}
         emptyMessage="No committee or civic roles added yet."
+        variant="hairline"
         renderEntry={(item) => (
           <>
             <TimelineEntryHeader
@@ -149,15 +259,19 @@ export default function ExperienceTimeline({
               summary={item.summary}
               tags={item.tags}
               itemId={item.id}
+              compact
             />
           </>
         )}
       />
 
       <TimelineSection
+        id="education"
         title="Education"
+        subtitle={`${educationCount} academic programs in Informatics & Software Engineering.`}
         items={educationHistory}
         emptyMessage="No education entries added yet."
+        withSpine
         renderEntry={(item) => (
           <>
             <TimelineEntryHeader
@@ -178,7 +292,11 @@ export default function ExperienceTimeline({
       />
 
       <TimelineSection
+        id="certifications"
         title="Awards &amp; Certifications"
+        subtitle={`${certCount} verified training and competency ${
+          certCount === 1 ? "credential" : "credentials"
+        }.`}
         items={awardsAndCertifications}
         emptyMessage="No awards or certifications added yet."
         renderEntry={(item) => {
