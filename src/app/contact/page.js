@@ -17,9 +17,9 @@ export const metadata = {
 
 export default function ContactPage() {
   return (
-    <>
+    <div className="min-h-screen flex flex-col">
       <Navbar profile={defaultContent.profile} />
-      <main id="main-content">
+      <main id="main-content" className="flex-1 flex flex-col justify-center">
         <Contact
           profile={defaultContent.profile}
           socialLinks={defaultContent.socialLinks}
@@ -28,6 +28,6 @@ export default function ContactPage() {
         />
       </main>
       <Footer profile={defaultContent.profile} />
-    </>
+    </div>
   );
 }

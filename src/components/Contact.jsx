@@ -1,9 +1,12 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { Button } from "@/components/ui/button";
 import { defaultContent } from "@/lib/default-content";
 import { getIconComponent } from "@/lib/icons";
 import { CONTROL_CHAR_PATTERN, getSafeHttpUrl } from "@/lib/utils";
-import { ExternalLink, Mail } from "lucide-react";
+import { Check, Copy, ExternalLink, Mail } from "lucide-react";
 
 const BASIC_EMAIL_PATTERN = /^[^\s@<>?]+@[^\s@<>?]+\.[^\s@<>?]+$/;
 
@@ -31,6 +34,17 @@ export default function Contact({
   const PageHeading = headingLevel === "h1" ? "h1" : "h2";
   const CardHeading = headingLevel === "h1" ? "h2" : "h3";
 
+  const [copyState, setCopyState] = useState("idle");
+  const copyTimerRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) {
+        clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
+
   const activeProfile = profile ?? defaultContent.profile;
   const contactHeading =
     activeProfile?.contact_heading || defaultContent.profile.contact_heading;
@@ -44,6 +58,8 @@ export default function Contact({
   const availabilityText =
     activeProfile?.availability_text ||
     defaultContent.profile.availability_text;
+  const locationText =
+    activeProfile?.location || defaultContent.profile.location;
   const contactEmail = getSafeContactEmail(activeProfile);
 
   const rawSocialLinks = Array.isArray(socialLinks)
@@ -62,25 +78,60 @@ export default function Contact({
 
   const hasChannels = Boolean(contactEmail) || safeSocialLinks.length > 0;
 
+  const handleCopyEmail = async () => {
+    if (!contactEmail) return;
+    let didCopy = false;
+
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(contactEmail);
+        didCopy = true;
+      }
+    } catch {
+      didCopy = false;
+    }
+
+    if (!didCopy) {
+      try {
+        const area = document.createElement("textarea");
+        area.value = contactEmail;
+        area.setAttribute("readonly", "");
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+        didCopy = document.execCommand("copy");
+        document.body.removeChild(area);
+      } catch {
+        didCopy = false;
+      }
+    }
+
+    setCopyState(didCopy ? "copied" : "error");
+    if (copyTimerRef.current) {
+      clearTimeout(copyTimerRef.current);
+    }
+    copyTimerRef.current = setTimeout(() => {
+      setCopyState("idle");
+    }, 2500);
+  };
+
   return (
     <section
       id="contact"
       className={
-        standalone ? "pt-28 pb-16 md:pt-36 md:pb-24" : "py-16 md:py-28 bg-muted/30"
+        standalone ? "pt-28 pb-16 md:pt-32 md:pb-20" : "py-16 md:py-28 bg-muted/30"
       }
     >
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           <ScrollReveal className="lg:col-span-5 min-w-0">
             <div>
-              <p className="font-mono text-xs font-medium text-primary">
-                Contact
-              </p>
               <PageHeading
                 className={
                   headingLevel === "h1"
-                    ? "text-3xl sm:text-5xl font-bold tracking-tight mt-2"
-                    : "text-3xl md:text-4xl font-bold tracking-tight mt-2"
+                    ? "text-3xl sm:text-5xl font-bold tracking-tight"
+                    : "text-3xl md:text-4xl font-bold tracking-tight"
                 }
               >
                 {contactHeading}
@@ -89,22 +140,34 @@ export default function Contact({
                 {contactSubheading}
               </p>
 
-              <div className="mt-6 pt-6 border-t border-border space-y-1.5">
-                <p className="font-mono text-xs text-muted-foreground">
-                  Status
-                </p>
-                <p className="flex items-center gap-2 text-sm font-medium text-foreground">
-                  <span
-                    className={`h-2 w-2 rounded-full shrink-0 ${
-                      isAvailable
-                        ? "bg-emerald-600 dark:bg-emerald-400"
-                        : "bg-muted-foreground"
-                    }`}
-                    aria-hidden="true"
-                  />
-                  <span>{availabilityText}</span>
-                </p>
-              </div>
+              <dl className="mt-6 pt-6 border-t border-border space-y-4">
+                <div className="space-y-1">
+                  <dt className="font-mono text-xs text-muted-foreground">
+                    Status
+                  </dt>
+                  <dd className="flex items-center gap-2 text-sm font-medium text-foreground">
+                    <span
+                      className={`h-2 w-2 rounded-full shrink-0 ${
+                        isAvailable
+                          ? "bg-emerald-600 dark:bg-emerald-400"
+                          : "bg-muted-foreground"
+                      }`}
+                      aria-hidden="true"
+                    />
+                    <span>{availabilityText}</span>
+                  </dd>
+                </div>
+                {locationText && (
+                  <div className="space-y-1">
+                    <dt className="font-mono text-xs text-muted-foreground">
+                      Location
+                    </dt>
+                    <dd className="text-sm font-medium text-foreground">
+                      {locationText}
+                    </dd>
+                  </div>
+                )}
+              </dl>
             </div>
           </ScrollReveal>
 
@@ -120,27 +183,62 @@ export default function Contact({
                 <div className="space-y-4">
                   <div className="space-y-1.5">
                     <p className="font-mono text-xs text-muted-foreground">
-                      Direct Message
+                      Direct Email
                     </p>
                     <CardHeading className="text-xl font-semibold tracking-tight text-foreground">
                       Start a conversation
                     </CardHeading>
                     <p className="text-sm text-muted-foreground leading-relaxed">
-                      Open a new email draft addressed directly to me for
-                      projects, internships, or collaboration inquiries.
+                      Send an email directly using your mail app or copy the
+                      address below.
                     </p>
                   </div>
 
-                  <div className="pt-1">
-                    <Button
-                      asChild
-                      className="min-h-[44px] md:min-h-[44px] md:h-auto px-5"
+                  <div className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-border bg-background px-4 py-2.5">
+                    <a
+                      href={`mailto:${contactEmail}`}
+                      className="inline-flex min-h-[44px] md:min-h-8 items-center font-mono text-xs sm:text-sm font-medium text-foreground hover:text-primary transition-colors break-all rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                     >
-                      <a
-                        href={`https://mail.google.com/mail/?view=cm&to=${encodeURIComponent(contactEmail)}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
+                      {contactEmail}
+                    </a>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      onClick={handleCopyEmail}
+                      aria-label={
+                        copyState === "copied"
+                          ? "Email address copied"
+                          : copyState === "error"
+                            ? `Copy failed. Select ${contactEmail} to copy`
+                            : `Copy email address ${contactEmail}`
+                      }
+                    >
+                      {copyState === "copied" ? (
+                        <Check className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+                      ) : (
+                        <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                      )}
+                      <span>
+                        {copyState === "copied"
+                          ? "Copied"
+                          : copyState === "error"
+                            ? "Select to Copy"
+                            : "Copy Email"}
+                      </span>
+                    </Button>
+                    <span className="sr-only" aria-live="polite">
+                      {copyState === "copied"
+                        ? `Copied ${contactEmail} to clipboard`
+                        : copyState === "error"
+                          ? `Clipboard blocked. Select ${contactEmail} to copy manually.`
+                          : ""}
+                    </span>
+                  </div>
+
+                  <div className="pt-1">
+                    <Button asChild>
+                      <a href={`mailto:${contactEmail}`}>
                         <Mail className="h-4 w-4" aria-hidden="true" />
                         <span>Send an Email</span>
                       </a>

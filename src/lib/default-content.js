@@ -22,6 +22,7 @@ export const defaultContent = {
     contact_subheading:
       "Interested in working together? Reach out directly by email or through the profiles below.",
     contact_email: "baguspradita050205@gmail.com",
+    location: "Yogyakarta, Indonesia",
     cv_url: "",
     avatar_url: "/assets/bagus.png",
   },
