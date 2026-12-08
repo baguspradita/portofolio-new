@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { useState } from "react";
 import CertificatePreviewButton from "@/components/CertificatePreviewButton";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -24,7 +27,7 @@ function TimelineSection({
   return (
     <section
       id={id}
-      className="py-12 md:py-16 border-t border-border first:border-t-0 scroll-mt-20"
+      className="py-12 md:py-16 scroll-mt-20"
     >
       <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
         <div className="lg:col-span-4 min-w-0 lg:sticky lg:top-24 space-y-1.5">
@@ -198,6 +201,8 @@ export default function ExperienceTimeline({
   educationHistory = [],
   awardsAndCertifications = [],
 }) {
+  const [activeFilter, setActiveFilter] = useState("all");
+
   const workCount = Array.isArray(workExperiences) ? workExperiences.length : 0;
   const committeeCount = Array.isArray(otherExperiences)
     ? otherExperiences.length
@@ -208,145 +213,198 @@ export default function ExperienceTimeline({
   const certCount = Array.isArray(awardsAndCertifications)
     ? awardsAndCertifications.length
     : 0;
+  const totalCount = workCount + committeeCount + educationCount + certCount;
+
+  const filterTabs = [
+    { id: "all", label: "All", count: totalCount },
+    { id: "work", label: "Work & Internship", count: workCount },
+    { id: "committees", label: "Committees & Civic", count: committeeCount },
+    { id: "education", label: "Education", count: educationCount },
+    { id: "certifications", label: "Certifications", count: certCount },
+  ];
+
+  const showSection = (sectionId) =>
+    activeFilter === "all" || activeFilter === sectionId;
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-      <TimelineSection
-        id="work"
-        title="Work &amp; Internship"
-        subtitle={`${workCount} engineering ${
-          workCount === 1 ? "internship" : "internships"
-        } across Sleman, Yogyakarta.`}
-        items={workExperiences}
-        emptyMessage="No work or internship entries added yet."
-        withSpine
-        renderEntry={(item) => (
-          <>
-            <TimelineEntryHeader
-              title={item.role}
-              subtitle={item.organization}
-              period={item.period}
-              location={item.location}
-              isPlaceholder={item.is_placeholder}
-            />
-            <TimelineEntryDetails
-              summary={item.summary}
-              tags={item.tags}
-              relatedProjects={item.relatedProjects}
-              itemId={item.id}
-            />
-          </>
-        )}
-      />
-
-      <TimelineSection
-        id="committees"
-        title="Committees &amp; Civic Experience"
-        subtitle={`${committeeCount} public & electoral committee roles in Bantul.`}
-        items={otherExperiences}
-        emptyMessage="No committee or civic roles added yet."
-        variant="hairline"
-        renderEntry={(item) => (
-          <>
-            <TimelineEntryHeader
-              title={item.role}
-              subtitle={item.organization}
-              period={item.period}
-              location={item.location}
-              isPlaceholder={item.is_placeholder}
-            />
-            <TimelineEntryDetails
-              summary={item.summary}
-              tags={item.tags}
-              itemId={item.id}
-              compact
-            />
-          </>
-        )}
-      />
-
-      <TimelineSection
-        id="education"
-        title="Education"
-        subtitle={`${educationCount} academic programs in Informatics & Software Engineering.`}
-        items={educationHistory}
-        emptyMessage="No education entries added yet."
-        withSpine
-        renderEntry={(item) => (
-          <>
-            <TimelineEntryHeader
-              title={item.degree}
-              subtitle={item.institution}
-              period={item.period}
-              location={item.location}
-              isPlaceholder={item.is_placeholder}
-            />
-
-            {item.details && (
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                {item.details}
-              </p>
-            )}
-          </>
-        )}
-      />
-
-      <TimelineSection
-        id="certifications"
-        title="Awards &amp; Certifications"
-        subtitle={`${certCount} verified training and competency ${
-          certCount === 1 ? "credential" : "credentials"
-        }.`}
-        items={awardsAndCertifications}
-        emptyMessage="No awards or certifications added yet."
-        renderEntry={(item) => {
-          const safeCertificateUrl = getSafeMediaUrl(item.certificate_url);
-          const safeCredentialUrl = getSafeHttpUrl(item.credential_url);
-
+      <div
+        role="group"
+        aria-label="Filter experience sections"
+        className="flex flex-wrap items-center gap-2 border-b border-border py-4"
+      >
+        {filterTabs.map((tab) => {
+          const isActive = activeFilter === tab.id;
           return (
+            <Button
+              key={tab.id}
+              type="button"
+              size="sm"
+              variant={isActive ? "default" : "outline"}
+              aria-pressed={isActive}
+              onClick={() => setActiveFilter(tab.id)}
+              className="font-mono text-xs"
+            >
+              <span>{tab.label}</span>
+              <span
+                className={isActive ? "opacity-80" : "text-muted-foreground"}
+              >
+                ({tab.count})
+              </span>
+            </Button>
+          );
+        })}
+      </div>
+
+      <div className="divide-y divide-border">
+      {showSection("work") && (
+        <TimelineSection
+          id="work"
+          title="Work &amp; Internship"
+          subtitle={`${workCount} engineering ${
+            workCount === 1 ? "internship" : "internships"
+          } across Sleman, Yogyakarta.`}
+          items={workExperiences}
+          emptyMessage="No work or internship entries added yet."
+          withSpine
+          renderEntry={(item) => (
             <>
               <TimelineEntryHeader
-                title={item.title}
-                subtitle={item.issuer}
-                meta={item.credential_id}
+                title={item.role}
+                subtitle={item.organization}
                 period={item.period}
+                location={item.location}
+                isPlaceholder={item.is_placeholder}
+              />
+              <TimelineEntryDetails
+                summary={item.summary}
+                tags={item.tags}
+                relatedProjects={item.relatedProjects}
+                itemId={item.id}
+              />
+            </>
+          )}
+        />
+      )}
+
+      {showSection("committees") && (
+        <TimelineSection
+          id="committees"
+          title="Committees &amp; Civic Experience"
+          subtitle={`${committeeCount} public & electoral committee roles in Bantul.`}
+          items={otherExperiences}
+          emptyMessage="No committee or civic roles added yet."
+          variant="hairline"
+          renderEntry={(item) => (
+            <>
+              <TimelineEntryHeader
+                title={item.role}
+                subtitle={item.organization}
+                period={item.period}
+                location={item.location}
+                isPlaceholder={item.is_placeholder}
+              />
+              <TimelineEntryDetails
+                summary={item.summary}
+                tags={item.tags}
+                itemId={item.id}
+                compact
+              />
+            </>
+          )}
+        />
+      )}
+
+      {showSection("education") && (
+        <TimelineSection
+          id="education"
+          title="Education"
+          subtitle={`${educationCount} academic programs in Informatics & Software Engineering.`}
+          items={educationHistory}
+          emptyMessage="No education entries added yet."
+          withSpine
+          renderEntry={(item) => (
+            <>
+              <TimelineEntryHeader
+                title={item.degree}
+                subtitle={item.institution}
+                period={item.period}
+                location={item.location}
                 isPlaceholder={item.is_placeholder}
               />
 
-              {item.description && (
+              {item.details && (
                 <p className="text-sm text-muted-foreground leading-relaxed">
-                  {item.description}
+                  {item.details}
                 </p>
               )}
-
-              {(safeCertificateUrl || safeCredentialUrl) && (
-                <div className="flex flex-wrap items-center gap-2 pt-1">
-                  {safeCertificateUrl && (
-                    <CertificatePreviewButton
-                      title={item.title}
-                      issuer={item.issuer}
-                      period={item.period}
-                      certificateUrl={safeCertificateUrl}
-                    />
-                  )}
-                  {safeCredentialUrl && (
-                    <Button variant="outline" size="sm" asChild>
-                      <a
-                        href={safeCredentialUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        <span>Verify Credential</span>
-                        <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                      </a>
-                    </Button>
-                  )}
-                </div>
-              )}
             </>
-          );
-        }}
-      />
+          )}
+        />
+      )}
+
+      {showSection("certifications") && (
+        <TimelineSection
+          id="certifications"
+          title="Awards &amp; Certifications"
+          subtitle={`${certCount} verified training and competency ${
+            certCount === 1 ? "credential" : "credentials"
+          }.`}
+          items={awardsAndCertifications}
+          emptyMessage="No awards or certifications added yet."
+          renderEntry={(item) => {
+            const safeCertificateUrl = getSafeMediaUrl(item.certificate_url);
+            const safeCredentialUrl = getSafeHttpUrl(item.credential_url);
+
+            return (
+              <>
+                <TimelineEntryHeader
+                  title={item.title}
+                  subtitle={item.issuer}
+                  meta={item.credential_id}
+                  period={item.period}
+                  isPlaceholder={item.is_placeholder}
+                />
+
+                {item.description && (
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    {item.description}
+                  </p>
+                )}
+
+                {(safeCertificateUrl || safeCredentialUrl) && (
+                  <div className="flex flex-wrap items-center gap-2 pt-1">
+                    {safeCertificateUrl && (
+                      <CertificatePreviewButton
+                        title={item.title}
+                        issuer={item.issuer}
+                        period={item.period}
+                        certificateUrl={safeCertificateUrl}
+                      />
+                    )}
+                    {safeCredentialUrl && (
+                      <Button variant="outline" size="sm" asChild>
+                        <a
+                          href={safeCredentialUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          <span>Verify Credential</span>
+                          <ExternalLink
+                            className="h-3.5 w-3.5"
+                            aria-hidden="true"
+                          />
+                        </a>
+                      </Button>
+                    )}
+                  </div>
+                )}
+              </>
+            );
+          }}
+        />
+      )}
+      </div>
     </div>
   );
 }

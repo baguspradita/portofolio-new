@@ -16,10 +16,10 @@ export default function Projects({
       : allProjects;
 
   return (
-    <section id="projects" className="py-16 md:py-28 border-t border-border">
+    <section id="projects" className="py-14 md:py-24 border-t border-border">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <ScrollReveal>
-          <div className="flex flex-wrap items-end justify-between gap-4 mb-12">
+          <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
             <h2 className="text-3xl md:text-4xl font-bold tracking-tight">
               {limit ? "Featured Projects" : "Selected Projects"}
             </h2>

@@ -10,12 +10,12 @@ export const defaultContent = {
     is_available: true,
     availability_text: "Open to work & internships",
     hero_focus: "REST APIs, Databases & Web UI",
-    hero_core_stack: "Laravel, Express.js, React, SQL",
+    hero_core_stack: "PHP, Laravel, Express.js, React, MySQL",
     about_heading: "Building across backend and frontend",
     about_bio_1:
       "I am a 7th-semester Informatics student focused on full-stack web application development. My work spans both backend and frontend engineering, from designing database schemas and server logic to building responsive, easy-to-use interfaces.",
     about_bio_2:
-      "I enjoy learning new tools, strengthening my programming fundamentals, and applying what I study across real web projects. For me, each project is an opportunity to solve concrete problems and improve as a developer.",
+      "Through web development internships at Diskominfo Kabupaten Sleman and Jogja Media Web, I have worked on migrating legacy PHP systems, organizing relational MySQL schemas, and building responsive web applications for operational use.",
     education_program: "Undergraduate Informatics Program",
     education_status: "7th-semester student",
     contact_heading: "Get in Touch",

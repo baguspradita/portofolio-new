@@ -27,12 +27,12 @@ export default function Hero({ profile = defaultContent.profile }) {
   const avatarUrl = getSafeMediaUrl(profile?.avatar_url);
 
   return (
-    <section className="pt-28 pb-20 md:pt-36 md:pb-28 border-b border-border">
+    <section className="pt-24 pb-12 sm:pt-28 sm:pb-16 lg:pt-36 lg:pb-24 border-b border-border">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-end">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-end">
           <div className="lg:col-span-8">
             <ScrollReveal>
-              <h1 className="text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight leading-[1.1] mb-6">
+              <h1 className="text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight leading-[1.1] mb-5 sm:mb-6">
                 {nameLines.map((line, index) => (
                   <Fragment key={`${index}-${line}`}>
                     {index > 0 && <br />}
@@ -64,7 +64,8 @@ export default function Hero({ profile = defaultContent.profile }) {
                     Get in Touch
                   </Link>
                 </Button>
-                {cvUrl ? (
+                {/* Optional CV button renders automatically once profile.cv_url is configured */}
+                {cvUrl && (
                   <Button variant="outline" asChild>
                     <a
                       href={cvUrl}
@@ -76,24 +77,17 @@ export default function Hero({ profile = defaultContent.profile }) {
                       <span>Download CV (PDF)</span>
                     </a>
                   </Button>
-                ) : (
-                  // TODO: Set cv_url in src/lib/default-content.js (e.g. /cv.pdf) once public/cv.pdf is uploaded.
-                  <Button
-                    variant="outline"
-                    disabled
-                    title="Upload public/cv.pdf and set cv_url in src/lib/default-content.js"
-                  >
-                    <Download className="h-4 w-4" aria-hidden="true" />
-                    <span>CV (Coming Soon)</span>
-                  </Button>
                 )}
               </div>
             </ScrollReveal>
           </div>
 
-          <ScrollReveal delay={0.1} className="lg:col-span-4 space-y-6">
+          <ScrollReveal
+            delay={0.1}
+            className="lg:col-span-4 flex flex-row items-center gap-4 sm:gap-6 lg:flex-col lg:items-start"
+          >
             {avatarUrl && (
-              <div className="w-36 sm:w-40 aspect-[2/3] rounded-lg border border-border bg-zinc-200/80 dark:bg-zinc-800/90 overflow-hidden">
+              <div className="w-24 sm:w-32 lg:w-40 aspect-[2/3] shrink-0 rounded-lg border border-border bg-zinc-200/80 dark:bg-zinc-800/90 overflow-hidden">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={avatarUrl}
@@ -105,7 +99,7 @@ export default function Hero({ profile = defaultContent.profile }) {
                 />
               </div>
             )}
-            <dl className="border-t lg:border-t-0 lg:border-l-2 border-border lg:border-primary/60 pt-6 lg:pt-0 lg:pl-5 space-y-4">
+            <dl className="min-w-0 flex-1 border-l-2 border-primary/60 pl-4 lg:pl-5 space-y-3 sm:space-y-4">
               <div>
                 <dt className="font-mono text-xs text-muted-foreground">
                   Status

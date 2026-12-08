@@ -1,6 +1,8 @@
+import Link from "next/link";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { defaultContent } from "@/lib/default-content";
 import { getIconComponent } from "@/lib/icons";
+import { ArrowRight } from "lucide-react";
 
 export default function About({
   profile = defaultContent.profile,
@@ -15,9 +17,9 @@ export default function About({
     : defaultContent.focusAreas;
 
   return (
-    <section id="about" className="py-16 md:py-28">
+    <section id="about" className="py-14 md:py-24">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-5 gap-12 lg:gap-16 items-start">
+        <div className="grid lg:grid-cols-5 gap-10 lg:gap-16 items-start">
           <div className="lg:col-span-3 space-y-6">
             <ScrollReveal>
               <h2 className="text-3xl md:text-4xl font-bold tracking-tight">
@@ -29,6 +31,15 @@ export default function About({
               <div className="space-y-4 text-muted-foreground leading-relaxed">
                 <p>{aboutBio1}</p>
                 <p>{aboutBio2}</p>
+              </div>
+              <div className="pt-4">
+                <Link
+                  href="/experience"
+                  className="inline-flex items-center gap-1.5 min-h-[44px] md:min-h-9 font-mono text-xs font-medium text-primary hover:underline rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                >
+                  <span>View internships &amp; certifications</span>
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
               </div>
             </ScrollReveal>
           </div>

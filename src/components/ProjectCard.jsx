@@ -11,7 +11,7 @@ import { Button } from "@/components/ui/button";
 import { GithubIcon } from "@/lib/icons";
 import { resolveDemoLink, resolveRepoLinks } from "@/lib/projects";
 import { getSafeMediaUrl, isVideoMediaUrl } from "@/lib/utils";
-import { ArrowRight, ExternalLink } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 
 const MAX_VISIBLE_TECH = 6;
 
@@ -71,7 +71,7 @@ export default function ProjectCard({ project, headingLevel = "h3" }) {
           {detailHref ? (
             <Link
               href={detailHref}
-              className="hover:text-primary transition-colors rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              className="inline-flex items-center min-h-[44px] md:min-h-0 hover:text-primary transition-colors rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
               {project?.title}
             </Link>
@@ -156,7 +156,6 @@ export default function ProjectCard({ project, headingLevel = "h3" }) {
             >
               <Link href={detailHref}>
                 <span>Details</span>
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 <span className="sr-only"> for {project?.title}</span>
               </Link>
             </Button>
