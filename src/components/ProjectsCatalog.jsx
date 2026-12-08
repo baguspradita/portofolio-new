@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { defaultContent } from "@/lib/default-content";
 import { getPublishedProjects } from "@/lib/projects";
 
-const CORE_FILTER_KEYS = ["Full-Stack", "REST API", "Laravel", "Flutter", "Express"];
+const CORE_FILTER_KEYS = ["Full-Stack", "REST API", "Laravel", "PHP", "Flutter", "Express"];
 
 function matchesFilter(project, filterKey) {
   if (filterKey === "All") return true;

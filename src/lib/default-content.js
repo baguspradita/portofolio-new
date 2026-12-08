@@ -13,11 +13,11 @@ export const defaultContent = {
     hero_core_stack: "Laravel, Express.js, React, SQL",
     about_heading: "Building across backend and frontend",
     about_bio_1:
-      "I am a 6th-semester Informatics student focused on full-stack web application development. My work spans both backend and frontend engineering, from designing database schemas and server logic to building responsive, easy-to-use interfaces.",
+      "I am a 7th-semester Informatics student focused on full-stack web application development. My work spans both backend and frontend engineering, from designing database schemas and server logic to building responsive, easy-to-use interfaces.",
     about_bio_2:
       "I enjoy learning new tools, strengthening my programming fundamentals, and applying what I study across real web projects. For me, each project is an opportunity to solve concrete problems and improve as a developer.",
     education_program: "Undergraduate Informatics Program",
-    education_status: "6th-semester student",
+    education_status: "7th-semester student",
     contact_heading: "Get in Touch",
     contact_subheading:
       "Interested in working together? Reach out directly by email or through the profiles below.",
@@ -44,7 +44,7 @@ export const defaultContent = {
     {
       id: "11111111-1111-4111-8111-111111111103",
       title: "Computer Science",
-      description: "6th-semester Informatics undergraduate student.",
+      description: "7th-semester Informatics undergraduate student.",
       icon_key: "graduation-cap",
       sort_order: 3,
     },
@@ -281,13 +281,13 @@ export const defaultContent = {
       title:
         "SIMAGANG: Internship Registration & Placement System (Kejaksaan Negeri Sleman)",
       project_type: "Full-Stack",
-      role: "Solo Developer",
+      role: "Web Developer Intern",
       problem:
         "Managing student and vocational internship applications, document verification, dual-pool quotas, and mentor rotations manually across departments created administrative bottlenecks.",
       solution:
         "Built a Laravel 13 and MySQL portal featuring an applicant dashboard with private document storage, real-time FCFS quota tracking, automated 14-day prosecutor mentor rotation, period archiving, and PDF reporting.",
       description:
-        "Internship registration and placement management system for Kejaksaan Negeri Sleman built with Laravel 13, PHP 8.3, MySQL, Blade, Tailwind CSS v4, and Pest PHP.",
+        "Internship registration and placement management system for Kejaksaan Negeri Sleman developed during an internship at Diskominfo Kabupaten Sleman using Laravel 13, PHP 8.3, MySQL, Blade, Tailwind CSS v4, and Pest PHP.",
       highlights: [
         "Public landing page tracking active period schedules and real-time FCFS dual-pool quotas.",
         "Applicant portal with private document uploads and daily YYYYMMDD-NNN registration numbering.",
@@ -315,7 +315,7 @@ export const defaultContent = {
       slug: "aethernote",
       title: "AetherNote",
       project_type: "Full-Stack",
-      role: "Solo Full-Stack Developer",
+      role: "Solo Developer",
       problem:
         "Needed a lightweight personal notes and journaling app with persistent cloud storage and private user access.",
       solution:
@@ -372,6 +372,113 @@ export const defaultContent = {
       is_published: true,
       sort_order: 4,
     },
+    {
+      id: "44444444-4444-4444-8444-444444444406",
+      slug: "e-retribusi-diskominfo-sleman",
+      title:
+        "E-Retribusi: Regional Levy Management Migration (Diskominfo Sleman)",
+      project_type: "Full-Stack",
+      role: "Web Developer Intern",
+      problem:
+        "The legacy e-Retribusi system ran on Bootstrap 3 SmartAdmin with inline SQL queries, Oracle-dialect syntax remnants, MD5 password hashes, missing CSRF protections, and an unimplemented dashboard, making PHP 8.4 maintenance difficult.",
+      solution:
+        "Migrated 15 domain modules across Pasar, Rusunawa, and Sampah plus RBAC access control into Diskominfo Sleman's basefw (PHP PDO + Sneat Bootstrap 5) framework with prepared queries, SQL migration scripts, lazy MD5-to-bcrypt rehashing, and DataTables interfaces.",
+      description:
+        "Migration of Diskominfo Sleman's e-Retribusi regional levy system from a legacy custom PHP/SmartAdmin codebase into the agency's basefw (PDO + Sneat Bootstrap 5) architecture across Pasar, Rusunawa, and Sampah sectors.",
+      highlights: [
+        "Migrated 15 domain modules covering master data, payment inquiry, 12-month pivot tables, receivables and realization reports, Excel/PDF exports, and Excel imports.",
+        "Converted Oracle-style SQL expressions to MySQL with PDO parameter binding, preserved 6 production-aligned transactional tables, and added idempotent payment status reconciliation.",
+        "Hardened authentication and endpoints with CSRF validation, RBAC action authorization, and transparent MD5-to-bcrypt password rehashing on login.",
+        "Rebuilt SmartAdmin and jsGrid views into Sneat Bootstrap 5 with scoped jQuery SPA handlers and DataTables helpers verified across 14 functional test scenarios.",
+      ],
+      tech_stack: [
+        "PHP 8.4",
+        "MySQL",
+        "PDO",
+        "Bootstrap 5",
+        "jQuery",
+        "DataTables",
+        "Highcharts",
+      ],
+      github_url: "https://github.com/baguspradita/kominfo-e-retribusi.git",
+      github_backend_url: null,
+      github_frontend_url: null,
+      demo_url: null,
+      media_url: null,
+      is_published: true,
+      sort_order: 5,
+    },
+    {
+      id: "44444444-4444-4444-8444-444444444407",
+      slug: "e-stunting-diskominfo-sleman",
+      title:
+        "E-Stunting: Dynamic Portal CMS & Geospatial Dashboard (Diskominfo Sleman)",
+      project_type: "Full-Stack",
+      role: "Web Developer Intern",
+      problem:
+        "The initial e-Stunting portal consisted of a static landing page without database-backed CMS management, lacked admin controls for active periods and CTA visibility, and offered only a single minimal dashboard route without regional breakdown or live matrix updates.",
+      solution:
+        "Built a modular PHP 8 BaseFW platform featuring 7 database-driven public landing sections, 7 RBAC-protected CMS modules with XSS sanitization, an 8-tab Leaflet GeoJSON and Chart.js geospatial analytics portal covering 17 Kapanewon and 86 Kalurahan, and CRC32 ETag live-matrix caching.",
+      description:
+        "Dynamic regional stunting monitoring portal and modular CMS for Diskominfo Sleman built with PHP 8 BaseFW (PDO), MySQL, Sneat Bootstrap 5, Leaflet.js GeoJSON maps, Chart.js, and DataTables.",
+      highlights: [
+        "Built 7 modular admin CMS sections (CmsHero, CmsProfil, CmsInovasi, CmsBerita, CmsDokumen, CmsRegulasi, CmsFooter) with RBAC authorization, CSRF guards, file uploads, and XSS sanitization via CmsHelper.",
+        "Developed an 8-tab public analytics and geospatial dashboard powered by Leaflet.js GeoJSON polygons (17 Kapanewon, 86 Kalurahan), Chart.js, and Highcharts reading live matrix data.",
+        "Added system controls for year/semester periods (SettingTahun), CTA visibility toggles, public portal switches, and CRC32 aggregate ETag caching on stunting-data.php.",
+        "Aligned BPS regional codes across 103 SQL migrations, supported Excel/CSV matrix imports and PDF/XLSX exports, and patched DataTables/jQuery compatibility issues.",
+      ],
+      tech_stack: [
+        "PHP 8",
+        "MySQL",
+        "Bootstrap 5",
+        "jQuery",
+        "Leaflet.js",
+        "Chart.js",
+        "GeoJSON",
+      ],
+      github_url: "https://github.com/baguspradita/kominfo-e-stunting.git",
+      github_backend_url: null,
+      github_frontend_url: null,
+      demo_url: null,
+      media_url: null,
+      is_published: true,
+      sort_order: 6,
+    },
+    {
+      id: "44444444-4444-4444-8444-444444444408",
+      slug: "basefw-plugin-manager-engine",
+      title: "BaseFW Plugin Manager & Export-Import Engine (Diskominfo Sleman)",
+      project_type: "Full-Stack",
+      role: "Web Developer Intern",
+      problem:
+        "Transferring modules across BaseFW applications required manually copying module folders, importing SQL in phpMyAdmin, and re-registering menus, controller actions, and group permissions, risking missed external dependencies, SQL key collisions (Error 1062), Zip Slip uploads, and accidental business data exposure.",
+      solution:
+        "Built a self-contained plugin distribution ecosystem (ExportPlugin and Plugin) using native PHP ZipArchive, recursive require/include dependency scanning, DDL-only MySQL schema and Stored Function extraction, in-memory pre-inspection, Git-deduplicated SQL migrations, and Runtime Self-Healing action provisioning in service.php.",
+      description:
+        "Module packaging, DDL-only export, and ZIP lifecycle management engine for Diskominfo Sleman's BaseFW framework using PHP 8 PDO, native ZipArchive, Sneat Bootstrap 5, and DataTables.",
+      highlights: [
+        "Built ExportPlugin with Single Module and Menu Group Bundle modes, recursive external dependency scanning (extra_files/), MySQL Stored Function discovery with DEFINER stripping, and non-destructive DDL-only export.",
+        "Engineered the Plugin lifecycle manager with in-memory archive inspection, ZIP magic-byte and realpath() Zip Slip confinement, multi-delimiter SQL execution tolerant of Error 1062, and clean uninstall.",
+        "Automated Git-friendly migration file synchronization using normalized SQL MD5 hashing with protection for 25 core framework migrations and reference tables (ref_*).",
+        "Implemented Runtime Self-Healing admin action provisioning in service.php and verified complex module bundle portability between basefw-stunting and basefw-og across functional audit checks.",
+      ],
+      tech_stack: [
+        "PHP 8",
+        "MySQL",
+        "PDO",
+        "ZipArchive",
+        "Bootstrap 5",
+        "jQuery",
+        "DataTables",
+      ],
+      github_url: "https://github.com/baguspradita/basefw-export-import.git",
+      github_backend_url: null,
+      github_frontend_url: null,
+      demo_url: null,
+      media_url: null,
+      is_published: true,
+      sort_order: 7,
+    },
   ],
   socialLinks: [
     {
@@ -389,59 +496,150 @@ export const defaultContent = {
       sort_order: 2,
     },
   ],
-  // TODO: Replace bracketed placeholder entries below with your real experience details.
-  // Set `is_placeholder: false` once an entry contains real data.
   workExperiences: [
     {
       id: "exp-work-1",
-      role: "[Role / Position Title]",
-      organization: "[Company, Agency, or Client Name]",
-      period: "[Month YYYY - Month YYYY]",
-      location: "[City / Remote]",
+      role: "Web Developer Intern",
+      organization: "Dinas Komunikasi dan Informatika Kabupaten Sleman",
+      period: "13 Jul 2026 - 31 Dec 2026",
+      location: "Sleman, Yogyakarta",
       summary: [
-        "[Key technical responsibility or feature delivered]",
-        "[Architecture decision, API work, or collaboration outcome]",
+        "Built SIMAGANG, a Laravel 13 and MySQL internship registration and placement portal for Kejaksaan Negeri Sleman featuring private document storage, real-time FCFS dual-pool quota tracking, automated 14-day prosecutor mentor rotation, period archiving, PDF reporting, and Pest PHP tests.",
+        "Migrated 15 e-Retribusi domain modules across Pasar, Rusunawa, and Sampah sectors, a 3-sector monitoring dashboard, and RBAC user/unit access controls into Diskominfo Sleman's basefw PHP framework, converting Oracle-dialect SQL to MySQL PDO with MD5-to-bcrypt lazy rehashing.",
+        "Built the dynamic E-Stunting portal and CMS (7 RBAC-protected CMS modules, 7 dynamic public sections, SettingTahun year/semester controls, and an 8-tab Leaflet GeoJSON and Chart.js geospatial dashboard across 17 Kapanewon and 86 Kalurahan).",
+        "Engineered BaseFW's ExportPlugin and Plugin Manager lifecycle system (ZipArchive, recursive dependency scanning, DDL-only MySQL and Stored Function export, Zip Slip confinement, Git migration sync, Runtime Self-Healing), authored SQL migrations, and rebuilt Bootstrap 3 SmartAdmin views into Sneat Bootstrap 5 with DataTables.",
       ],
-      tags: ["[Tech 1]", "[Tech 2]", "[Tech 3]"],
-      is_placeholder: true,
+      tags: [
+        "Laravel 13",
+        "PHP 8.4",
+        "MySQL",
+        "PDO",
+        "Tailwind CSS v4",
+        "Bootstrap 5",
+        "jQuery",
+        "DataTables",
+        "Leaflet.js",
+        "Chart.js",
+        "Pest PHP",
+        "ZipArchive",
+        "RBAC",
+      ],
+      is_placeholder: false,
+    },
+    {
+      id: "exp-work-2",
+      role: "Web Developer Intern",
+      organization: "Jogja Media Web",
+      period: "14 Mar 2022 - 30 May 2022",
+      location: "Sleman, Yogyakarta",
+      summary: [
+        "Built a dynamic landing page website for an electronics repair service (Jasa Perbaikan Barang Elektronik) using CodeIgniter 3, PHP, MySQL, HTML, CSS, and Bootstrap.",
+        "Worked on website layout redesigns and produced promotional graphic designs across multiple campaign themes.",
+      ],
+      tags: ["CodeIgniter 3", "PHP", "MySQL", "Bootstrap", "HTML", "CSS"],
+      is_placeholder: false,
     },
   ],
   otherExperiences: [
     {
-      id: "exp-org-1",
-      role: "[Campus / Organization / Lab Role]",
-      organization: "[Organization, Committee, or Lab Name]",
-      period: "[YYYY - YYYY]",
-      location: "[Campus / City]",
+      id: "exp-org-4",
+      role: "KPPS Member 3 & IT Operator (SIPILAMPUH)",
+      organization: "PPS Kalurahan Baturetno (Pemilihan Lurah Baturetno 2026)",
+      period: "2026",
+      location: "Bantul, Yogyakarta",
       summary: [
-        "[Activity coordinated, mentoring, or technical workshop led]",
-        "[Outcome or contribution to the team/community]",
+        "Operated the SIPILAMPUH election reporting system during vote counting and TPS recapitulation, inputting and verifying candidate tallies, valid and invalid ballot counts, and voter turnout.",
+        "Cross-checked digital entries against physical Berita Acara and tally certificates prior to kalurahan-level submission while maintaining TPS device and network readiness.",
       ],
-      tags: ["[Leadership]", "[Mentoring]", "[Teamwork]"],
-      is_placeholder: true,
+      tags: ["SIPILAMPUH", "Data Verification", "IT Operations"],
+      is_placeholder: false,
+    },
+    {
+      id: "exp-org-3",
+      role: "PANTARLIH (Voter Data Updating Officer)",
+      organization:
+        "PPS Kalurahan Baturetno (Pilkada Bantul 2024 & Pilur Baturetno 2026)",
+      period: "2024 & 2026",
+      location: "Bantul, Yogyakarta",
+      summary: [
+        "Conducted door-to-door voter verification (coklit) against KTP and KK records across Pemilihan Lurah Baturetno 2026 and Pilkada Kabupaten Bantul 2024, registering new eligible voters, updating address changes, and removing ineligible entries.",
+        "Applied coklit verification stickers, compiled daily field reports with RT/RW and PPS coordinators, and assisted in finalizing updated voter registers.",
+      ],
+      tags: ["Field Verification", "Data Auditing", "Public Administration"],
+      is_placeholder: false,
+    },
+    {
+      id: "exp-org-2",
+      role: "KPPS Member 3 (Polling Administration)",
+      organization:
+        "PPS Kalurahan Baturetno (Pilkada Kabupaten Bantul 2024)",
+      period: "2024",
+      location: "Bantul, Yogyakarta",
+      summary: [
+        "Recorded official TPS polling and vote-counting administration during Pemilihan Bupati Bantul 2024, tracking voter attendance, ballot counts, and official tally forms.",
+        "Coordinated administrative documentation accuracy with fellow TPS committee members through ballot closing and handover.",
+      ],
+      tags: ["Administration", "Record Accuracy", "Teamwork"],
+      is_placeholder: false,
+    },
+    {
+      id: "exp-org-1",
+      role: "KPPS Member & Sirekap Operator",
+      organization: "PPS Kalurahan Baturetno (Pemilihan Presiden 2024)",
+      period: "2024",
+      location: "Bantul, Yogyakarta",
+      summary: [
+        "Digitized Formulir Model C.Hasil-PPWP tally sheets at the TPS using Sirekap Optical Mark Recognition (OMR) photo capture and verified numerical conversion against manual counts.",
+        "Transmitted real-time TPS vote records to KPU servers to support multi-tier recapitulation and public digital verification by witnesses and election monitors.",
+      ],
+      tags: ["Sirekap", "OMR Digitization", "Data Integrity"],
+      is_placeholder: false,
     },
   ],
   educationHistory: [
     {
       id: "exp-edu-1",
       degree: "Bachelor of Informatics",
-      institution: "[University Name]",
-      period: "[Start Year] - Present",
-      location: "[City, Indonesia]",
+      institution: "Universitas Teknologi Yogyakarta",
+      period: "2023 - Present",
+      location: "Yogyakarta, Indonesia",
       details:
-        "Currently a 6th-semester Informatics student focusing on backend architecture, relational databases, and responsive frontend development.",
+        "Currently a 7th-semester Informatics student focusing on backend architecture, relational databases, and responsive frontend development.",
+      is_placeholder: false,
+    },
+    {
+      id: "exp-edu-2",
+      degree: "Vocational High School - Software Engineering (RPL)",
+      institution: "SMK Muhammadiyah 1 Yogyakarta",
+      period: "Jul 2020 - May 2023",
+      location: "Yogyakarta, Indonesia",
+      details:
+        "Focused on Software Engineering (Rekayasa Perangkat Lunak) fundamentals using PHP, CodeIgniter 3, MySQL, HTML/CSS, and Bootstrap, including a Web Developer internship at Jogja Media Web and the Jasa Perbaikan Barang Elektronik dynamic web project.",
       is_placeholder: false,
     },
   ],
   awardsAndCertifications: [
     {
-      id: "exp-award-1",
-      title: "[Award, Competition, or Certification Title]",
-      issuer: "[Issuing Organization]",
-      period: "[Month YYYY]",
+      id: "exp-award-2",
+      title: "Mastering AI Tools and Prompt Engineering (Assistant Mentor)",
+      issuer: "Inixindo Yogyakarta",
+      period: "Sep 2025",
       description:
-        "[Brief factual note on what you built, solved, or earned in this recognition.]",
-      is_placeholder: true,
+        "Participated as an Assistant Mentor during the 3-day Mastering AI Tools and Prompt Engineering workshop (19-21 Sep 2025), supporting participants in hands-on AI tool usage and prompt formulation.",
+      certificate_url: "/certificates/inixindo-ai-prompt-engineering.jpg",
+      is_placeholder: false,
+    },
+    {
+      id: "exp-award-1",
+      title: "Operator Komputer Madya (Office Application)",
+      issuer:
+        "BNSP - LSP Teknologi Digital (via BLSDM Komdigi Yogyakarta)",
+      period: "Jul 2024",
+      credential_id: "No. Reg. TIK 1565 23456 2024",
+      description:
+        "Earned the BNSP Certificate of Competence in Office Application (Operator Komputer Madya) through BLSDM Komdigi Yogyakarta, valid for 3 years from 8 Jul 2024.",
+      certificate_url: "/certificates/bnsp-operator-komputer-madya.jpg",
+      is_placeholder: false,
     },
   ],
 };

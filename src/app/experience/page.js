@@ -9,11 +9,11 @@ import { ArrowRight } from "lucide-react";
 export const metadata = {
   title: "Experience | Bagus Pradita",
   description:
-    "Work experience, campus organizations, education, and technical achievements of Muhamad Bagus Pradita Kalifatullah.",
+    "Work experience, civic committees, education, and technical certifications of Muhamad Bagus Pradita Kalifatullah.",
   openGraph: {
     title: "Experience | Muhamad Bagus Pradita Kalifatullah",
     description:
-      "Work experience, campus organizations, education, and achievements.",
+      "Work experience, civic committees, education, and certifications.",
     type: "website",
   },
 };
@@ -41,7 +41,7 @@ export default function ExperiencePage() {
                 Experience &amp; Education
               </h1>
               <p className="text-base text-muted-foreground leading-relaxed">
-                Timeline of engineering work, campus involvement, academic
+                Timeline of engineering work, civic committees, academic
                 background, and certifications.
               </p>
             </div>
