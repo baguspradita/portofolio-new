@@ -23,7 +23,7 @@ export const defaultContent = {
       "Interested in working together? Reach out directly by email or through the profiles below.",
     contact_email: "baguspradita050205@gmail.com",
     location: "Yogyakarta, Indonesia",
-    cv_url: "",
+    cv_url: "/CV_Muhamad_Bagus_Pradita_Kalifatullah.pdf",
     avatar_url: "/assets/bagus.png",
   },
   focusAreas: [
