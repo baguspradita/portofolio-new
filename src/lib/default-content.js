@@ -13,11 +13,11 @@ export const defaultContent = {
     hero_core_stack: "PHP, Laravel, Express.js, React, MySQL",
     about_heading: "Building across backend and frontend",
     about_bio_1:
-      "I am a 7th-semester Informatics student focused on full-stack web application development. My work spans both backend and frontend engineering, from designing database schemas and server logic to building responsive, easy-to-use interfaces.",
+      "I am an Informatics undergraduate focused on full-stack web application development. My work spans both backend and frontend engineering, from designing database schemas and server logic to building responsive, easy-to-use interfaces.",
     about_bio_2:
       "Through web development internships at Diskominfo Kabupaten Sleman and Jogja Media Web, I have worked on migrating legacy PHP systems, organizing relational MySQL schemas, and building responsive web applications for operational use.",
     education_program: "Undergraduate Informatics Program",
-    education_status: "7th-semester student",
+    education_status: "Undergraduate student",
     contact_heading: "Get in Touch",
     contact_subheading:
       "Interested in working together? Reach out directly by email or through the profiles below.",
@@ -46,7 +46,7 @@ export const defaultContent = {
     {
       id: "11111111-1111-4111-8111-111111111103",
       title: "Computer Science",
-      description: "7th-semester Informatics undergraduate student.",
+      description: "Informatics undergraduate at Universitas Teknologi Yogyakarta.",
       icon_key: "graduation-cap",
       sort_order: 3,
     },
@@ -612,7 +612,7 @@ export const defaultContent = {
       period: "2023 - Present",
       location: "Yogyakarta, Indonesia",
       details:
-        "Currently a 7th-semester Informatics student focusing on backend architecture, relational databases, and responsive frontend development.",
+        "Informatics undergraduate focusing on backend architecture, relational databases, and responsive frontend development.",
       is_placeholder: false,
     },
     {
