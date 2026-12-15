@@ -1,27 +1,61 @@
-import { defaultContent } from "@/lib/default-content";
-import { DEFAULT_LOCALE } from "@/lib/i18n/config";
-import { getUiDictionary } from "@/lib/i18n/ui";
+import { DEFAULT_LOCALE, normalizeLocale } from "@/lib/i18n/config";
 import { getSafeHttpUrl } from "@/lib/utils";
 
-export function getPublishedProjects(projects = defaultContent.projects) {
-  const list = Array.isArray(projects) ? projects : defaultContent.projects;
+export const FALLBACK_LINK_LABELS = {
+  id: {
+    code: "Kode",
+    backend: "Backend",
+    frontend: "Frontend",
+    demo: "Demo",
+  },
+  en: {
+    code: "Code",
+    backend: "Backend",
+    frontend: "Frontend",
+    demo: "Demo",
+  },
+};
+
+function resolveFallbackLabels(localeOrFallbackLabels = DEFAULT_LOCALE) {
+  if (
+    localeOrFallbackLabels &&
+    typeof localeOrFallbackLabels === "object" &&
+    !Array.isArray(localeOrFallbackLabels)
+  ) {
+    const defaults = FALLBACK_LINK_LABELS[DEFAULT_LOCALE];
+    return {
+      code: localeOrFallbackLabels.code || defaults.code,
+      backend: localeOrFallbackLabels.backend || defaults.backend,
+      frontend: localeOrFallbackLabels.frontend || defaults.frontend,
+      demo: localeOrFallbackLabels.demo || defaults.demo,
+    };
+  }
+
+  const locale = normalizeLocale(localeOrFallbackLabels);
+  return FALLBACK_LINK_LABELS[locale] ?? FALLBACK_LINK_LABELS[DEFAULT_LOCALE];
+}
+
+export function getPublishedProjects(projects = []) {
+  const list = Array.isArray(projects) ? projects : [];
   return list.filter((project) => project?.is_published !== false);
 }
 
-export function getProjectBySlug(slug, projects = defaultContent.projects) {
+export function getProjectBySlug(slug, projects = []) {
   if (typeof slug !== "string" || !slug.trim()) {
     return null;
   }
   const normalized = slug.trim().toLowerCase();
   return (
     getPublishedProjects(projects).find(
-      (project) => typeof project?.slug === "string" && project.slug.toLowerCase() === normalized
+      (project) =>
+        typeof project?.slug === "string" &&
+        project.slug.toLowerCase() === normalized
     ) ?? null
   );
 }
 
-export function resolveRepoLinks(project, locale = DEFAULT_LOCALE) {
-  const fallbackLabels = getUiDictionary(locale).projects.fallbackLabels;
+export function resolveRepoLinks(project, localeOrFallbackLabels = DEFAULT_LOCALE) {
+  const fallbackLabels = resolveFallbackLabels(localeOrFallbackLabels);
 
   if (Array.isArray(project?.repos) && project.repos.length > 0) {
     return project.repos
@@ -52,10 +86,10 @@ export function resolveRepoLinks(project, locale = DEFAULT_LOCALE) {
   return singleUrl ? [{ label: fallbackLabels.code, url: singleUrl }] : [];
 }
 
-export function resolveDemoLink(project, locale = DEFAULT_LOCALE) {
+export function resolveDemoLink(project, localeOrFallbackLabels = DEFAULT_LOCALE) {
   const url = getSafeHttpUrl(project?.demo_url);
   if (!url) return null;
-  const fallbackLabels = getUiDictionary(locale).projects.fallbackLabels;
+  const fallbackLabels = resolveFallbackLabels(localeOrFallbackLabels);
   const label =
     typeof project?.demo_label === "string" && project.demo_label.trim()
       ? project.demo_label.trim()

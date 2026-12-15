@@ -1,16 +1,23 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { getUiDictionary } from "@/lib/i18n/ui";
+import { SKIP_LINK_LABELS } from "@/lib/i18n/chrome-labels";
 
 function resolvePathnameLocale(pathname) {
   return pathname === "/en" || pathname.startsWith("/en/") ? "en" : "id";
 }
 
-export default function SkipLink() {
+export default function SkipLink({ labels = SKIP_LINK_LABELS }) {
   const pathname = usePathname() || "/";
   const activeLocale = resolvePathnameLocale(pathname);
-  const skipLabel = getUiDictionary(activeLocale).layout.skipToMain;
+  const entry =
+    labels?.[activeLocale] ??
+    SKIP_LINK_LABELS[activeLocale] ??
+    SKIP_LINK_LABELS.id;
+  const skipLabel =
+    typeof entry === "string"
+      ? entry
+      : (entry?.skipToMain ?? SKIP_LINK_LABELS.id.skipToMain);
 
   return (
     <a

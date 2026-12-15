@@ -4,8 +4,6 @@ import { useMemo, useState } from "react";
 import ProjectCard from "@/components/ProjectCard";
 import { Button } from "@/components/ui/button";
 import { DEFAULT_LOCALE } from "@/lib/i18n/config";
-import { getLocalizedContent } from "@/lib/i18n/content";
-import { getUiDictionary } from "@/lib/i18n/ui";
 import { getPublishedProjects } from "@/lib/projects";
 
 const ALL_FILTER_KEY = "all";
@@ -21,14 +19,18 @@ function matchesFilter(project, filterKey) {
 }
 
 export default function ProjectsCatalog({
-  projects,
+  projects = [],
   locale = DEFAULT_LOCALE,
+  ui,
+  cardUi,
+  fallbackLabels,
+  navLoadingLabel,
 }) {
-  const localizedProjects = getLocalizedContent(locale).projects;
-  const ui = getUiDictionary(locale).projectsCatalog;
+  const catalogUi = ui ?? {};
+  const allFilterLabel = catalogUi.allFilterLabel ?? "All";
   const projectItems = useMemo(
-    () => getPublishedProjects(projects ?? localizedProjects),
-    [projects, localizedProjects]
+    () => getPublishedProjects(projects),
+    [projects]
   );
   const [activeFilter, setActiveFilter] = useState(ALL_FILTER_KEY);
 
@@ -36,7 +38,7 @@ export default function ProjectsCatalog({
     const options = [
       {
         key: ALL_FILTER_KEY,
-        label: ui.allFilterLabel,
+        label: allFilterLabel,
         count: projectItems.length,
       },
     ];
@@ -47,7 +49,7 @@ export default function ProjectsCatalog({
       }
     }
     return options;
-  }, [projectItems, ui.allFilterLabel]);
+  }, [projectItems, allFilterLabel]);
 
   const filteredProjects = useMemo(
     () => projectItems.filter((project) => matchesFilter(project, activeFilter)),
@@ -59,20 +61,20 @@ export default function ProjectsCatalog({
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl space-y-3 mb-8">
           <p className="font-mono text-xs font-medium text-primary">
-            {ui.eyebrow}
+            {catalogUi.eyebrow}
           </p>
           <h1 className="text-3xl sm:text-5xl font-bold tracking-tight">
-            {ui.heading}
+            {catalogUi.heading}
           </h1>
           <p className="text-base text-muted-foreground leading-relaxed">
-            {ui.description}
+            {catalogUi.description}
           </p>
         </div>
 
         {filterOptions.length > 1 && (
           <div
             role="group"
-            aria-label={ui.filterAriaLabel}
+            aria-label={catalogUi.filterAriaLabel}
             className="flex flex-wrap items-center gap-2 border-y border-border py-4 mb-10"
           >
             {filterOptions.map((option) => {
@@ -103,14 +105,16 @@ export default function ProjectsCatalog({
 
         {filteredProjects.length === 0 ? (
           <div className="rounded-lg border border-border bg-card p-8 text-center space-y-3">
-            <p className="text-sm text-muted-foreground">{ui.emptyMessage}</p>
+            <p className="text-sm text-muted-foreground">
+              {catalogUi.emptyMessage}
+            </p>
             <Button
               type="button"
               variant="outline"
               size="sm"
               onClick={() => setActiveFilter(ALL_FILTER_KEY)}
             >
-              {ui.resetFilterLabel}
+              {catalogUi.resetFilterLabel}
             </Button>
           </div>
         ) : (
@@ -121,6 +125,9 @@ export default function ProjectsCatalog({
                 project={project}
                 headingLevel="h2"
                 locale={locale}
+                ui={cardUi}
+                fallbackLabels={fallbackLabels}
+                navLoadingLabel={navLoadingLabel}
               />
             ))}
           </div>

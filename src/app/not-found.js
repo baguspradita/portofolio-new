@@ -24,11 +24,18 @@ export const metadata = {
 
 export default function NotFound() {
   const content = getLocalizedContent(NOT_FOUND_LOCALE);
-  const ui = getUiDictionary(NOT_FOUND_LOCALE).notFound;
+  const dict = getUiDictionary(NOT_FOUND_LOCALE);
+  const ui = dict.notFound;
 
   return (
     <>
-      <Navbar profile={content.profile} locale={NOT_FOUND_LOCALE} />
+      <Navbar
+        brandHandle={content.profile.brand_handle}
+        locale={NOT_FOUND_LOCALE}
+        ui={dict.navbar}
+        languageToggleUi={dict.languageToggle}
+        themeToggleUi={dict.themeToggle}
+      />
       <main
         id="main-content"
         className="pt-28 pb-20 md:pt-40 md:pb-32 min-h-[70dvh] flex items-center"

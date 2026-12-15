@@ -1,12 +1,20 @@
+import {
+  LANGUAGE_TOGGLE_LABELS,
+  NAVBAR_LABELS,
+  SKIP_LINK_LABELS,
+  THEME_TOGGLE_LABELS,
+} from "@/lib/i18n/chrome-labels";
 import { DEFAULT_LOCALE, normalizeLocale } from "@/lib/i18n/config";
+import { FALLBACK_LINK_LABELS } from "@/lib/projects";
+import { formatTemplate } from "@/lib/utils";
+
+export { formatTemplate };
 
 export const UI_DICTIONARY = {
   id: {
     locale: "id",
     htmlLang: "id",
-    layout: {
-      skipToMain: "Lewati ke konten utama",
-    },
+    layout: SKIP_LINK_LABELS.id,
     metadata: {
       home: {
         title: "Bagus Pradita | Backend & Frontend Developer",
@@ -71,29 +79,9 @@ export const UI_DICTIONARY = {
         description: "Halaman yang Anda minta tidak dapat ditemukan.",
       },
     },
-    navbar: {
-      ariaLabel: "Navigasi utama",
-      links: {
-        home: "Beranda",
-        projects: "Proyek",
-        experience: "Pengalaman",
-        contact: "Kontak",
-      },
-      openMenuLabel: "Buka menu navigasi",
-      closeMenuLabel: "Tutup menu navigasi",
-    },
-    themeToggle: {
-      ariaLabel: "Ubah tema tampilan",
-      switchToLight: "Beralih ke mode terang",
-      switchToDark: "Beralih ke mode gelap",
-    },
-    languageToggle: {
-      groupAriaLabel: "Pemilih bahasa",
-      idLabel: "ID",
-      enLabel: "EN",
-      idAriaLabel: "Bahasa Indonesia",
-      enAriaLabel: "English",
-    },
+    navbar: NAVBAR_LABELS.id,
+    themeToggle: THEME_TOGGLE_LABELS.id,
+    languageToggle: LANGUAGE_TOGGLE_LABELS.id,
     hero: {
       viewProjectsCta: "Lihat Proyek",
       getInTouchCta: "Hubungi Saya",
@@ -116,12 +104,7 @@ export const UI_DICTIONARY = {
       selectedHeading: "Proyek Terpilih",
       viewAllTemplate: "Lihat semua ({count})",
       emptyMessage: "Belum ada proyek yang dipublikasikan.",
-      fallbackLabels: {
-        code: "Kode",
-        backend: "Backend",
-        frontend: "Frontend",
-        demo: "Demo",
-      },
+      fallbackLabels: FALLBACK_LINK_LABELS.id,
     },
     projectCard: {
       previewAltTemplate: "Pratinjau {title}",
@@ -131,6 +114,7 @@ export const UI_DICTIONARY = {
       repoSrTemplate: " (repositori GitHub untuk {title})",
       forProjectSrTemplate: " untuk {title}",
       detailsLabel: "Detail",
+      imageError: "Pratinjau gambar tidak tersedia.",
     },
     projectsCatalog: {
       eyebrow: "Proyek",
@@ -147,6 +131,7 @@ export const UI_DICTIONARY = {
       defaultRepoButton: "Repositori GitHub",
       repoButtonTemplate: "Repositori {label}",
       screenshotAltTemplate: "Screenshot {title}",
+      imageError: "Screenshot proyek tidak dapat dimuat.",
       problemHeading: "Latar Belakang Masalah",
       solutionHeading: "Solusi",
       highlightsHeading: "Poin Implementasi Utama",
@@ -213,6 +198,8 @@ export const UI_DICTIONARY = {
       closeAriaLabel: "Tutup pratinjau sertifikat",
       iframeTitleTemplate: "Pratinjau sertifikat {title}",
       imageAltTemplate: "Sertifikat {title}",
+      loading: "Memuat sertifikat...",
+      loadError: "Pratinjau sertifikat gagal dimuat.",
       openOriginal: "Buka File Asli",
       close: "Tutup",
     },
@@ -225,6 +212,7 @@ export const UI_DICTIONARY = {
       cardDescription:
         "Kirim email langsung melalui aplikasi email Anda atau salin alamat di bawah ini.",
       copyEmail: "Salin Email",
+      copying: "Menyalin...",
       copied: "Tersalin",
       copyFailed: "Pilih & Salin Manual",
       copyAriaTemplate: "Salin alamat email {email}",
@@ -254,6 +242,9 @@ export const UI_DICTIONARY = {
       presetAllTemplate: "Semua {count} Proyek",
       includeScreenshots: "Sertakan Screenshot",
       printButton: "Cetak / Simpan PDF",
+      preparingPrint: "Menyiapkan cetak...",
+      screenshotLoading: "Memuat screenshot...",
+      screenshotError: "Screenshot gagal dimuat.",
       printSettings: {
         destinationLabel: "Pengaturan cetak: Destination",
         destinationValue: "Save as PDF",
@@ -310,9 +301,7 @@ export const UI_DICTIONARY = {
   en: {
     locale: "en",
     htmlLang: "en",
-    layout: {
-      skipToMain: "Skip to main content",
-    },
+    layout: SKIP_LINK_LABELS.en,
     metadata: {
       home: {
         title: "Bagus Pradita | Backend & Frontend Developer",
@@ -377,29 +366,9 @@ export const UI_DICTIONARY = {
         description: "The requested page could not be found.",
       },
     },
-    navbar: {
-      ariaLabel: "Primary",
-      links: {
-        home: "Home",
-        projects: "Projects",
-        experience: "Experience",
-        contact: "Contact",
-      },
-      openMenuLabel: "Open navigation menu",
-      closeMenuLabel: "Close navigation menu",
-    },
-    themeToggle: {
-      ariaLabel: "Toggle theme",
-      switchToLight: "Switch to light mode",
-      switchToDark: "Switch to dark mode",
-    },
-    languageToggle: {
-      groupAriaLabel: "Language switcher",
-      idLabel: "ID",
-      enLabel: "EN",
-      idAriaLabel: "Bahasa Indonesia",
-      enAriaLabel: "English",
-    },
+    navbar: NAVBAR_LABELS.en,
+    themeToggle: THEME_TOGGLE_LABELS.en,
+    languageToggle: LANGUAGE_TOGGLE_LABELS.en,
     hero: {
       viewProjectsCta: "View Projects",
       getInTouchCta: "Get in Touch",
@@ -422,12 +391,7 @@ export const UI_DICTIONARY = {
       selectedHeading: "Selected Projects",
       viewAllTemplate: "View all ({count})",
       emptyMessage: "No published projects yet.",
-      fallbackLabels: {
-        code: "Code",
-        backend: "Backend",
-        frontend: "Frontend",
-        demo: "Demo",
-      },
+      fallbackLabels: FALLBACK_LINK_LABELS.en,
     },
     projectCard: {
       previewAltTemplate: "Preview of {title}",
@@ -437,6 +401,7 @@ export const UI_DICTIONARY = {
       repoSrTemplate: " repository for {title}",
       forProjectSrTemplate: " for {title}",
       detailsLabel: "Details",
+      imageError: "Image preview unavailable.",
     },
     projectsCatalog: {
       eyebrow: "Projects",
@@ -453,6 +418,7 @@ export const UI_DICTIONARY = {
       defaultRepoButton: "GitHub Repository",
       repoButtonTemplate: "{label} Repository",
       screenshotAltTemplate: "Screenshot of {title}",
+      imageError: "Project screenshot could not be loaded.",
       problemHeading: "Problem",
       solutionHeading: "Solution",
       highlightsHeading: "Key Implementation Highlights",
@@ -521,6 +487,8 @@ export const UI_DICTIONARY = {
       closeAriaLabel: "Close certificate preview",
       iframeTitleTemplate: "Certificate preview for {title}",
       imageAltTemplate: "Certificate for {title}",
+      loading: "Loading certificate...",
+      loadError: "Failed to load certificate preview.",
       openOriginal: "Open Original",
       close: "Close",
     },
@@ -533,6 +501,7 @@ export const UI_DICTIONARY = {
       cardDescription:
         "Send an email directly using your mail app or copy the address below.",
       copyEmail: "Copy Email",
+      copying: "Copying...",
       copied: "Copied",
       copyFailed: "Select to Copy",
       copyAriaTemplate: "Copy email address {email}",
@@ -562,6 +531,9 @@ export const UI_DICTIONARY = {
       presetAllTemplate: "All {count} Projects",
       includeScreenshots: "Include Screenshots",
       printButton: "Print / Save as PDF",
+      preparingPrint: "Preparing print...",
+      screenshotLoading: "Loading screenshot...",
+      screenshotError: "Failed to load screenshot.",
       printSettings: {
         destinationLabel: "Print settings: Destination",
         destinationValue: "Save as PDF",
@@ -618,15 +590,6 @@ export const UI_DICTIONARY = {
 
 export function getUiDictionary(locale = DEFAULT_LOCALE) {
   return UI_DICTIONARY[normalizeLocale(locale)] ?? UI_DICTIONARY[DEFAULT_LOCALE];
-}
-
-export function formatTemplate(template, params = {}) {
-  if (typeof template !== "string") {
-    return "";
-  }
-  return template.replace(/\{(\w+)\}/g, (match, key) =>
-    Object.prototype.hasOwnProperty.call(params, key) ? String(params[key]) : match
-  );
 }
 
 export function formatCountSubtitle(sectionKey, count, locale = DEFAULT_LOCALE) {

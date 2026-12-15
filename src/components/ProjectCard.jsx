@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { PendingLinkContent } from "@/components/LinkPendingIndicator";
+import ProjectImage from "@/components/ProjectImage";
 import {
   Card,
   CardContent,
@@ -8,11 +10,11 @@ import {
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { DEFAULT_LOCALE, localizePath } from "@/lib/i18n/config";
-import { formatTemplate, getUiDictionary } from "@/lib/i18n/ui";
+import { NAVBAR_LABELS } from "@/lib/i18n/chrome-labels";
+import { DEFAULT_LOCALE, localizePath, normalizeLocale } from "@/lib/i18n/config";
 import { GithubIcon } from "@/lib/icons";
 import { resolveDemoLink, resolveRepoLinks } from "@/lib/projects";
-import { getSafeMediaUrl, isVideoMediaUrl } from "@/lib/utils";
+import { formatTemplate, getSafeMediaUrl, isVideoMediaUrl } from "@/lib/utils";
 import { ExternalLink } from "lucide-react";
 
 const MAX_VISIBLE_TECH = 6;
@@ -21,18 +23,27 @@ export default function ProjectCard({
   project,
   headingLevel = "h3",
   locale = DEFAULT_LOCALE,
+  ui,
+  fallbackLabels,
+  navLoadingLabel,
 }) {
-  const ui = getUiDictionary(locale).projectCard;
+  const activeLocale = normalizeLocale(locale);
+  const cardUi = ui ?? {};
+  const resolvedNavLoadingLabel =
+    navLoadingLabel ??
+    (NAVBAR_LABELS[activeLocale] ?? NAVBAR_LABELS[DEFAULT_LOCALE]).loadingPage;
   const HeadingTag = headingLevel === "h2" ? "h2" : "h3";
   const techStack = Array.isArray(project?.tech_stack)
     ? project.tech_stack
     : [];
-  const repoLinks = resolveRepoLinks(project, locale);
-  const demoLink = resolveDemoLink(project, locale);
+  const repoLinks = resolveRepoLinks(project, fallbackLabels ?? activeLocale);
+  const demoLink = resolveDemoLink(project, fallbackLabels ?? activeLocale);
   const mediaUrl = getSafeMediaUrl(project?.media_url);
   const isVideo = isVideoMediaUrl(mediaUrl);
   const slug = typeof project?.slug === "string" ? project.slug.trim() : "";
-  const detailHref = slug ? localizePath(`/projects/${slug}`, locale) : null;
+  const detailHref = slug
+    ? localizePath(`/projects/${slug}`, activeLocale)
+    : null;
   const projectType =
     typeof project?.project_type === "string"
       ? project.project_type.trim()
@@ -45,7 +56,7 @@ export default function ProjectCard({
     typeof project?.solution === "string" ? project.solution.trim() : "";
   const hasProblemSolution = Boolean(problem || solution);
   const hasLinks = Boolean(detailHref || repoLinks.length > 0 || demoLink);
-  const projectTitle = project?.title ?? ui.previewFallbackTitle;
+  const projectTitle = project?.title ?? cardUi.previewFallbackTitle ?? "";
 
   return (
     <Card className="h-full flex flex-col border-border bg-card shadow-none transition-colors hover:border-primary/50 overflow-hidden min-w-0">
@@ -59,16 +70,16 @@ export default function ProjectCard({
               className="h-full w-full object-cover"
             />
           ) : (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
+            <ProjectImage
               src={mediaUrl}
-              alt={formatTemplate(ui.previewAltTemplate, {
+              alt={formatTemplate(cardUi.previewAltTemplate ?? "{title}", {
                 title: projectTitle,
               })}
               width={1280}
               height={720}
               loading="lazy"
               className="h-full w-full object-cover"
+              errorText={cardUi.imageError ?? ""}
             />
           )}
         </div>
@@ -94,7 +105,7 @@ export default function ProjectCard({
             {problem && (
               <div>
                 <dt className="font-mono text-xs font-medium text-foreground">
-                  {ui.problemLabel}
+                  {cardUi.problemLabel ?? "Problem"}
                 </dt>
                 <dd className="text-muted-foreground mt-0.5">{problem}</dd>
               </div>
@@ -102,7 +113,7 @@ export default function ProjectCard({
             {solution && (
               <div>
                 <dt className="font-mono text-xs font-medium text-foreground">
-                  {ui.solutionLabel}
+                  {cardUi.solutionLabel ?? "Solution"}
                 </dt>
                 <dd className="text-muted-foreground mt-0.5">{solution}</dd>
               </div>
@@ -141,7 +152,9 @@ export default function ProjectCard({
                   <GithubIcon className="h-4 w-4" />
                   {repo.label}
                   <span className="sr-only">
-                    {formatTemplate(ui.repoSrTemplate, { title: projectTitle })}
+                    {formatTemplate(cardUi.repoSrTemplate ?? "", {
+                      title: projectTitle,
+                    })}
                   </span>
                 </a>
               </Button>
@@ -152,7 +165,7 @@ export default function ProjectCard({
                   <ExternalLink className="h-4 w-4" aria-hidden="true" />
                   {demoLink.label}
                   <span className="sr-only">
-                    {formatTemplate(ui.forProjectSrTemplate, {
+                    {formatTemplate(cardUi.forProjectSrTemplate ?? "", {
                       title: projectTitle,
                     })}
                   </span>
@@ -168,12 +181,18 @@ export default function ProjectCard({
               asChild
             >
               <Link href={detailHref}>
-                <span>{ui.detailsLabel}</span>
-                <span className="sr-only">
-                  {formatTemplate(ui.forProjectSrTemplate, {
-                    title: projectTitle,
-                  })}
-                </span>
+                <PendingLinkContent
+                  mode="overlay"
+                  delayClass="delay-150"
+                  pendingLabel={resolvedNavLoadingLabel}
+                >
+                  <span>{cardUi.detailsLabel ?? "Details"}</span>
+                  <span className="sr-only">
+                    {formatTemplate(cardUi.forProjectSrTemplate ?? "", {
+                      title: projectTitle,
+                    })}
+                  </span>
+                </PendingLinkContent>
               </Link>
             </Button>
           )}

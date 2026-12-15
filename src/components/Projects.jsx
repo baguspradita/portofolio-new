@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PendingLinkContent } from "@/components/LinkPendingIndicator";
 import ProjectCard from "@/components/ProjectCard";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { DEFAULT_LOCALE, localizePath } from "@/lib/i18n/config";
@@ -13,7 +14,9 @@ export default function Projects({
   locale = DEFAULT_LOCALE,
 }) {
   const localizedProjects = getLocalizedContent(locale).projects;
-  const ui = getUiDictionary(locale).projects;
+  const uiDictionary = getUiDictionary(locale);
+  const ui = uiDictionary.projects;
+  const navLoadingLabel = uiDictionary.navbar.loadingPage;
   const allProjects = getPublishedProjects(projects ?? localizedProjects);
   const projectItems =
     typeof limit === "number" && limit > 0
@@ -32,12 +35,18 @@ export default function Projects({
               href={localizePath("/projects", locale)}
               className="inline-flex items-center gap-1.5 min-h-[44px] md:min-h-9 font-mono text-xs font-medium text-primary hover:underline rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
-              <span>
-                {formatTemplate(ui.viewAllTemplate, {
-                  count: allProjects.length,
-                })}
-              </span>
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              <PendingLinkContent
+                mode="overlay"
+                delayClass="delay-150"
+                pendingLabel={navLoadingLabel}
+              >
+                <span>
+                  {formatTemplate(ui.viewAllTemplate, {
+                    count: allProjects.length,
+                  })}
+                </span>
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </PendingLinkContent>
             </Link>
           </div>
         </ScrollReveal>
@@ -55,6 +64,9 @@ export default function Projects({
                   project={project}
                   headingLevel="h3"
                   locale={locale}
+                  ui={uiDictionary.projectCard}
+                  fallbackLabels={ui.fallbackLabels}
+                  navLoadingLabel={navLoadingLabel}
                 />
               </ScrollReveal>
             ))}

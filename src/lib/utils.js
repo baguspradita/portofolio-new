@@ -62,3 +62,12 @@ export function isVideoMediaUrl(value) {
   const cleanPath = value.split("?")[0].split("#")[0].toLowerCase();
   return cleanPath.endsWith(".mp4") || cleanPath.endsWith(".webm");
 }
+
+export function formatTemplate(template, params = {}) {
+  if (typeof template !== "string") {
+    return "";
+  }
+  return template.replace(/\{(\w+)\}/g, (match, key) =>
+    Object.prototype.hasOwnProperty.call(params, key) ? String(params[key]) : match
+  );
+}

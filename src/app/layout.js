@@ -2,6 +2,7 @@ import { Inter, JetBrains_Mono } from "next/font/google";
 import LocaleHtmlLang from "@/components/LocaleHtmlLang";
 import SkipLink from "@/components/SkipLink";
 import { ThemeProvider } from "@/components/theme-provider";
+import { SKIP_LINK_LABELS } from "@/lib/i18n/chrome-labels";
 import { DEFAULT_LOCALE, SITE_URL } from "@/lib/i18n/config";
 import { buildPageMetadata } from "@/lib/i18n/metadata";
 import "./globals.css";
@@ -32,12 +33,13 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang={DEFAULT_LOCALE}
+      data-scroll-behavior="smooth"
       className={`${inter.variable} ${jetbrains.variable}`}
       suppressHydrationWarning
     >
       <body className="font-sans" suppressHydrationWarning>
         <LocaleHtmlLang />
-        <SkipLink />
+        <SkipLink labels={SKIP_LINK_LABELS} />
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"

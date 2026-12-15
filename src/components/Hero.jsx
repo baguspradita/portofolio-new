@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { Fragment } from "react";
 import { Button } from "@/components/ui/button";
-import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { DEFAULT_LOCALE, localizePath } from "@/lib/i18n/config";
 import { getLocalizedContent } from "@/lib/i18n/content";
 import { formatTemplate, getUiDictionary } from "@/lib/i18n/ui";
@@ -37,61 +36,52 @@ export default function Hero({ profile, locale = DEFAULT_LOCALE }) {
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-end">
           <div className="lg:col-span-8">
-            <ScrollReveal>
-              <h1 className="text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight leading-[1.1] mb-5 sm:mb-6">
-                {nameLines.map((line, index) => (
-                  <Fragment key={`${index}-${line}`}>
-                    {index > 0 && <br />}
-                    {line}
-                  </Fragment>
-                ))}
-              </h1>
-            </ScrollReveal>
+            <h1 className="text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight leading-[1.1] mb-5 sm:mb-6">
+              {nameLines.map((line, index) => (
+                <Fragment key={`${index}-${line}`}>
+                  {index > 0 && <br />}
+                  {line}
+                </Fragment>
+              ))}
+            </h1>
 
-            <ScrollReveal delay={0.05}>
-              <div className="max-w-lg space-y-3 mb-8">
-                <p className="text-lg font-medium text-foreground">
-                  {roleTitle}
-                </p>
-                <p className="text-base text-muted-foreground leading-relaxed">
-                  {heroDescription}
-                </p>
-              </div>
-            </ScrollReveal>
+            <div className="max-w-lg space-y-3 mb-8">
+              <p className="text-lg font-medium text-foreground">
+                {roleTitle}
+              </p>
+              <p className="text-base text-muted-foreground leading-relaxed">
+                {heroDescription}
+              </p>
+            </div>
 
-            <ScrollReveal delay={0.1}>
-              <div className="flex flex-wrap items-center gap-3">
-                <Button asChild>
-                  <a href="#projects">{ui.viewProjectsCta}</a>
-                </Button>
+            <div className="flex flex-wrap items-center gap-3">
+              <Button asChild>
+                <a href="#projects">{ui.viewProjectsCta}</a>
+              </Button>
+              <Button variant="outline" asChild>
+                <Link href={localizePath("/contact", locale)}>
+                  <Mail className="h-4 w-4" aria-hidden="true" />
+                  {ui.getInTouchCta}
+                </Link>
+              </Button>
+              {/* Optional CV button renders automatically once profile.cv_url is configured */}
+              {cvUrl && (
                 <Button variant="outline" asChild>
-                  <Link href={localizePath("/contact", locale)}>
-                    <Mail className="h-4 w-4" aria-hidden="true" />
-                    {ui.getInTouchCta}
-                  </Link>
+                  <a
+                    href={cvUrl}
+                    download
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Download className="h-4 w-4" aria-hidden="true" />
+                    <span>{ui.downloadCvCta}</span>
+                  </a>
                 </Button>
-                {/* Optional CV button renders automatically once profile.cv_url is configured */}
-                {cvUrl && (
-                  <Button variant="outline" asChild>
-                    <a
-                      href={cvUrl}
-                      download
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <Download className="h-4 w-4" aria-hidden="true" />
-                      <span>{ui.downloadCvCta}</span>
-                    </a>
-                  </Button>
-                )}
-              </div>
-            </ScrollReveal>
+              )}
+            </div>
           </div>
 
-          <ScrollReveal
-            delay={0.1}
-            className="lg:col-span-4 flex flex-row items-center gap-4 sm:gap-6 lg:flex-col lg:items-start"
-          >
+          <div className="lg:col-span-4 flex flex-row items-center gap-4 sm:gap-6 lg:flex-col lg:items-start">
             {avatarUrl && (
               <div className="w-24 sm:w-32 lg:w-40 aspect-[2/3] shrink-0 rounded-lg border border-border bg-zinc-200/80 dark:bg-zinc-800/90 overflow-hidden">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -101,6 +91,7 @@ export default function Hero({ profile, locale = DEFAULT_LOCALE }) {
                   width={412}
                   height={605}
                   fetchPriority="high"
+                  decoding="async"
                   className="h-full w-full object-cover object-top"
                 />
               </div>
@@ -139,7 +130,7 @@ export default function Hero({ profile, locale = DEFAULT_LOCALE }) {
                 </dd>
               </div>
             </dl>
-          </ScrollReveal>
+          </div>
         </div>
       </div>
     </section>

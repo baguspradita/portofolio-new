@@ -3,18 +3,28 @@
 import { useTheme } from "next-themes";
 import { useSyncExternalStore } from "react";
 import { Button } from "@/components/ui/button";
-import { DEFAULT_LOCALE } from "@/lib/i18n/config";
-import { getUiDictionary } from "@/lib/i18n/ui";
+import { THEME_TOGGLE_LABELS } from "@/lib/i18n/chrome-labels";
+import { DEFAULT_LOCALE, normalizeLocale } from "@/lib/i18n/config";
 import { Sun, Moon } from "lucide-react";
 
-export default function ThemeToggle({ locale = DEFAULT_LOCALE }) {
+export default function ThemeToggle({
+  locale = DEFAULT_LOCALE,
+  ui,
+  labels,
+}) {
   const { resolvedTheme, setTheme } = useTheme();
   const mounted = useSyncExternalStore(
     () => () => {},
     () => true,
     () => false
   );
-  const ui = getUiDictionary(locale).themeToggle;
+  const activeLocale = normalizeLocale(locale);
+  const toggleUi =
+    ui?.themeToggle ??
+    ui ??
+    labels ??
+    THEME_TOGGLE_LABELS[activeLocale] ??
+    THEME_TOGGLE_LABELS[DEFAULT_LOCALE];
 
   if (!mounted) return <div className="h-11 w-11 md:h-9 md:w-9" />;
 
@@ -26,7 +36,7 @@ export default function ThemeToggle({ locale = DEFAULT_LOCALE }) {
       variant="ghost"
       size="icon"
       onClick={() => setTheme(isDark ? "light" : "dark")}
-      aria-label={isDark ? ui.switchToLight : ui.switchToDark}
+      aria-label={isDark ? toggleUi.switchToLight : toggleUi.switchToDark}
     >
       {isDark ? (
         <Sun className="h-4 w-4" aria-hidden="true" />

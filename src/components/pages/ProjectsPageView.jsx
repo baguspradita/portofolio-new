@@ -1,24 +1,25 @@
-import Navbar from "@/components/Navbar";
 import ProjectsCatalog from "@/components/ProjectsCatalog";
-import Footer from "@/components/Footer";
 import { DEFAULT_LOCALE, normalizeLocale } from "@/lib/i18n/config";
 import { getLocalizedContent } from "@/lib/i18n/content";
+import { getUiDictionary } from "@/lib/i18n/ui";
+import { getPublishedProjects } from "@/lib/projects";
 
 export default function ProjectsPageView({ locale = DEFAULT_LOCALE }) {
   const activeLocale = normalizeLocale(locale);
   const content = getLocalizedContent(activeLocale);
+  const dict = getUiDictionary(activeLocale);
+  const projects = getPublishedProjects(content.projects);
 
   return (
-    <>
-      <Navbar profile={content.profile} locale={activeLocale} />
-      <main id="main-content">
-        <ProjectsCatalog projects={content.projects} locale={activeLocale} />
-      </main>
-      <Footer
-        profile={content.profile}
-        socialLinks={content.socialLinks}
+    <main id="main-content" className="route-enter">
+      <ProjectsCatalog
+        projects={projects}
         locale={activeLocale}
+        ui={dict.projectsCatalog}
+        cardUi={dict.projectCard}
+        fallbackLabels={dict.projects.fallbackLabels}
+        navLoadingLabel={dict.navbar.loadingPage}
       />
-    </>
+    </main>
   );
 }
