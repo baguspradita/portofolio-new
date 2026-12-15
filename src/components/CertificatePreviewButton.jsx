@@ -2,6 +2,8 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { DEFAULT_LOCALE } from "@/lib/i18n/config";
+import { formatTemplate, getUiDictionary } from "@/lib/i18n/ui";
 import { getSafeMediaUrl } from "@/lib/utils";
 import { ExternalLink, FileCheck2, X } from "lucide-react";
 
@@ -15,7 +17,9 @@ export default function CertificatePreviewButton({
   issuer,
   period,
   certificateUrl,
+  locale = DEFAULT_LOCALE,
 }) {
+  const ui = getUiDictionary(locale).certificatePreview;
   const safeUrl = getSafeMediaUrl(certificateUrl);
   const [open, setOpen] = useState(false);
   const triggerRef = useRef(null);
@@ -68,6 +72,7 @@ export default function CertificatePreviewButton({
   }
 
   const isPdf = isPdfUrl(safeUrl);
+  const certificateTitle = title ?? "";
 
   const handleClose = () => {
     setOpen(false);
@@ -84,7 +89,7 @@ export default function CertificatePreviewButton({
         onClick={() => setOpen(true)}
       >
         <FileCheck2 className="h-3.5 w-3.5" aria-hidden="true" />
-        <span>View Certificate</span>
+        <span>{ui.viewCertificate}</span>
       </Button>
 
       {open && (
@@ -122,7 +127,7 @@ export default function CertificatePreviewButton({
                 type="button"
                 variant="ghost"
                 size="icon"
-                aria-label="Close certificate preview"
+                aria-label={ui.closeAriaLabel}
                 onClick={handleClose}
                 className="shrink-0"
               >
@@ -134,14 +139,18 @@ export default function CertificatePreviewButton({
               {isPdf ? (
                 <iframe
                   src={safeUrl}
-                  title={`Certificate preview for ${title}`}
+                  title={formatTemplate(ui.iframeTitleTemplate, {
+                    title: certificateTitle,
+                  })}
                   className="w-full h-[65vh] rounded border border-border bg-background"
                 />
               ) : (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
                   src={safeUrl}
-                  alt={`Certificate for ${title}`}
+                  alt={formatTemplate(ui.imageAltTemplate, {
+                    title: certificateTitle,
+                  })}
                   className="w-full h-auto max-h-[65vh] object-contain rounded border border-border bg-background"
                 />
               )}
@@ -150,12 +159,12 @@ export default function CertificatePreviewButton({
             <div className="flex flex-wrap items-center justify-end gap-2 border-t border-border px-4 py-3 sm:px-6">
               <Button variant="outline" size="sm" asChild>
                 <a href={safeUrl} target="_blank" rel="noopener noreferrer">
-                  <span>Open Original</span>
+                  <span>{ui.openOriginal}</span>
                   <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
               </Button>
               <Button type="button" size="sm" onClick={handleClose}>
-                Close
+                {ui.close}
               </Button>
             </div>
           </div>

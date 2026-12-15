@@ -3,37 +3,50 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, useEffect, useRef } from "react";
+import LanguageToggle from "@/components/LanguageToggle";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
-import { defaultContent } from "@/lib/default-content";
+import {
+  DEFAULT_LOCALE,
+  localizePath,
+  stripLocalePrefix,
+} from "@/lib/i18n/config";
+import { getLocalizedContent } from "@/lib/i18n/content";
+import { getUiDictionary } from "@/lib/i18n/ui";
 import ThemeToggle from "./ThemeToggle";
 import { Menu, X } from "lucide-react";
 
-const navLinks = [
-  { label: "Home", href: "/", match: "exact" },
-  { label: "Projects", href: "/projects", match: "prefix" },
-  { label: "Experience", href: "/experience", match: "prefix" },
-  { label: "Contact", href: "/contact", match: "prefix" },
-];
-
-function isLinkActive(pathname, link) {
-  if (!pathname) return false;
-  if (link.match === "exact") {
-    return pathname === link.href;
-  }
-  if (link.match === "prefix") {
-    return pathname === link.href || pathname.startsWith(`${link.href}/`);
-  }
-  return false;
+function normalizeRoutePath(path) {
+  const stripped = stripLocalePrefix(path || "/");
+  return stripped.length > 1 ? stripped.replace(/\/+$/, "") : "/";
 }
 
-export default function Navbar({ profile = defaultContent.profile }) {
+function isLinkActive(pathname, href, locale = DEFAULT_LOCALE) {
+  if (!pathname) return false;
+  const current = normalizeRoutePath(pathname);
+  const target = normalizeRoutePath(localizePath(href, locale));
+  if (target === "/") {
+    return current === "/";
+  }
+  return current === target || current.startsWith(`${target}/`);
+}
+
+export default function Navbar({ profile, locale = DEFAULT_LOCALE }) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const menuButtonRef = useRef(null);
-  const brandHandle =
-    profile?.brand_handle || defaultContent.profile.brand_handle;
+
+  const localizedProfile = getLocalizedContent(locale).profile;
+  const ui = getUiDictionary(locale);
+  const brandHandle = profile?.brand_handle || localizedProfile.brand_handle;
+
+  const navLinks = [
+    { key: "home", label: ui.navbar.links.home, href: "/" },
+    { key: "projects", label: ui.navbar.links.projects, href: "/projects" },
+    { key: "experience", label: ui.navbar.links.experience, href: "/experience" },
+    { key: "contact", label: ui.navbar.links.contact, href: "/contact" },
+  ];
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 50);
@@ -62,11 +75,11 @@ export default function Navbar({ profile = defaultContent.profile }) {
       }`}
     >
       <nav
-        aria-label="Primary"
+        aria-label={ui.navbar.ariaLabel}
         className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-14"
       >
         <Link
-          href="/"
+          href={localizePath("/", locale)}
           className="inline-flex items-center min-h-[44px] md:min-h-9 text-sm font-semibold tracking-tight rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         >
           {brandHandle}
@@ -74,10 +87,11 @@ export default function Navbar({ profile = defaultContent.profile }) {
 
         <div className="hidden md:flex items-center gap-1">
           {navLinks.map((link) => {
-            const active = isLinkActive(pathname, link);
+            const active = isLinkActive(pathname, link.href, locale);
+            const localizedHref = localizePath(link.href, locale);
             return (
               <Button
-                key={link.href}
+                key={link.key}
                 variant="ghost"
                 size="sm"
                 className={
@@ -88,7 +102,7 @@ export default function Navbar({ profile = defaultContent.profile }) {
                 asChild
               >
                 <Link
-                  href={link.href}
+                  href={localizedHref}
                   aria-current={active ? "page" : undefined}
                 >
                   {link.label}
@@ -97,17 +111,22 @@ export default function Navbar({ profile = defaultContent.profile }) {
             );
           })}
           <Separator orientation="vertical" className="h-5 mx-2" />
-          <ThemeToggle />
+          <div className="flex items-center gap-1.5">
+            <LanguageToggle locale={locale} variant="navbar" />
+            <ThemeToggle locale={locale} />
+          </div>
         </div>
 
         <div className="flex items-center gap-1 md:hidden">
-          <ThemeToggle />
+          <ThemeToggle locale={locale} />
           <Button
             ref={menuButtonRef}
             type="button"
             variant="ghost"
             size="icon"
-            aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-label={
+              mobileOpen ? ui.navbar.closeMenuLabel : ui.navbar.openMenuLabel
+            }
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation"
             onClick={() => setMobileOpen((prev) => !prev)}
@@ -128,10 +147,11 @@ export default function Navbar({ profile = defaultContent.profile }) {
         >
           <div className="px-4 py-2 space-y-1">
             {navLinks.map((link) => {
-              const active = isLinkActive(pathname, link);
+              const active = isLinkActive(pathname, link.href, locale);
+              const localizedHref = localizePath(link.href, locale);
               return (
                 <Button
-                  key={link.href}
+                  key={link.key}
                   variant="ghost"
                   className={
                     active
@@ -141,7 +161,7 @@ export default function Navbar({ profile = defaultContent.profile }) {
                   asChild
                 >
                   <Link
-                    href={link.href}
+                    href={localizedHref}
                     aria-current={active ? "page" : undefined}
                     onClick={() => setMobileOpen(false)}
                   >
@@ -150,6 +170,12 @@ export default function Navbar({ profile = defaultContent.profile }) {
                 </Button>
               );
             })}
+            <div className="pt-2 mt-2 border-t border-border flex items-center justify-between gap-3 py-1">
+              <span className="text-xs font-mono text-muted-foreground">
+                {ui.languageToggle.groupAriaLabel}
+              </span>
+              <LanguageToggle locale={locale} variant="navbar" />
+            </div>
           </div>
         </div>
       )}

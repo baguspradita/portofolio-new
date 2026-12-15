@@ -4,7 +4,7 @@
 
 - **Name:** Muhamad Bagus Pradita Kalifatullah (`bagusprdta`)
 - **Role:** Backend & Frontend Developer (6th-semester Informatics student)
-- **Voice:** Calm, factual, editorial and technical-documentation style. English throughout all UI copy and metadata.
+- **Voice:** Calm, factual, editorial and technical-documentation style. Bilingual Indonesian (default at `/`) and English (`/en/`) throughout all UI copy and metadata.
 - **Dial:** ENERGY 1 / RHYTHM 2 / MOTION 1
 
 ## Color Palette

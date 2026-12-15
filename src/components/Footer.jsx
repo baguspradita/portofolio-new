@@ -1,15 +1,17 @@
 import Link from "next/link";
 import { Separator } from "@/components/ui/separator";
-import { defaultContent } from "@/lib/default-content";
+import { DEFAULT_LOCALE, localizePath } from "@/lib/i18n/config";
+import { getLocalizedContent } from "@/lib/i18n/content";
+import { getUiDictionary } from "@/lib/i18n/ui";
 import { getIconComponent } from "@/lib/icons";
 import { getSafeHttpUrl } from "@/lib/utils";
 
 const FOOTER_SOCIAL_KEYS = new Set(["github", "linkedin"]);
 
-function getFooterSocialLinks(socialLinks) {
+function getFooterSocialLinks(socialLinks, fallbackSocialLinks, footerUi) {
   const rawSocialLinks = Array.isArray(socialLinks)
     ? socialLinks
-    : defaultContent.socialLinks;
+    : fallbackSocialLinks;
 
   return rawSocialLinks
     .map((social) => {
@@ -33,20 +35,32 @@ function getFooterSocialLinks(socialLinks) {
         ...social,
         iconKey,
         safeUrl,
-        label: trimmedLabel || (iconKey === "github" ? "GitHub" : "LinkedIn"),
+        label:
+          trimmedLabel ||
+          (iconKey === "github"
+            ? footerUi.githubLabel
+            : footerUi.linkedinLabel),
       };
     })
     .filter(Boolean);
 }
 
 export default function Footer({
-  profile = defaultContent.profile,
-  socialLinks = defaultContent.socialLinks,
+  profile,
+  socialLinks,
+  locale = DEFAULT_LOCALE,
 }) {
+  const localized = getLocalizedContent(locale);
+  const footerUi = getUiDictionary(locale).footer;
+  const activeProfile = profile ?? localized.profile;
   const brandHandle =
-    profile?.brand_handle || defaultContent.profile.brand_handle;
-  const fullName = profile?.full_name || defaultContent.profile.full_name;
-  const footerSocialLinks = getFooterSocialLinks(socialLinks);
+    activeProfile?.brand_handle || localized.profile.brand_handle;
+  const fullName = activeProfile?.full_name || localized.profile.full_name;
+  const footerSocialLinks = getFooterSocialLinks(
+    socialLinks,
+    localized.socialLinks,
+    footerUi
+  );
 
   return (
     <footer className="py-8">
@@ -55,7 +69,7 @@ export default function Footer({
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-muted-foreground">
           <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-4 gap-y-2">
             <Link
-              href="/"
+              href={localizePath("/", locale)}
               className="inline-flex items-center min-h-[44px] sm:min-h-8 font-medium text-foreground hover:text-primary transition-colors rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
               {brandHandle}

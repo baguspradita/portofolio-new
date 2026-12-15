@@ -1,20 +1,23 @@
 import Link from "next/link";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
-import { defaultContent } from "@/lib/default-content";
+import { DEFAULT_LOCALE, localizePath } from "@/lib/i18n/config";
+import { getLocalizedContent } from "@/lib/i18n/content";
+import { getUiDictionary } from "@/lib/i18n/ui";
 import { getIconComponent } from "@/lib/icons";
 import { ArrowRight } from "lucide-react";
 
 export default function About({
-  profile = defaultContent.profile,
-  focusAreas = defaultContent.focusAreas,
+  profile,
+  focusAreas,
+  locale = DEFAULT_LOCALE,
 }) {
-  const aboutBio1 =
-    profile?.about_bio_1 || defaultContent.profile.about_bio_1;
-  const aboutBio2 =
-    profile?.about_bio_2 || defaultContent.profile.about_bio_2;
-  const items = Array.isArray(focusAreas)
-    ? focusAreas
-    : defaultContent.focusAreas;
+  const localized = getLocalizedContent(locale);
+  const activeProfile = profile ?? localized.profile;
+  const ui = getUiDictionary(locale).about;
+
+  const aboutBio1 = activeProfile?.about_bio_1 || localized.profile.about_bio_1;
+  const aboutBio2 = activeProfile?.about_bio_2 || localized.profile.about_bio_2;
+  const items = Array.isArray(focusAreas) ? focusAreas : localized.focusAreas;
 
   return (
     <section id="about" className="py-14 md:py-24">
@@ -23,7 +26,7 @@ export default function About({
           <div className="lg:col-span-3 space-y-6">
             <ScrollReveal>
               <h2 className="text-3xl md:text-4xl font-bold tracking-tight">
-                About
+                {ui.heading}
               </h2>
             </ScrollReveal>
 
@@ -34,10 +37,10 @@ export default function About({
               </div>
               <div className="pt-4">
                 <Link
-                  href="/experience"
+                  href={localizePath("/experience", locale)}
                   className="inline-flex items-center gap-1.5 min-h-[44px] md:min-h-9 font-mono text-xs font-medium text-primary hover:underline rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                 >
-                  <span>View internships &amp; certifications</span>
+                  <span>{ui.viewExperienceLink}</span>
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </Link>
               </div>

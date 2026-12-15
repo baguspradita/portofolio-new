@@ -2,12 +2,20 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
-import { defaultContent } from "@/lib/default-content";
+import { DEFAULT_LOCALE, localizePath } from "@/lib/i18n/config";
+import { getLocalizedContent } from "@/lib/i18n/content";
+import { getUiDictionary } from "@/lib/i18n/ui";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
+const NOT_FOUND_LOCALE = DEFAULT_LOCALE;
+const notFoundMeta = getUiDictionary(NOT_FOUND_LOCALE).metadata.notFound;
+
 export const metadata = {
-  title: "Page Not Found | Bagus Pradita",
-  description: "The requested page could not be found.",
+  title: notFoundMeta.title,
+  description: notFoundMeta.description,
+  alternates: null,
+  openGraph: null,
+  twitter: null,
   robots: {
     index: false,
     follow: false,
@@ -15,9 +23,12 @@ export const metadata = {
 };
 
 export default function NotFound() {
+  const content = getLocalizedContent(NOT_FOUND_LOCALE);
+  const ui = getUiDictionary(NOT_FOUND_LOCALE).notFound;
+
   return (
     <>
-      <Navbar profile={defaultContent.profile} />
+      <Navbar profile={content.profile} locale={NOT_FOUND_LOCALE} />
       <main
         id="main-content"
         className="pt-28 pb-20 md:pt-40 md:pb-32 min-h-[70dvh] flex items-center"
@@ -25,25 +36,24 @@ export default function NotFound() {
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
           <div className="max-w-lg space-y-5">
             <p className="font-mono text-xs font-medium text-primary">
-              404 · Not Found
+              {ui.eyebrow}
             </p>
             <h1 className="text-3xl sm:text-5xl font-bold tracking-tight">
-              Page not found
+              {ui.heading}
             </h1>
             <p className="text-base text-muted-foreground leading-relaxed">
-              The page you requested does not exist or may have been moved. Use
-              the links below to return to the portfolio.
+              {ui.description}
             </p>
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <Button asChild>
-                <Link href="/">
+                <Link href={localizePath("/", NOT_FOUND_LOCALE)}>
                   <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-                  <span>Back to Home</span>
+                  <span>{ui.backHome}</span>
                 </Link>
               </Button>
               <Button variant="outline" asChild>
-                <Link href="/projects">
-                  <span>View Projects</span>
+                <Link href={localizePath("/projects", NOT_FOUND_LOCALE)}>
+                  <span>{ui.viewProjects}</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </Button>
@@ -51,7 +61,11 @@ export default function NotFound() {
           </div>
         </div>
       </main>
-      <Footer profile={defaultContent.profile} />
+      <Footer
+        profile={content.profile}
+        socialLinks={content.socialLinks}
+        locale={NOT_FOUND_LOCALE}
+      />
     </>
   );
 }

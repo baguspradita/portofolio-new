@@ -1,25 +1,29 @@
 import Link from "next/link";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { Button } from "@/components/ui/button";
-import { defaultContent } from "@/lib/default-content";
+import { DEFAULT_LOCALE, localizePath } from "@/lib/i18n/config";
+import { getLocalizedContent } from "@/lib/i18n/content";
+import { getUiDictionary } from "@/lib/i18n/ui";
 import { ArrowRight, Mail } from "lucide-react";
 
 export default function HomeContactCta({
-  profile = defaultContent.profile,
+  profile,
+  locale = DEFAULT_LOCALE,
 }) {
-  const activeProfile = profile ?? defaultContent.profile;
+  const localizedProfile = getLocalizedContent(locale).profile;
+  const activeProfile = profile ?? localizedProfile;
+  const ui = getUiDictionary(locale).homeContactCta;
+
   const heading =
-    activeProfile?.contact_heading || defaultContent.profile.contact_heading;
+    activeProfile?.contact_heading || localizedProfile.contact_heading;
   const subheading =
-    activeProfile?.contact_subheading ||
-    defaultContent.profile.contact_subheading;
+    activeProfile?.contact_subheading || localizedProfile.contact_subheading;
   const isAvailable =
     typeof activeProfile?.is_available === "boolean"
       ? activeProfile.is_available
-      : defaultContent.profile.is_available;
+      : localizedProfile.is_available;
   const availabilityText =
-    activeProfile?.availability_text ||
-    defaultContent.profile.availability_text;
+    activeProfile?.availability_text || localizedProfile.availability_text;
 
   return (
     <section className="py-12 md:py-20 bg-muted/30 border-t border-border">
@@ -48,14 +52,16 @@ export default function HomeContactCta({
 
             <div className="flex flex-wrap items-center gap-3 shrink-0">
               <Button asChild>
-                <Link href="/contact">
+                <Link href={localizePath("/contact", locale)}>
                   <Mail className="h-4 w-4" aria-hidden="true" />
-                  <span>Open Contact Page</span>
+                  <span>{ui.openContactCta}</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </Button>
               <Button variant="outline" asChild>
-                <Link href="/experience">View Experience</Link>
+                <Link href={localizePath("/experience", locale)}>
+                  {ui.viewExperienceCta}
+                </Link>
               </Button>
             </div>
           </div>

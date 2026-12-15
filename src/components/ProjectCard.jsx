@@ -8,6 +8,8 @@ import {
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { DEFAULT_LOCALE, localizePath } from "@/lib/i18n/config";
+import { formatTemplate, getUiDictionary } from "@/lib/i18n/ui";
 import { GithubIcon } from "@/lib/icons";
 import { resolveDemoLink, resolveRepoLinks } from "@/lib/projects";
 import { getSafeMediaUrl, isVideoMediaUrl } from "@/lib/utils";
@@ -15,17 +17,22 @@ import { ExternalLink } from "lucide-react";
 
 const MAX_VISIBLE_TECH = 6;
 
-export default function ProjectCard({ project, headingLevel = "h3" }) {
+export default function ProjectCard({
+  project,
+  headingLevel = "h3",
+  locale = DEFAULT_LOCALE,
+}) {
+  const ui = getUiDictionary(locale).projectCard;
   const HeadingTag = headingLevel === "h2" ? "h2" : "h3";
   const techStack = Array.isArray(project?.tech_stack)
     ? project.tech_stack
     : [];
-  const repoLinks = resolveRepoLinks(project);
-  const demoLink = resolveDemoLink(project);
+  const repoLinks = resolveRepoLinks(project, locale);
+  const demoLink = resolveDemoLink(project, locale);
   const mediaUrl = getSafeMediaUrl(project?.media_url);
   const isVideo = isVideoMediaUrl(mediaUrl);
   const slug = typeof project?.slug === "string" ? project.slug.trim() : "";
-  const detailHref = slug ? `/projects/${slug}` : null;
+  const detailHref = slug ? localizePath(`/projects/${slug}`, locale) : null;
   const projectType =
     typeof project?.project_type === "string"
       ? project.project_type.trim()
@@ -38,6 +45,7 @@ export default function ProjectCard({ project, headingLevel = "h3" }) {
     typeof project?.solution === "string" ? project.solution.trim() : "";
   const hasProblemSolution = Boolean(problem || solution);
   const hasLinks = Boolean(detailHref || repoLinks.length > 0 || demoLink);
+  const projectTitle = project?.title ?? ui.previewFallbackTitle;
 
   return (
     <Card className="h-full flex flex-col border-border bg-card shadow-none transition-colors hover:border-primary/50 overflow-hidden min-w-0">
@@ -54,7 +62,9 @@ export default function ProjectCard({ project, headingLevel = "h3" }) {
             // eslint-disable-next-line @next/next/no-img-element
             <img
               src={mediaUrl}
-              alt={`Preview of ${project?.title ?? "project"}`}
+              alt={formatTemplate(ui.previewAltTemplate, {
+                title: projectTitle,
+              })}
               width={1280}
               height={720}
               loading="lazy"
@@ -84,7 +94,7 @@ export default function ProjectCard({ project, headingLevel = "h3" }) {
             {problem && (
               <div>
                 <dt className="font-mono text-xs font-medium text-foreground">
-                  Problem
+                  {ui.problemLabel}
                 </dt>
                 <dd className="text-muted-foreground mt-0.5">{problem}</dd>
               </div>
@@ -92,7 +102,7 @@ export default function ProjectCard({ project, headingLevel = "h3" }) {
             {solution && (
               <div>
                 <dt className="font-mono text-xs font-medium text-foreground">
-                  Solution
+                  {ui.solutionLabel}
                 </dt>
                 <dd className="text-muted-foreground mt-0.5">{solution}</dd>
               </div>
@@ -131,8 +141,7 @@ export default function ProjectCard({ project, headingLevel = "h3" }) {
                   <GithubIcon className="h-4 w-4" />
                   {repo.label}
                   <span className="sr-only">
-                    {" "}
-                    repository for {project?.title}
+                    {formatTemplate(ui.repoSrTemplate, { title: projectTitle })}
                   </span>
                 </a>
               </Button>
@@ -142,7 +151,11 @@ export default function ProjectCard({ project, headingLevel = "h3" }) {
                 <a href={demoLink.url} target="_blank" rel="noopener noreferrer">
                   <ExternalLink className="h-4 w-4" aria-hidden="true" />
                   {demoLink.label}
-                  <span className="sr-only"> for {project?.title}</span>
+                  <span className="sr-only">
+                    {formatTemplate(ui.forProjectSrTemplate, {
+                      title: projectTitle,
+                    })}
+                  </span>
                 </a>
               </Button>
             )}
@@ -155,8 +168,12 @@ export default function ProjectCard({ project, headingLevel = "h3" }) {
               asChild
             >
               <Link href={detailHref}>
-                <span>Details</span>
-                <span className="sr-only"> for {project?.title}</span>
+                <span>{ui.detailsLabel}</span>
+                <span className="sr-only">
+                  {formatTemplate(ui.forProjectSrTemplate, {
+                    title: projectTitle,
+                  })}
+                </span>
               </Link>
             </Button>
           )}

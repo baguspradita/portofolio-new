@@ -2,29 +2,35 @@ import Link from "next/link";
 import { Fragment } from "react";
 import { Button } from "@/components/ui/button";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
-import { defaultContent } from "@/lib/default-content";
+import { DEFAULT_LOCALE, localizePath } from "@/lib/i18n/config";
+import { getLocalizedContent } from "@/lib/i18n/content";
+import { formatTemplate, getUiDictionary } from "@/lib/i18n/ui";
 import { getSafeMediaUrl } from "@/lib/utils";
 import { Download, Mail } from "lucide-react";
 
-export default function Hero({ profile = defaultContent.profile }) {
+export default function Hero({ profile, locale = DEFAULT_LOCALE }) {
+  const localizedProfile = getLocalizedContent(locale).profile;
+  const activeProfile = profile ?? localizedProfile;
+  const ui = getUiDictionary(locale).hero;
+
   const displayName =
-    profile?.display_name || defaultContent.profile.display_name;
+    activeProfile?.display_name || localizedProfile.display_name;
   const nameLines = displayName.split(/\r?\n/);
-  const roleTitle = profile?.role_title || defaultContent.profile.role_title;
+  const roleTitle = activeProfile?.role_title || localizedProfile.role_title;
   const heroDescription =
-    profile?.hero_description || defaultContent.profile.hero_description;
+    activeProfile?.hero_description || localizedProfile.hero_description;
   const isAvailable =
-    typeof profile?.is_available === "boolean"
-      ? profile.is_available
-      : defaultContent.profile.is_available;
+    typeof activeProfile?.is_available === "boolean"
+      ? activeProfile.is_available
+      : localizedProfile.is_available;
   const availabilityText =
-    profile?.availability_text || defaultContent.profile.availability_text;
-  const heroFocus = profile?.hero_focus || defaultContent.profile.hero_focus;
+    activeProfile?.availability_text || localizedProfile.availability_text;
+  const heroFocus = activeProfile?.hero_focus || localizedProfile.hero_focus;
   const heroCoreStack =
-    profile?.hero_core_stack || defaultContent.profile.hero_core_stack;
-  const fullName = profile?.full_name || defaultContent.profile.full_name;
-  const cvUrl = getSafeMediaUrl(profile?.cv_url);
-  const avatarUrl = getSafeMediaUrl(profile?.avatar_url);
+    activeProfile?.hero_core_stack || localizedProfile.hero_core_stack;
+  const fullName = activeProfile?.full_name || localizedProfile.full_name;
+  const cvUrl = getSafeMediaUrl(activeProfile?.cv_url);
+  const avatarUrl = getSafeMediaUrl(activeProfile?.avatar_url);
 
   return (
     <section className="pt-24 pb-12 sm:pt-28 sm:pb-16 lg:pt-36 lg:pb-24 border-b border-border">
@@ -56,12 +62,12 @@ export default function Hero({ profile = defaultContent.profile }) {
             <ScrollReveal delay={0.1}>
               <div className="flex flex-wrap items-center gap-3">
                 <Button asChild>
-                  <a href="#projects">View Projects</a>
+                  <a href="#projects">{ui.viewProjectsCta}</a>
                 </Button>
                 <Button variant="outline" asChild>
-                  <Link href="/contact">
+                  <Link href={localizePath("/contact", locale)}>
                     <Mail className="h-4 w-4" aria-hidden="true" />
-                    Get in Touch
+                    {ui.getInTouchCta}
                   </Link>
                 </Button>
                 {/* Optional CV button renders automatically once profile.cv_url is configured */}
@@ -74,7 +80,7 @@ export default function Hero({ profile = defaultContent.profile }) {
                       rel="noopener noreferrer"
                     >
                       <Download className="h-4 w-4" aria-hidden="true" />
-                      <span>Download CV (PDF)</span>
+                      <span>{ui.downloadCvCta}</span>
                     </a>
                   </Button>
                 )}
@@ -91,7 +97,7 @@ export default function Hero({ profile = defaultContent.profile }) {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={avatarUrl}
-                  alt={`Portrait of ${fullName}`}
+                  alt={formatTemplate(ui.portraitAltTemplate, { name: fullName })}
                   width={412}
                   height={605}
                   fetchPriority="high"
@@ -102,7 +108,7 @@ export default function Hero({ profile = defaultContent.profile }) {
             <dl className="min-w-0 flex-1 border-l-2 border-primary/60 pl-4 lg:pl-5 space-y-3 sm:space-y-4">
               <div>
                 <dt className="font-mono text-xs text-muted-foreground">
-                  Status
+                  {ui.statusLabel}
                 </dt>
                 <dd className="mt-1 flex items-center gap-2 text-sm font-medium text-foreground">
                   <span
@@ -118,7 +124,7 @@ export default function Hero({ profile = defaultContent.profile }) {
               </div>
               <div>
                 <dt className="font-mono text-xs text-muted-foreground">
-                  Focus
+                  {ui.focusLabel}
                 </dt>
                 <dd className="mt-1 text-sm font-medium text-foreground">
                   {heroFocus}
@@ -126,7 +132,7 @@ export default function Hero({ profile = defaultContent.profile }) {
               </div>
               <div>
                 <dt className="font-mono text-xs text-muted-foreground">
-                  Core Stack
+                  {ui.coreStackLabel}
                 </dt>
                 <dd className="mt-1 text-sm font-medium text-foreground">
                   {heroCoreStack}

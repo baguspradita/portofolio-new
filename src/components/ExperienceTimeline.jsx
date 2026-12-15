@@ -5,11 +5,21 @@ import { useState } from "react";
 import CertificatePreviewButton from "@/components/CertificatePreviewButton";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { DEFAULT_LOCALE, localizePath } from "@/lib/i18n/config";
+import { formatCountSubtitle, getUiDictionary } from "@/lib/i18n/ui";
 import { getSafeHttpUrl, getSafeMediaUrl } from "@/lib/utils";
 import { ExternalLink } from "lucide-react";
 
-function isCurrentPeriod(period) {
-  return typeof period === "string" && /\bpresent\b/i.test(period);
+const CURRENT_PERIOD_PATTERN = /\b(present|sekarang|saat ini)\b/i;
+
+function isCurrentPeriod(item) {
+  if (typeof item === "string") {
+    return CURRENT_PERIOD_PATTERN.test(item);
+  }
+  return (
+    Boolean(item?.is_current) ||
+    (typeof item?.period === "string" && CURRENT_PERIOD_PATTERN.test(item.period))
+  );
 }
 
 function TimelineSection({
@@ -56,7 +66,7 @@ function TimelineSection({
           ) : withSpine ? (
             <ul className="relative space-y-6 sm:pl-6 sm:border-l sm:border-border">
               {list.map((item, idx) => {
-                const isLatestOrCurrent = idx === 0 || isCurrentPeriod(item?.period);
+                const isLatestOrCurrent = idx === 0 || isCurrentPeriod(item);
                 return (
                   <li
                     key={item?.id ?? `${title}-${idx}`}
@@ -100,6 +110,7 @@ function TimelineEntryHeader({
   period,
   location,
   isPlaceholder,
+  placeholderLabel,
 }) {
   return (
     <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 sm:gap-4">
@@ -111,7 +122,7 @@ function TimelineEntryHeader({
               variant="outline"
               className="font-mono text-xs font-normal text-muted-foreground"
             >
-              Template Placeholder
+              {placeholderLabel}
             </Badge>
           )}
         </div>
@@ -138,6 +149,8 @@ function TimelineEntryDetails({
   relatedProjects,
   itemId,
   compact = false,
+  caseStudiesBuiltLabel,
+  locale = DEFAULT_LOCALE,
 }) {
   const projectsList = Array.isArray(relatedProjects)
     ? relatedProjects.filter(
@@ -162,13 +175,13 @@ function TimelineEntryDetails({
       {projectsList.length > 0 && (
         <div className="pt-1 space-y-2 border-t border-border/60">
           <p className="font-mono text-xs text-muted-foreground pt-2">
-            Case Studies Built
+            {caseStudiesBuiltLabel}
           </p>
           <div className="flex flex-wrap gap-2">
             {projectsList.map((proj) => (
               <Link
                 key={proj.slug}
-                href={`/projects/${proj.slug}`}
+                href={localizePath(`/projects/${proj.slug}`, locale)}
                 className="inline-flex items-center min-h-[44px] sm:min-h-8 rounded-md border border-border bg-background px-3 py-1 text-xs font-medium text-foreground transition-colors hover:border-primary/60 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               >
                 {proj.label}
@@ -200,8 +213,10 @@ export default function ExperienceTimeline({
   otherExperiences = [],
   educationHistory = [],
   awardsAndCertifications = [],
+  locale = DEFAULT_LOCALE,
 }) {
   const [activeFilter, setActiveFilter] = useState("all");
+  const ui = getUiDictionary(locale).experience;
 
   const workCount = Array.isArray(workExperiences) ? workExperiences.length : 0;
   const committeeCount = Array.isArray(otherExperiences)
@@ -216,11 +231,11 @@ export default function ExperienceTimeline({
   const totalCount = workCount + committeeCount + educationCount + certCount;
 
   const filterTabs = [
-    { id: "all", label: "All", count: totalCount },
-    { id: "work", label: "Work & Internship", count: workCount },
-    { id: "committees", label: "Committees & Civic", count: committeeCount },
-    { id: "education", label: "Education", count: educationCount },
-    { id: "certifications", label: "Certifications", count: certCount },
+    { id: "all", label: ui.tabs.all, count: totalCount },
+    { id: "work", label: ui.tabs.work, count: workCount },
+    { id: "committees", label: ui.tabs.committees, count: committeeCount },
+    { id: "education", label: ui.tabs.education, count: educationCount },
+    { id: "certifications", label: ui.tabs.certifications, count: certCount },
   ];
 
   const showSection = (sectionId) =>
@@ -230,7 +245,7 @@ export default function ExperienceTimeline({
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
       <div
         role="group"
-        aria-label="Filter experience sections"
+        aria-label={ui.filterAriaLabel}
         className="flex flex-wrap items-center gap-2 border-b border-border py-4"
       >
         {filterTabs.map((tab) => {
@@ -260,12 +275,10 @@ export default function ExperienceTimeline({
       {showSection("work") && (
         <TimelineSection
           id="work"
-          title="Work &amp; Internship"
-          subtitle={`${workCount} engineering ${
-            workCount === 1 ? "internship" : "internships"
-          } across Sleman, Yogyakarta.`}
+          title={ui.sections.work.title}
+          subtitle={formatCountSubtitle("work", workCount, locale)}
           items={workExperiences}
-          emptyMessage="No work or internship entries added yet."
+          emptyMessage={ui.sections.work.emptyMessage}
           withSpine
           renderEntry={(item) => (
             <>
@@ -275,12 +288,15 @@ export default function ExperienceTimeline({
                 period={item.period}
                 location={item.location}
                 isPlaceholder={item.is_placeholder}
+                placeholderLabel={ui.placeholderBadge}
               />
               <TimelineEntryDetails
                 summary={item.summary}
                 tags={item.tags}
                 relatedProjects={item.relatedProjects}
                 itemId={item.id}
+                caseStudiesBuiltLabel={ui.caseStudiesBuiltLabel}
+                locale={locale}
               />
             </>
           )}
@@ -290,10 +306,10 @@ export default function ExperienceTimeline({
       {showSection("committees") && (
         <TimelineSection
           id="committees"
-          title="Committees &amp; Civic Experience"
-          subtitle={`${committeeCount} public & electoral committee roles in Bantul.`}
+          title={ui.sections.committees.title}
+          subtitle={formatCountSubtitle("committees", committeeCount, locale)}
           items={otherExperiences}
-          emptyMessage="No committee or civic roles added yet."
+          emptyMessage={ui.sections.committees.emptyMessage}
           variant="hairline"
           renderEntry={(item) => (
             <>
@@ -303,12 +319,15 @@ export default function ExperienceTimeline({
                 period={item.period}
                 location={item.location}
                 isPlaceholder={item.is_placeholder}
+                placeholderLabel={ui.placeholderBadge}
               />
               <TimelineEntryDetails
                 summary={item.summary}
                 tags={item.tags}
                 itemId={item.id}
                 compact
+                caseStudiesBuiltLabel={ui.caseStudiesBuiltLabel}
+                locale={locale}
               />
             </>
           )}
@@ -318,10 +337,10 @@ export default function ExperienceTimeline({
       {showSection("education") && (
         <TimelineSection
           id="education"
-          title="Education"
-          subtitle={`${educationCount} academic programs in Informatics & Software Engineering.`}
+          title={ui.sections.education.title}
+          subtitle={formatCountSubtitle("education", educationCount, locale)}
           items={educationHistory}
-          emptyMessage="No education entries added yet."
+          emptyMessage={ui.sections.education.emptyMessage}
           withSpine
           renderEntry={(item) => (
             <>
@@ -331,6 +350,7 @@ export default function ExperienceTimeline({
                 period={item.period}
                 location={item.location}
                 isPlaceholder={item.is_placeholder}
+                placeholderLabel={ui.placeholderBadge}
               />
 
               {item.details && (
@@ -346,12 +366,10 @@ export default function ExperienceTimeline({
       {showSection("certifications") && (
         <TimelineSection
           id="certifications"
-          title="Awards &amp; Certifications"
-          subtitle={`${certCount} verified training and competency ${
-            certCount === 1 ? "credential" : "credentials"
-          }.`}
+          title={ui.sections.certifications.title}
+          subtitle={formatCountSubtitle("certifications", certCount, locale)}
           items={awardsAndCertifications}
-          emptyMessage="No awards or certifications added yet."
+          emptyMessage={ui.sections.certifications.emptyMessage}
           renderEntry={(item) => {
             const safeCertificateUrl = getSafeMediaUrl(item.certificate_url);
             const safeCredentialUrl = getSafeHttpUrl(item.credential_url);
@@ -364,6 +382,7 @@ export default function ExperienceTimeline({
                   meta={item.credential_id}
                   period={item.period}
                   isPlaceholder={item.is_placeholder}
+                  placeholderLabel={ui.placeholderBadge}
                 />
 
                 {item.description && (
@@ -380,6 +399,7 @@ export default function ExperienceTimeline({
                         issuer={item.issuer}
                         period={item.period}
                         certificateUrl={safeCertificateUrl}
+                        locale={locale}
                       />
                     )}
                     {safeCredentialUrl && (
@@ -389,7 +409,7 @@ export default function ExperienceTimeline({
                           target="_blank"
                           rel="noopener noreferrer"
                         >
-                          <span>Verify Credential</span>
+                          <span>{ui.verifyCredentialLabel}</span>
                           <ExternalLink
                             className="h-3.5 w-3.5"
                             aria-hidden="true"

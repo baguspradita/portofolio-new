@@ -1,15 +1,20 @@
 import Link from "next/link";
 import ProjectCard from "@/components/ProjectCard";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
-import { defaultContent } from "@/lib/default-content";
+import { DEFAULT_LOCALE, localizePath } from "@/lib/i18n/config";
+import { getLocalizedContent } from "@/lib/i18n/content";
+import { formatTemplate, getUiDictionary } from "@/lib/i18n/ui";
 import { getPublishedProjects } from "@/lib/projects";
 import { ArrowRight } from "lucide-react";
 
 export default function Projects({
-  projects = defaultContent.projects,
+  projects,
   limit,
+  locale = DEFAULT_LOCALE,
 }) {
-  const allProjects = getPublishedProjects(projects);
+  const localizedProjects = getLocalizedContent(locale).projects;
+  const ui = getUiDictionary(locale).projects;
+  const allProjects = getPublishedProjects(projects ?? localizedProjects);
   const projectItems =
     typeof limit === "number" && limit > 0
       ? allProjects.slice(0, limit)
@@ -21,22 +26,24 @@ export default function Projects({
         <ScrollReveal>
           <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
             <h2 className="text-3xl md:text-4xl font-bold tracking-tight">
-              {limit ? "Featured Projects" : "Selected Projects"}
+              {limit ? ui.featuredHeading : ui.selectedHeading}
             </h2>
             <Link
-              href="/projects"
+              href={localizePath("/projects", locale)}
               className="inline-flex items-center gap-1.5 min-h-[44px] md:min-h-9 font-mono text-xs font-medium text-primary hover:underline rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
-              <span>View all ({allProjects.length})</span>
+              <span>
+                {formatTemplate(ui.viewAllTemplate, {
+                  count: allProjects.length,
+                })}
+              </span>
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
           </div>
         </ScrollReveal>
 
         {projectItems.length === 0 ? (
-          <p className="text-sm text-muted-foreground">
-            No published projects yet.
-          </p>
+          <p className="text-sm text-muted-foreground">{ui.emptyMessage}</p>
         ) : (
           <div className="grid md:grid-cols-2 gap-6">
             {projectItems.map((project, idx) => (
@@ -44,7 +51,11 @@ export default function Projects({
                 key={project?.id ?? `${project?.title ?? "project"}-${idx}`}
                 delay={idx * 0.05}
               >
-                <ProjectCard project={project} headingLevel="h3" />
+                <ProjectCard
+                  project={project}
+                  headingLevel="h3"
+                  locale={locale}
+                />
               </ScrollReveal>
             ))}
           </div>

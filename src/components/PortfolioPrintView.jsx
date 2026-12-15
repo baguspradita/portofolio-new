@@ -2,7 +2,15 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { defaultContent } from "@/lib/default-content";
+import LanguageToggle from "@/components/LanguageToggle";
+import {
+  DEFAULT_LOCALE,
+  SITE_URL,
+  localizePath,
+  normalizeLocale,
+} from "@/lib/i18n/config";
+import { getLocalizedContent } from "@/lib/i18n/content";
+import { formatTemplate, getUiDictionary } from "@/lib/i18n/ui";
 import {
   getPublishedProjects,
   resolveDemoLink,
@@ -16,7 +24,6 @@ import {
 } from "@/lib/utils";
 import { ArrowLeft, Printer } from "lucide-react";
 
-const SITE_URL = "https://baguspradita.web.id";
 const CURATED_PROJECT_SLUGS = [
   "simagang-sleman",
   "e-retribusi-diskominfo-sleman",
@@ -26,6 +33,8 @@ const CURATED_PROJECT_SLUGS = [
 const MAX_CURATED_PROJECTS = 4;
 const MAX_HIGHLIGHTS_PER_PROJECT = 3;
 const BASIC_EMAIL_PATTERN = /^[^\s@<>?]+@[^\s@<>?]+\.[^\s@<>?]+$/;
+const PORTFOLIO_ROUTE_PATTERN =
+  /^\/(?:$|projects(?:\/|$)|experience(?:\/|$)|contact(?:\/|$)|portfolio-pdf(?:\/|$))/i;
 const DOCUMENT_LINK_CLASS =
   "inline-flex items-center min-h-[44px] sm:min-h-0 print:min-h-0 py-1 sm:py-0 print:py-0 max-w-full min-w-0 [overflow-wrap:anywhere] text-blue-700 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 rounded-xs";
 const PRESET_BUTTON_BASE_CLASS =
@@ -35,14 +44,17 @@ const PRESET_BUTTON_ACTIVE_CLASS =
 const PRESET_BUTTON_INACTIVE_CLASS =
   "bg-white text-zinc-700 hover:bg-zinc-50 active:bg-zinc-100 dark:bg-zinc-800 dark:text-zinc-200 dark:hover:bg-zinc-700 dark:active:bg-zinc-600 focus-visible:outline-blue-700 dark:focus-visible:outline-blue-400";
 
-function toAbsolutePortfolioUrl(path = "") {
+function toAbsolutePortfolioUrl(path = "", locale = DEFAULT_LOCALE) {
+  const activeLocale = normalizeLocale(locale);
+  const rootUrl = activeLocale === "en" ? `${SITE_URL}/en/` : SITE_URL;
+
   if (typeof path !== "string") {
-    return SITE_URL;
+    return rootUrl;
   }
 
   const trimmed = path.trim();
   if (!trimmed || trimmed === "/") {
-    return SITE_URL;
+    return rootUrl;
   }
 
   const safeExternal = getSafeHttpUrl(trimmed);
@@ -52,10 +64,27 @@ function toAbsolutePortfolioUrl(path = "") {
 
   const safeRelative = getSafeMediaUrl(trimmed);
   if (safeRelative && safeRelative.startsWith("/")) {
+    const pathWithoutQuery = safeRelative.split(/[?#]/)[0];
+    const hasFileExtension = /\.[a-z0-9]+$/i.test(pathWithoutQuery);
+    if (!hasFileExtension && PORTFOLIO_ROUTE_PATTERN.test(pathWithoutQuery)) {
+      const hadTrailingSlash = pathWithoutQuery.endsWith("/");
+      const localized = localizePath(safeRelative, activeLocale);
+      const match = localized.match(/^([^?#]*)(.*)$/);
+      const localizedPathname = match ? match[1] : localized;
+      const suffix = match ? match[2] : "";
+      if (localizedPathname === "/") {
+        return rootUrl;
+      }
+      const finalPath =
+        hadTrailingSlash && !localizedPathname.endsWith("/")
+          ? `${localizedPathname}/`
+          : localizedPathname;
+      return `${SITE_URL}${finalPath}${suffix}`;
+    }
     return `${SITE_URL}${safeRelative}`;
   }
 
-  return SITE_URL;
+  return rootUrl;
 }
 
 function formatDisplayUrl(url) {
@@ -127,7 +156,7 @@ function selectProjectsByPreset(publishedProjects, preset) {
   return selected;
 }
 
-function getSafeSocialItems(socialLinks) {
+function getSafeSocialItems(socialLinks, profileFallback) {
   const list = Array.isArray(socialLinks) ? socialLinks : [];
   return list
     .map((item) => {
@@ -136,7 +165,7 @@ function getSafeSocialItems(socialLinks) {
         return null;
       }
       return {
-        label: item?.label || "Profile",
+        label: item?.label || profileFallback,
         href: safeUrl,
         display: formatDisplayUrl(safeUrl),
       };
@@ -165,9 +194,18 @@ function PrintSectionHeading({ index, title, countLabel, rightSlot }) {
   );
 }
 
-function ProjectPrintCard({ project, indexLabel, includeScreenshots }) {
+function ProjectPrintCard({
+  project,
+  indexLabel,
+  includeScreenshots,
+  locale,
+  pdfUi,
+  fallbackCodeLabel,
+}) {
   const slug = typeof project?.slug === "string" ? project.slug.trim() : "";
-  const caseStudyUrl = slug ? toAbsolutePortfolioUrl(`/projects/${slug}/`) : null;
+  const caseStudyUrl = slug
+    ? toAbsolutePortfolioUrl(`/projects/${slug}/`, locale)
+    : null;
   const projectType =
     typeof project?.project_type === "string" ? project.project_type.trim() : "";
   const role = typeof project?.role === "string" ? project.role.trim() : "";
@@ -182,8 +220,8 @@ function ProjectPrintCard({ project, indexLabel, includeScreenshots }) {
     ? project.highlights.slice(0, MAX_HIGHLIGHTS_PER_PROJECT)
     : [];
   const techStack = Array.isArray(project?.tech_stack) ? project.tech_stack : [];
-  const repoLinks = resolveRepoLinks(project);
-  const demoLink = resolveDemoLink(project);
+  const repoLinks = resolveRepoLinks(project, locale);
+  const demoLink = resolveDemoLink(project, locale);
   const mediaUrl = getSafeMediaUrl(project?.media_url);
   const showThumbnail = Boolean(
     includeScreenshots && mediaUrl && !isVideoMediaUrl(mediaUrl)
@@ -207,7 +245,7 @@ function ProjectPrintCard({ project, indexLabel, includeScreenshots }) {
             rel="noopener noreferrer"
             className={`${DOCUMENT_LINK_CLASS} self-start sm:self-auto print:self-auto font-sans text-xs print:text-[10px] font-medium whitespace-nowrap shrink-0`}
           >
-            Open Case Study
+            {pdfUi.openCaseStudy}
           </a>
         )}
       </header>
@@ -223,7 +261,9 @@ function ProjectPrintCard({ project, indexLabel, includeScreenshots }) {
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={mediaUrl}
-            alt={`Screenshot of ${project?.title ?? "project"}`}
+            alt={formatTemplate(pdfUi.screenshotAltTemplate, {
+              title: project?.title ?? pdfUi.screenshotFallbackTitle,
+            })}
             width={640}
             height={400}
             className="w-40 sm:w-44 print:w-44 aspect-[16/10] shrink-0 rounded border border-zinc-200 object-cover object-top bg-zinc-50"
@@ -233,7 +273,7 @@ function ProjectPrintCard({ project, indexLabel, includeScreenshots }) {
           {problem && (
             <p>
               <strong className="font-sans font-semibold text-zinc-900">
-                Problem:
+                {pdfUi.problemLabel}
               </strong>{" "}
               {problem}
             </p>
@@ -241,7 +281,7 @@ function ProjectPrintCard({ project, indexLabel, includeScreenshots }) {
           {solution && (
             <p>
               <strong className="font-sans font-semibold text-zinc-900">
-                Solution:
+                {pdfUi.solutionLabel}
               </strong>{" "}
               {solution}
             </p>
@@ -275,10 +315,14 @@ function ProjectPrintCard({ project, indexLabel, includeScreenshots }) {
           {(repoLinks.length > 0 || demoLink) && (
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 sm:gap-y-0.5 print:gap-y-0.5 font-sans text-xs print:text-[9.5px]">
               {repoLinks.map((repo) => {
-                const labelPrefix =
-                  repo.label && repo.label !== "Code"
-                    ? `GitHub (${repo.label})`
-                    : "GitHub";
+                const isDefaultCodeLabel =
+                  !repo.label ||
+                  repo.label === fallbackCodeLabel ||
+                  repo.label === "Code" ||
+                  repo.label === "Kode";
+                const labelPrefix = isDefaultCodeLabel
+                  ? pdfUi.githubPrefix
+                  : `${pdfUi.githubPrefix} (${repo.label})`;
                 return (
                   <a
                     key={`${repo.label}-${repo.url}`}
@@ -320,46 +364,66 @@ function ProjectPrintCard({ project, indexLabel, includeScreenshots }) {
 }
 
 export default function PortfolioPrintView({
-  profile = defaultContent.profile,
-  skillCategories = defaultContent.skillCategories,
-  projects = defaultContent.projects,
-  workExperiences = defaultContent.workExperiences,
-  educationHistory = defaultContent.educationHistory,
-  awardsAndCertifications = defaultContent.awardsAndCertifications,
-  socialLinks = defaultContent.socialLinks,
+  profile,
+  skillCategories,
+  projects,
+  workExperiences,
+  educationHistory,
+  awardsAndCertifications,
+  socialLinks,
+  locale = DEFAULT_LOCALE,
 }) {
   const [preset, setPreset] = useState("curated");
   const [includeScreenshots, setIncludeScreenshots] = useState(true);
 
-  const activeProfile = profile ?? defaultContent.profile;
-  const fullName =
-    activeProfile?.full_name || defaultContent.profile.full_name;
-  const roleTitle =
-    activeProfile?.role_title || defaultContent.profile.role_title;
-  const location = activeProfile?.location || defaultContent.profile.location;
+  const localized = getLocalizedContent(locale);
+  const uiRoot = getUiDictionary(locale);
+  const pdfUi = uiRoot.portfolioPdf;
+  const fallbackCodeLabel = uiRoot.projects.fallbackLabels.code;
+
+  const activeProfile = profile ?? localized.profile;
+  const fullName = activeProfile?.full_name || localized.profile.full_name;
+  const roleTitle = activeProfile?.role_title || localized.profile.role_title;
+  const location = activeProfile?.location || localized.profile.location;
   const isAvailable =
     typeof activeProfile?.is_available === "boolean"
       ? activeProfile.is_available
-      : defaultContent.profile.is_available;
+      : localized.profile.is_available;
   const availabilityText =
-    activeProfile?.availability_text || "Open to work & internships";
-  const aboutBio1 =
-    activeProfile?.about_bio_1 || defaultContent.profile.about_bio_1;
+    activeProfile?.availability_text || pdfUi.defaultAvailability;
+  const aboutBio1 = activeProfile?.about_bio_1 || localized.profile.about_bio_1;
   const contactEmail = getSafeEmail(activeProfile);
-  const safeSocialItems = getSafeSocialItems(socialLinks);
+  const safeSocialItems = getSafeSocialItems(
+    socialLinks ?? localized.socialLinks,
+    pdfUi.profileFallback
+  );
 
-  const categoriesList = Array.isArray(skillCategories)
-    ? [...skillCategories].sort(
+  const rawCategories = Array.isArray(skillCategories)
+    ? skillCategories
+    : localized.skillCategories;
+  const categoriesList = Array.isArray(rawCategories)
+    ? [...rawCategories].sort(
         (a, b) => (a?.sort_order ?? 0) - (b?.sort_order ?? 0)
       )
     : [];
-  const publishedProjects = getPublishedProjects(projects);
+  const publishedProjects = getPublishedProjects(
+    projects ?? localized.projects
+  );
   const visibleProjects = selectProjectsByPreset(publishedProjects, preset);
-  const workList = Array.isArray(workExperiences) ? workExperiences : [];
-  const educationList = Array.isArray(educationHistory) ? educationHistory : [];
+  const workList = Array.isArray(workExperiences)
+    ? workExperiences
+    : localized.workExperiences;
+  const educationList = Array.isArray(educationHistory)
+    ? educationHistory
+    : localized.educationHistory;
   const certList = Array.isArray(awardsAndCertifications)
     ? awardsAndCertifications
-    : [];
+    : localized.awardsAndCertifications;
+
+  const homePath = localizePath("/", locale);
+  const portfolioHomeUrl = toAbsolutePortfolioUrl("/", locale);
+  const portfolioDisplayHost = formatDisplayUrl(portfolioHomeUrl);
+  const catalogUrl = toAbsolutePortfolioUrl("/projects/", locale);
 
   const handlePrint = () => {
     window.print();
@@ -371,24 +435,26 @@ export default function PortfolioPrintView({
         <div className="mx-auto max-w-5xl px-4 sm:px-6 py-2.5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
-              <nav aria-label="Breadcrumb navigation" className="shrink-0">
+              <nav aria-label={pdfUi.breadcrumbAriaLabel} className="shrink-0">
                 <Link
-                  href="/"
+                  href={homePath}
                   className="inline-flex items-center gap-1.5 min-h-[44px] lg:min-h-9 px-2.5 py-1.5 rounded-md border border-zinc-500 bg-white text-xs font-medium text-zinc-800 hover:bg-zinc-50 hover:text-blue-700 active:bg-zinc-100 dark:border-zinc-400 dark:bg-zinc-800 dark:text-zinc-100 dark:hover:bg-zinc-700 dark:hover:text-blue-300 dark:active:bg-zinc-600 dark:active:text-zinc-100 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:focus-visible:outline-blue-400"
                 >
                   <ArrowLeft className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                  <span>Back to Portfolio</span>
+                  <span>{pdfUi.backToPortfolio}</span>
                 </Link>
               </nav>
               <span className="text-sm font-semibold tracking-tight truncate">
-                Portfolio PDF Builder
+                {pdfUi.toolbarTitle}
               </span>
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
+              <LanguageToggle locale={locale} variant="pdf" />
+
               <div
                 role="group"
-                aria-label="Project selection preset"
+                aria-label={pdfUi.presetGroupAriaLabel}
                 className="inline-flex rounded-md border border-zinc-500 dark:border-zinc-400 overflow-hidden"
               >
                 <button
@@ -401,7 +467,7 @@ export default function PortfolioPrintView({
                       : PRESET_BUTTON_INACTIVE_CLASS
                   }`}
                 >
-                  Curated 4 Projects
+                  {pdfUi.presetCurated}
                 </button>
                 <button
                   type="button"
@@ -413,7 +479,9 @@ export default function PortfolioPrintView({
                       : PRESET_BUTTON_INACTIVE_CLASS
                   }`}
                 >
-                  All {publishedProjects.length} Projects
+                  {formatTemplate(pdfUi.presetAllTemplate, {
+                    count: publishedProjects.length,
+                  })}
                 </button>
               </div>
 
@@ -426,7 +494,7 @@ export default function PortfolioPrintView({
                   }
                   className="h-4 w-4 accent-blue-700 rounded cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:focus-visible:outline-blue-400"
                 />
-                <span>Include Screenshots</span>
+                <span>{pdfUi.includeScreenshots}</span>
               </label>
 
               <button
@@ -435,33 +503,33 @@ export default function PortfolioPrintView({
                 className="inline-flex items-center gap-1.5 min-h-[44px] lg:min-h-9 px-3.5 py-1.5 rounded-md bg-blue-700 hover:bg-blue-800 active:bg-blue-900 text-white text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:focus-visible:outline-blue-400"
               >
                 <Printer className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                <span>Print / Save as PDF</span>
+                <span>{pdfUi.printButton}</span>
               </button>
             </div>
           </div>
 
           <p className="mt-2 text-xs text-zinc-600 dark:text-zinc-300 leading-snug">
-            Print settings: Destination{" "}
+            {pdfUi.printSettings.destinationLabel}{" "}
             <strong className="font-semibold text-zinc-900 dark:text-zinc-100">
-              Save as PDF
+              {pdfUi.printSettings.destinationValue}
             </strong>{" "}
-            · Paper{" "}
+            · {pdfUi.printSettings.paperLabel}{" "}
             <strong className="font-semibold text-zinc-900 dark:text-zinc-100">
-              A4
+              {pdfUi.printSettings.paperValue}
             </strong>{" "}
-            · Margins{" "}
+            · {pdfUi.printSettings.marginsLabel}{" "}
             <strong className="font-semibold text-zinc-900 dark:text-zinc-100">
-              Default
+              {pdfUi.printSettings.marginsDefault}
             </strong>{" "}
-            or{" "}
+            {pdfUi.printSettings.orLabel}{" "}
             <strong className="font-semibold text-zinc-900 dark:text-zinc-100">
-              None
+              {pdfUi.printSettings.marginsNone}
             </strong>{" "}
             ·{" "}
             <strong className="font-semibold text-zinc-900 dark:text-zinc-100">
-              Background graphics
+              {pdfUi.printSettings.backgroundGraphics}
             </strong>{" "}
-            enabled.
+            {pdfUi.printSettings.enabledSuffix}
           </p>
         </div>
       </header>
@@ -506,16 +574,16 @@ export default function PortfolioPrintView({
                   <dl className="space-y-1 sm:space-y-1.5 print:space-y-1.5 text-xs print:text-[10.5px]">
                     <div className="grid grid-cols-[64px_1fr] print:grid-cols-[56px_1fr] gap-2 items-baseline">
                       <dt className="font-sans text-xs print:text-[9.5px] font-medium text-zinc-600">
-                        Portfolio
+                        {pdfUi.portfolioLabel}
                       </dt>
                       <dd className="min-w-0">
                         <a
-                          href={toAbsolutePortfolioUrl("/")}
+                          href={portfolioHomeUrl}
                           target="_blank"
                           rel="noopener noreferrer"
                           className={`${DOCUMENT_LINK_CLASS} font-mono text-xs print:text-[10px] font-medium break-all`}
                         >
-                          baguspradita.web.id
+                          {portfolioDisplayHost}
                         </a>
                       </dd>
                     </div>
@@ -542,7 +610,7 @@ export default function PortfolioPrintView({
                     {contactEmail && (
                       <div className="grid grid-cols-[64px_1fr] print:grid-cols-[56px_1fr] gap-2 items-baseline">
                         <dt className="font-sans text-xs print:text-[9.5px] font-medium text-zinc-600">
-                          Email
+                          {pdfUi.emailLabel}
                         </dt>
                         <dd className="min-w-0">
                           <a
@@ -560,7 +628,10 @@ export default function PortfolioPrintView({
             </section>
 
             <section className="py-4 print:py-3.5 border-b border-zinc-200 break-inside-avoid print-avoid-break">
-              <PrintSectionHeading index="01" title="Technical Stack" />
+              <PrintSectionHeading
+                index="01"
+                title={pdfUi.sections.technicalStack}
+              />
               <dl className="mt-2.5 print:mt-2 divide-y divide-zinc-200/80 border-y border-zinc-200/80">
                 {categoriesList.map((category, idx) => {
                   const skills = Array.isArray(category?.skills)
@@ -588,7 +659,7 @@ export default function PortfolioPrintView({
             <section className="py-4 print:py-3.5 border-b border-zinc-200">
               <PrintSectionHeading
                 index="02"
-                title="Work & Internship Experience"
+                title={pdfUi.sections.workExperience}
               />
               <div className="mt-2.5 divide-y divide-zinc-200 border-y border-zinc-200">
                 {workList.map((work, idx) => {
@@ -647,24 +718,27 @@ export default function PortfolioPrintView({
             <section className="py-4 print:py-3 border-b border-zinc-200">
               <PrintSectionHeading
                 index="03"
-                title="Selected Project Case Studies"
+                title={pdfUi.sections.selectedProjects}
                 countLabel={
                   preset === "curated"
-                    ? `(${visibleProjects.length} of ${publishedProjects.length})`
-                    : `(${visibleProjects.length})`
+                    ? formatTemplate(pdfUi.curatedCountTemplate, {
+                        visible: visibleProjects.length,
+                        total: publishedProjects.length,
+                      })
+                    : formatTemplate(pdfUi.allCountTemplate, {
+                        total: visibleProjects.length,
+                      })
                 }
                 rightSlot={
                   <a
-                    href={toAbsolutePortfolioUrl("/projects/")}
+                    href={catalogUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className={`${DOCUMENT_LINK_CLASS} font-sans text-xs print:text-[10px] font-medium`}
                   >
                     <span>
-                      Full catalog:{" "}
-                      <span className="font-mono">
-                        {toAbsolutePortfolioUrl("/projects/")}
-                      </span>
+                      {pdfUi.fullCatalogLabel}{" "}
+                      <span className="font-mono">{catalogUrl}</span>
                     </span>
                   </a>
                 }
@@ -674,13 +748,15 @@ export default function PortfolioPrintView({
                 <div className="mt-2.5 border border-zinc-200 rounded-md p-4">
                   <p className="text-sm print:text-[11px] font-semibold text-zinc-900">
                     {preset !== "all" && publishedProjects.length > 0
-                      ? "No projects match the curated preset."
-                      : "No published projects available."}
+                      ? pdfUi.emptyCuratedTitle
+                      : pdfUi.emptyPublishedTitle}
                   </p>
                   <p className="mt-1 text-xs sm:text-sm print:text-[10.5px] text-zinc-700 leading-relaxed">
                     {preset !== "all" && publishedProjects.length > 0
-                      ? `None of the ${publishedProjects.length} published projects matched the curated selection. Switch to the full catalog preset to include all published projects.`
-                      : "There are currently no published projects to include in this document. Return to the portfolio home page to explore available sections."}
+                      ? formatTemplate(pdfUi.emptyCuratedBodyTemplate, {
+                          count: publishedProjects.length,
+                        })
+                      : pdfUi.emptyPublishedBody}
                   </p>
                   {preset !== "all" && publishedProjects.length > 0 ? (
                     <button
@@ -688,18 +764,20 @@ export default function PortfolioPrintView({
                       onClick={() => setPreset("all")}
                       className="mt-3 inline-flex items-center min-h-[44px] lg:min-h-9 px-3 py-1.5 rounded-md border border-zinc-500 bg-white text-xs font-medium text-zinc-800 hover:bg-zinc-50 hover:text-blue-700 active:bg-zinc-100 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 print:hidden"
                     >
-                      All {publishedProjects.length} Projects
+                      {formatTemplate(pdfUi.presetAllTemplate, {
+                        count: publishedProjects.length,
+                      })}
                     </button>
                   ) : (
                     <Link
-                      href="/"
+                      href={homePath}
                       className="mt-3 inline-flex items-center gap-1.5 min-h-[44px] lg:min-h-9 px-3 py-1.5 rounded-md border border-zinc-500 bg-white text-xs font-medium text-zinc-800 hover:bg-zinc-50 hover:text-blue-700 active:bg-zinc-100 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 print:hidden"
                     >
                       <ArrowLeft
                         className="h-3.5 w-3.5 shrink-0"
                         aria-hidden="true"
                       />
-                      <span>Return to Portfolio Home</span>
+                      <span>{pdfUi.returnToHome}</span>
                     </Link>
                   )}
                 </div>
@@ -711,6 +789,9 @@ export default function PortfolioPrintView({
                       project={project}
                       indexLabel={String(idx + 1).padStart(2, "0")}
                       includeScreenshots={includeScreenshots}
+                      locale={locale}
+                      pdfUi={pdfUi}
+                      fallbackCodeLabel={fallbackCodeLabel}
                     />
                   ))}
                 </div>
@@ -720,12 +801,12 @@ export default function PortfolioPrintView({
             <section className="py-4 print:py-3 break-inside-avoid print-avoid-break">
               <PrintSectionHeading
                 index="04"
-                title="Education & Certifications"
+                title={pdfUi.sections.educationAndCertifications}
               />
               <div className="mt-2.5 print:mt-2 grid grid-cols-1 sm:grid-cols-2 print:grid-cols-2 gap-4 print:gap-3.5 items-start">
                 <div className="min-w-0 space-y-2 print:space-y-1.5">
                   <h3 className="font-sans text-xs sm:text-[13px] print:text-[10.5px] font-semibold text-zinc-900">
-                    Education
+                    {pdfUi.sections.educationSubheading}
                   </h3>
                   <div className="divide-y divide-zinc-200 border-y border-zinc-200">
                     {educationList.map((edu, idx) => (
@@ -758,13 +839,13 @@ export default function PortfolioPrintView({
 
                 <div className="min-w-0 space-y-2 print:space-y-1.5">
                   <h3 className="font-sans text-xs sm:text-[13px] print:text-[10.5px] font-semibold text-zinc-900">
-                    Certifications
+                    {pdfUi.sections.certificationsSubheading}
                   </h3>
                   <div className="divide-y divide-zinc-200 border-y border-zinc-200">
                     {certList.map((cert, idx) => {
                       const safeCertUrl = getSafeMediaUrl(cert?.certificate_url);
                       const absoluteCertUrl = safeCertUrl
-                        ? toAbsolutePortfolioUrl(safeCertUrl)
+                        ? toAbsolutePortfolioUrl(safeCertUrl, locale)
                         : null;
                       return (
                         <article
@@ -797,7 +878,7 @@ export default function PortfolioPrintView({
                                 rel="noopener noreferrer"
                                 className={`${DOCUMENT_LINK_CLASS} font-sans text-xs print:text-[9.5px] font-medium`}
                               >
-                                Verify Certificate
+                                {pdfUi.verifyCertificate}
                               </a>
                             </p>
                           )}
@@ -815,14 +896,16 @@ export default function PortfolioPrintView({
               {fullName}
             </span>
             <div className="min-w-0 flex flex-wrap items-center gap-x-1.5 sm:justify-end print:justify-end">
-              <span className="font-sans text-zinc-600">Full portfolio:</span>
+              <span className="font-sans text-zinc-600">
+                {pdfUi.fullPortfolioFooter}
+              </span>
               <a
-                href={toAbsolutePortfolioUrl("/")}
+                href={portfolioHomeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={`${DOCUMENT_LINK_CLASS} font-mono sm:whitespace-nowrap print:whitespace-nowrap`}
               >
-                {toAbsolutePortfolioUrl("/")}
+                {portfolioHomeUrl}
               </a>
             </div>
           </footer>

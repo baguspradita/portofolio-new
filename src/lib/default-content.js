@@ -319,7 +319,7 @@ export const defaultContent = {
       project_type: "Full-Stack",
       role: "Solo Developer",
       problem:
-        "Needed a lightweight personal notes and journaling app with persistent cloud storage and private user access.",
+        "Personal note-taking and journaling workflows required a lightweight web application with persistent cloud storage and authenticated private access.",
       solution:
         "Built an Express.js REST API backed by PostgreSQL on Supabase with JWT authentication and a vanilla HTML, CSS, and JavaScript client deployed on Vercel.",
       description:
@@ -613,6 +613,7 @@ export const defaultContent = {
       location: "Yogyakarta, Indonesia",
       details:
         "Informatics undergraduate focusing on backend architecture, relational databases, and responsive frontend development.",
+      is_current: true,
       is_placeholder: false,
     },
     {

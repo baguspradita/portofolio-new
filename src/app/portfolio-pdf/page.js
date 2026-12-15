@@ -1,8 +1,12 @@
-import PortfolioPrintView from "@/components/PortfolioPrintView";
-import { defaultContent } from "@/lib/default-content";
+import PortfolioPdfPageView from "@/components/pages/PortfolioPdfPageView";
+import { getUiDictionary } from "@/lib/i18n/ui";
 
 export const metadata = {
-  title: "Portfolio PDF Export | Muhamad Bagus Pradita Kalifatullah",
+  title: getUiDictionary("id").metadata.portfolioPdf.title,
+  description: null,
+  alternates: null,
+  openGraph: null,
+  twitter: null,
   robots: {
     index: false,
     follow: false,
@@ -10,15 +14,5 @@ export const metadata = {
 };
 
 export default function PortfolioPdfPage() {
-  return (
-    <PortfolioPrintView
-      profile={defaultContent.profile}
-      skillCategories={defaultContent.skillCategories}
-      projects={defaultContent.projects}
-      workExperiences={defaultContent.workExperiences}
-      educationHistory={defaultContent.educationHistory}
-      awardsAndCertifications={defaultContent.awardsAndCertifications}
-      socialLinks={defaultContent.socialLinks}
-    />
-  );
+  return <PortfolioPdfPageView locale="id" />;
 }

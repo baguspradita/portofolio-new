@@ -3,7 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { Button } from "@/components/ui/button";
-import { defaultContent } from "@/lib/default-content";
+import { DEFAULT_LOCALE } from "@/lib/i18n/config";
+import { getLocalizedContent } from "@/lib/i18n/content";
+import { formatTemplate, getUiDictionary } from "@/lib/i18n/ui";
 import { getIconComponent } from "@/lib/icons";
 import { CONTROL_CHAR_PATTERN, getSafeHttpUrl } from "@/lib/utils";
 import { Check, Copy, ExternalLink, Mail } from "lucide-react";
@@ -26,10 +28,11 @@ function getSafeContactEmail(profile) {
 }
 
 export default function Contact({
-  profile = defaultContent.profile,
-  socialLinks = defaultContent.socialLinks,
+  profile,
+  socialLinks,
   headingLevel = "h2",
   standalone = false,
+  locale = DEFAULT_LOCALE,
 }) {
   const PageHeading = headingLevel === "h1" ? "h1" : "h2";
   const CardHeading = headingLevel === "h1" ? "h2" : "h3";
@@ -45,26 +48,25 @@ export default function Contact({
     };
   }, []);
 
-  const activeProfile = profile ?? defaultContent.profile;
+  const localized = getLocalizedContent(locale);
+  const ui = getUiDictionary(locale).contact;
+  const activeProfile = profile ?? localized.profile;
   const contactHeading =
-    activeProfile?.contact_heading || defaultContent.profile.contact_heading;
+    activeProfile?.contact_heading || localized.profile.contact_heading;
   const contactSubheading =
-    activeProfile?.contact_subheading ||
-    defaultContent.profile.contact_subheading;
+    activeProfile?.contact_subheading || localized.profile.contact_subheading;
   const isAvailable =
     typeof activeProfile?.is_available === "boolean"
       ? activeProfile.is_available
-      : defaultContent.profile.is_available;
+      : localized.profile.is_available;
   const availabilityText =
-    activeProfile?.availability_text ||
-    defaultContent.profile.availability_text;
-  const locationText =
-    activeProfile?.location || defaultContent.profile.location;
+    activeProfile?.availability_text || localized.profile.availability_text;
+  const locationText = activeProfile?.location || localized.profile.location;
   const contactEmail = getSafeContactEmail(activeProfile);
 
   const rawSocialLinks = Array.isArray(socialLinks)
     ? socialLinks
-    : defaultContent.socialLinks;
+    : localized.socialLinks;
   const safeSocialLinks = rawSocialLinks
     .map((social) => {
       const safeUrl = getSafeHttpUrl(social?.url);
@@ -143,7 +145,7 @@ export default function Contact({
               <dl className="mt-6 pt-6 border-t border-border space-y-4">
                 <div className="space-y-1">
                   <dt className="font-mono text-xs text-muted-foreground">
-                    Status
+                    {ui.statusLabel}
                   </dt>
                   <dd className="flex items-center gap-2 text-sm font-medium text-foreground">
                     <span
@@ -160,7 +162,7 @@ export default function Contact({
                 {locationText && (
                   <div className="space-y-1">
                     <dt className="font-mono text-xs text-muted-foreground">
-                      Location
+                      {ui.locationLabel}
                     </dt>
                     <dd className="text-sm font-medium text-foreground">
                       {locationText}
@@ -174,23 +176,20 @@ export default function Contact({
           <ScrollReveal delay={0.05} className="lg:col-span-7 min-w-0">
             <div className="rounded-lg border border-border bg-card p-6 sm:p-8 space-y-6">
               {!hasChannels && (
-                <p className="text-sm text-muted-foreground">
-                  No direct contact channels are currently listed.
-                </p>
+                <p className="text-sm text-muted-foreground">{ui.noChannels}</p>
               )}
 
               {contactEmail && (
                 <div className="space-y-4">
                   <div className="space-y-1.5">
                     <p className="font-mono text-xs text-muted-foreground">
-                      Direct Email
+                      {ui.directEmailEyebrow}
                     </p>
                     <CardHeading className="text-xl font-semibold tracking-tight text-foreground">
-                      Start a conversation
+                      {ui.cardHeading}
                     </CardHeading>
                     <p className="text-sm text-muted-foreground leading-relaxed">
-                      Send an email directly using your mail app or copy the
-                      address below.
+                      {ui.cardDescription}
                     </p>
                   </div>
 
@@ -208,10 +207,14 @@ export default function Contact({
                       onClick={handleCopyEmail}
                       aria-label={
                         copyState === "copied"
-                          ? "Email address copied"
+                          ? ui.copiedAria
                           : copyState === "error"
-                            ? `Copy failed. Select ${contactEmail} to copy`
-                            : `Copy email address ${contactEmail}`
+                            ? formatTemplate(ui.copyErrorAriaTemplate, {
+                                email: contactEmail,
+                              })
+                            : formatTemplate(ui.copyAriaTemplate, {
+                                email: contactEmail,
+                              })
                       }
                     >
                       {copyState === "copied" ? (
@@ -221,17 +224,21 @@ export default function Contact({
                       )}
                       <span>
                         {copyState === "copied"
-                          ? "Copied"
+                          ? ui.copied
                           : copyState === "error"
-                            ? "Select to Copy"
-                            : "Copy Email"}
+                            ? ui.copyFailed
+                            : ui.copyEmail}
                       </span>
                     </Button>
                     <span className="sr-only" aria-live="polite">
                       {copyState === "copied"
-                        ? `Copied ${contactEmail} to clipboard`
+                        ? formatTemplate(ui.copiedAnnouncementTemplate, {
+                            email: contactEmail,
+                          })
                         : copyState === "error"
-                          ? `Clipboard blocked. Select ${contactEmail} to copy manually.`
+                          ? formatTemplate(ui.copyErrorAnnouncementTemplate, {
+                              email: contactEmail,
+                            })
                           : ""}
                     </span>
                   </div>
@@ -240,7 +247,7 @@ export default function Contact({
                     <Button asChild>
                       <a href={`mailto:${contactEmail}`}>
                         <Mail className="h-4 w-4" aria-hidden="true" />
-                        <span>Send an Email</span>
+                        <span>{ui.sendEmailCta}</span>
                       </a>
                     </Button>
                   </div>
@@ -254,12 +261,12 @@ export default function Contact({
                   }
                 >
                   <p className="font-mono text-xs text-muted-foreground mb-3">
-                    Profiles
+                    {ui.profilesEyebrow}
                   </p>
                   <ul className="grid sm:grid-cols-2 gap-3">
                     {safeSocialLinks.map((social, idx) => {
                       const Icon = getIconComponent(social?.icon_key);
-                      const label = social?.label || "External profile";
+                      const label = social?.label || ui.externalProfileFallback;
 
                       return (
                         <li key={social?.id ?? `${label}-${idx}`}>
