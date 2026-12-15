@@ -442,7 +442,7 @@ export const defaultContent = {
       github_backend_url: null,
       github_frontend_url: null,
       demo_url: null,
-      media_url: null,
+      media_url: "/projects/stunting.webp",
       is_published: true,
       sort_order: 6,
     },
