@@ -10,10 +10,10 @@ export const defaultContent = {
     is_available: true,
     availability_text: "Open to work & internships",
     hero_focus: "REST APIs, Databases & Web UI",
-    hero_core_stack: "PHP, Laravel, Express.js, React, MySQL",
+    hero_core_stack: "PHP, Laravel, Express.js, React, Next.js, MySQL",
     about_heading: "Building across backend and frontend",
     about_bio_1:
-      "I am an Informatics undergraduate focused on full-stack web application development. My work spans both backend and frontend engineering, from designing database schemas and server logic to building responsive, easy-to-use interfaces.",
+      "I am an Informatics undergraduate based in Yogyakarta focused on full-stack web application development. My work spans both backend and frontend engineering, from designing database schemas and server logic to building responsive, easy-to-use interfaces.",
     about_bio_2:
       "Through web development internships at Diskominfo Kabupaten Sleman and Jogja Media Web, I have worked on migrating legacy PHP systems, organizing relational MySQL schemas, and building responsive web applications for operational use.",
     education_program: "Undergraduate Informatics Program",
@@ -163,6 +163,12 @@ export const defaultContent = {
           category_id: "22222222-2222-4222-8222-222222222202",
           name: "React",
           sort_order: 7,
+        },
+        {
+          id: "33333333-3333-4333-8333-333333333208",
+          category_id: "22222222-2222-4222-8222-222222222202",
+          name: "Next.js",
+          sort_order: 8,
         },
       ],
     },

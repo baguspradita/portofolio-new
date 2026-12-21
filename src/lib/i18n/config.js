@@ -1,6 +1,6 @@
 export const DEFAULT_LOCALE = "id";
 export const SUPPORTED_LOCALES = ["id", "en"];
-export const SITE_URL = "https://baguspradita.web.id";
+export const SITE_URL = "https://www.baguspradita.web.id";
 
 export function normalizeLocale(locale) {
   if (typeof locale === "string" && locale.trim().toLowerCase() === "en") {

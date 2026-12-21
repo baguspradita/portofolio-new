@@ -5,10 +5,10 @@ export const contentId = {
       "Mengembangkan aplikasi web yang fungsional dan responsif, didukung arsitektur backend yang andal serta antarmuka pengguna yang terstruktur dan mudah dipahami.",
     availability_text: "Terbuka untuk peluang kerja & magang",
     hero_focus: "REST API, Basis Data & Antarmuka Web",
-    hero_core_stack: "PHP, Laravel, Express.js, React, MySQL",
+    hero_core_stack: "PHP, Laravel, Express.js, React, Next.js, MySQL",
     about_heading: "Membangun sistem di sisi backend dan frontend",
     about_bio_1:
-      "Saya adalah mahasiswa S1 Informatika yang berfokus pada pengembangan aplikasi web full-stack. Fokus pengembangan saya mencakup sisi backend maupun frontend, mulai dari perancangan skema basis data dan logika server hingga penyusunan antarmuka web yang responsif dan ramah pengguna.",
+      "Saya adalah mahasiswa S1 Informatika berbasis di Yogyakarta yang berfokus pada pengembangan aplikasi web full-stack. Fokus pengembangan saya mencakup sisi backend maupun frontend, mulai dari perancangan skema basis data dan logika server hingga penyusunan antarmuka web yang responsif dan ramah pengguna.",
     about_bio_2:
       "Melalui program magang pengembangan web di Diskominfo Kabupaten Sleman dan Jogja Media Web, saya berperan dalam migrasi sistem PHP warisan (legacy), penataan skema relasional MySQL, serta pengembangan aplikasi web untuk mendukung kebutuhan operasional instansi.",
     education_program: "Program Studi S1 Informatika",

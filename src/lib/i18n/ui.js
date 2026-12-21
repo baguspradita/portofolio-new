@@ -17,29 +17,32 @@ export const UI_DICTIONARY = {
     layout: SKIP_LINK_LABELS.id,
     metadata: {
       home: {
-        title: "Bagus Pradita | Backend & Frontend Developer",
+        title:
+          "Muhamad Bagus Pradita Kalifatullah | Full-Stack Web Developer Yogyakarta",
         description:
-          "Portofolio Muhamad Bagus Pradita Kalifatullah, Backend & Frontend Developer yang membangun aplikasi web fungsional dan responsif dengan Laravel, Express.js, React, dan SQL.",
+          "Portofolio Muhamad Bagus Pradita Kalifatullah, Full-Stack Web Developer Yogyakarta yang membangun aplikasi web dengan Laravel, Next.js, Express.js, React, dan MySQL.",
         openGraph: {
-          title: "Muhamad Bagus Pradita Kalifatullah | Portofolio",
+          title:
+            "Muhamad Bagus Pradita Kalifatullah | Full-Stack Web Developer Yogyakarta",
           description:
-            "Backend & Frontend Developer yang membangun aplikasi web fungsional dan responsif dengan arsitektur backend yang andal serta antarmuka pengguna yang terstruktur dan mudah dipahami.",
+            "Full-Stack Web Developer Yogyakarta yang membangun aplikasi web dengan Laravel, Next.js, Express.js, React, dan MySQL.",
           locale: "id_ID",
         },
         twitter: {
-          title: "Muhamad Bagus Pradita Kalifatullah | Portofolio",
+          title:
+            "Muhamad Bagus Pradita Kalifatullah | Full-Stack Web Developer Yogyakarta",
           description:
-            "Backend & Frontend Developer yang membangun aplikasi web fungsional dan responsif dengan arsitektur backend yang andal serta antarmuka pengguna yang terstruktur dan mudah dipahami.",
+            "Full-Stack Web Developer Yogyakarta yang membangun aplikasi web dengan Laravel, Next.js, Express.js, React, dan MySQL.",
         },
       },
       projects: {
-        title: "Proyek | Bagus Pradita",
+        title: "Proyek | Bagus Pradita · Developer Yogyakarta",
         description:
-          "Pilihan sistem web full-stack, REST API untuk aplikasi mobile, dan proyek backend RESTful yang dikembangkan oleh Muhamad Bagus Pradita Kalifatullah.",
+          "Katalog proyek full-stack, REST API, dan sistem web Laravel, Next.js, Express.js, serta MySQL karya Muhamad Bagus Pradita Kalifatullah di Yogyakarta.",
         openGraph: {
           title: "Proyek | Muhamad Bagus Pradita Kalifatullah",
           description:
-            "Pilihan sistem web full-stack, REST API untuk aplikasi mobile, dan proyek backend RESTful.",
+            "Sistem web full-stack, REST API, dan proyek Laravel, Next.js, Express.js, serta MySQL.",
           locale: "id_ID",
         },
       },
@@ -50,24 +53,24 @@ export const UI_DICTIONARY = {
         locale: "id_ID",
       },
       experience: {
-        title: "Pengalaman | Bagus Pradita",
+        title: "Pengalaman | Bagus Pradita · Developer Yogyakarta",
         description:
-          "Pengalaman kerja, kepanitiaan publik, riwayat pendidikan, dan sertifikasi teknis Muhamad Bagus Pradita Kalifatullah.",
+          "Riwayat magang web developer di Yogyakarta, kepanitiaan publik, pendidikan Informatika, dan sertifikasi Muhamad Bagus Pradita Kalifatullah.",
         openGraph: {
           title: "Pengalaman | Muhamad Bagus Pradita Kalifatullah",
           description:
-            "Pengalaman kerja, kepanitiaan publik, pendidikan, dan sertifikasi.",
+            "Pengalaman magang web developer di Yogyakarta, kepanitiaan publik, pendidikan, dan sertifikasi.",
           locale: "id_ID",
         },
       },
       contact: {
-        title: "Kontak | Bagus Pradita",
+        title: "Kontak | Bagus Pradita · Developer Yogyakarta",
         description:
-          "Hubungi Muhamad Bagus Pradita Kalifatullah untuk proyek pengembangan full-stack, peluang magang, atau kolaborasi teknis.",
+          "Hubungi Muhamad Bagus Pradita Kalifatullah, Full-Stack Web Developer Yogyakarta, untuk proyek Laravel, Next.js, Express.js, magang, atau kolaborasi.",
         openGraph: {
           title: "Kontak | Muhamad Bagus Pradita Kalifatullah",
           description:
-            "Hubungi langsung melalui email atau terhubung di GitHub dan LinkedIn.",
+            "Hubungi Full-Stack Web Developer Yogyakarta melalui email, GitHub, atau LinkedIn.",
           locale: "id_ID",
         },
       },
@@ -304,29 +307,32 @@ export const UI_DICTIONARY = {
     layout: SKIP_LINK_LABELS.en,
     metadata: {
       home: {
-        title: "Bagus Pradita | Backend & Frontend Developer",
+        title:
+          "Muhamad Bagus Pradita Kalifatullah | Full-Stack Web Developer Yogyakarta",
         description:
-          "Portfolio of Muhamad Bagus Pradita Kalifatullah, a Backend & Frontend Developer building functional, responsive web applications with Laravel, Express.js, React, and SQL.",
+          "Portfolio of Muhamad Bagus Pradita Kalifatullah, Full-Stack Web Developer Yogyakarta building web applications with Laravel, Next.js, Express.js, React, and MySQL.",
         openGraph: {
-          title: "Muhamad Bagus Pradita Kalifatullah | Portfolio",
+          title:
+            "Muhamad Bagus Pradita Kalifatullah | Full-Stack Web Developer Yogyakarta",
           description:
-            "Backend & Frontend Developer building functional, responsive web applications with reliable backend architecture and clear user interfaces.",
+            "Full-Stack Web Developer Yogyakarta building web applications with Laravel, Next.js, Express.js, React, and MySQL.",
           locale: "en_US",
         },
         twitter: {
-          title: "Muhamad Bagus Pradita Kalifatullah | Portfolio",
+          title:
+            "Muhamad Bagus Pradita Kalifatullah | Full-Stack Web Developer Yogyakarta",
           description:
-            "Backend & Frontend Developer building functional, responsive web applications with reliable backend architecture and clear user interfaces.",
+            "Full-Stack Web Developer Yogyakarta building web applications with Laravel, Next.js, Express.js, React, and MySQL.",
         },
       },
       projects: {
-        title: "Projects | Bagus Pradita",
+        title: "Projects | Bagus Pradita · Developer Yogyakarta",
         description:
-          "Selected full-stack web systems, mobile-connected APIs, and RESTful backend projects built by Muhamad Bagus Pradita Kalifatullah.",
+          "Selected full-stack web systems, REST APIs, and Laravel, Next.js, Express.js, and MySQL projects by Muhamad Bagus Pradita Kalifatullah in Yogyakarta.",
         openGraph: {
           title: "Projects | Muhamad Bagus Pradita Kalifatullah",
           description:
-            "Selected full-stack web systems, mobile-connected APIs, and RESTful backend projects.",
+            "Selected full-stack web systems, REST APIs, and Laravel, Next.js, Express.js, and MySQL projects.",
           locale: "en_US",
         },
       },
@@ -337,24 +343,24 @@ export const UI_DICTIONARY = {
         locale: "en_US",
       },
       experience: {
-        title: "Experience | Bagus Pradita",
+        title: "Experience | Bagus Pradita · Developer Yogyakarta",
         description:
-          "Work experience, civic committees, education, and technical certifications of Muhamad Bagus Pradita Kalifatullah.",
+          "Web developer internship experience in Yogyakarta, civic committees, Informatics education, and certifications of Muhamad Bagus Pradita Kalifatullah.",
         openGraph: {
           title: "Experience | Muhamad Bagus Pradita Kalifatullah",
           description:
-            "Work experience, civic committees, education, and certifications.",
+            "Web developer internship experience in Yogyakarta, civic committees, education, and certifications.",
           locale: "en_US",
         },
       },
       contact: {
-        title: "Contact | Bagus Pradita",
+        title: "Contact | Bagus Pradita · Developer Yogyakarta",
         description:
-          "Get in touch with Muhamad Bagus Pradita Kalifatullah for full-stack development projects, internships, or technical collaborations.",
+          "Contact Muhamad Bagus Pradita Kalifatullah, a Full-Stack Web Developer in Yogyakarta, for Laravel, Next.js, Express.js projects, internships, or collaborations.",
         openGraph: {
           title: "Contact | Muhamad Bagus Pradita Kalifatullah",
           description:
-            "Reach out directly by email or connect on GitHub and LinkedIn.",
+            "Reach out to a Full-Stack Web Developer in Yogyakarta via email, GitHub, or LinkedIn.",
           locale: "en_US",
         },
       },

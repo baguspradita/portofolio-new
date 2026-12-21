@@ -1,5 +1,6 @@
 import Link from "next/link";
 import ExperienceTimeline from "@/components/ExperienceTimeline";
+import JsonLd from "@/components/JsonLd";
 import { Button } from "@/components/ui/button";
 import {
   DEFAULT_LOCALE,
@@ -7,6 +8,7 @@ import {
   normalizeLocale,
 } from "@/lib/i18n/config";
 import { getLocalizedContent } from "@/lib/i18n/content";
+import { buildExperiencePageSchema } from "@/lib/i18n/schema";
 import { formatCountSubtitle, getUiDictionary } from "@/lib/i18n/ui";
 import { ArrowRight } from "lucide-react";
 
@@ -41,6 +43,7 @@ export default function ExperiencePageView({ locale = DEFAULT_LOCALE }) {
 
   return (
     <main id="main-content" className="route-enter">
+      <JsonLd data={buildExperiencePageSchema(activeLocale)} />
       <section className="pt-28 pb-10 md:pt-36 md:pb-12 border-b border-border">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl space-y-3">

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import JsonLd from "@/components/JsonLd";
 import { PendingLinkContent } from "@/components/LinkPendingIndicator";
 import ProjectImage from "@/components/ProjectImage";
 import { Badge } from "@/components/ui/badge";
@@ -10,6 +11,7 @@ import {
   normalizeLocale,
 } from "@/lib/i18n/config";
 import { getLocalizedContent } from "@/lib/i18n/content";
+import { buildProjectDetailSchema } from "@/lib/i18n/schema";
 import { formatTemplate, getUiDictionary } from "@/lib/i18n/ui";
 import { GithubIcon } from "@/lib/icons";
 import {
@@ -70,6 +72,7 @@ export default function ProjectDetailPageView({
       id="main-content"
       className="route-enter pt-28 pb-16 md:pt-36 md:pb-24"
     >
+      <JsonLd data={buildProjectDetailSchema(project, activeLocale)} />
       <article className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mb-8">
           <Link

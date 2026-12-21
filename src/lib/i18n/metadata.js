@@ -1,11 +1,71 @@
 import {
   DEFAULT_LOCALE,
+  SITE_URL,
   getLocaleAlternates,
   normalizeLocale,
 } from "@/lib/i18n/config";
 import { getLocalizedContent } from "@/lib/i18n/content";
 import { getUiDictionary } from "@/lib/i18n/ui";
 import { getProjectBySlug } from "@/lib/projects";
+import { getSafeMediaUrl, isVideoMediaUrl } from "@/lib/utils";
+
+const SITE_NAME = "Muhamad Bagus Pradita Kalifatullah";
+const DEFAULT_OG_IMAGE_PATH = "/og-cover.png";
+const DEFAULT_OG_IMAGE_WIDTH = 1200;
+const DEFAULT_OG_IMAGE_HEIGHT = 630;
+const DEFAULT_OG_IMAGE_ALT =
+  "Muhamad Bagus Pradita Kalifatullah | Full-Stack Web Developer Yogyakarta";
+const BASE_KEYWORDS = [
+  "Muhamad Bagus Pradita Kalifatullah",
+  "Bagus Pradita",
+  "Full-Stack Web Developer Yogyakarta",
+  "Developer Yogyakarta",
+  "Web Developer Yogyakarta",
+  "Laravel",
+  "Next.js",
+  "Express.js",
+  "React",
+  "MySQL",
+  "REST API",
+];
+
+function toAbsoluteMediaUrl(mediaUrl) {
+  const safeUrl = getSafeMediaUrl(mediaUrl);
+  if (!safeUrl) {
+    return null;
+  }
+  return safeUrl.startsWith("/") ? `${SITE_URL}${safeUrl}` : safeUrl;
+}
+
+const DEFAULT_OG_IMAGE = {
+  url: toAbsoluteMediaUrl(DEFAULT_OG_IMAGE_PATH),
+  width: DEFAULT_OG_IMAGE_WIDTH,
+  height: DEFAULT_OG_IMAGE_HEIGHT,
+  alt: DEFAULT_OG_IMAGE_ALT,
+};
+
+function buildKeywords(extraKeywords = []) {
+  const result = [];
+  const seen = new Set();
+
+  for (const candidate of [...BASE_KEYWORDS, ...extraKeywords]) {
+    if (typeof candidate !== "string") {
+      continue;
+    }
+    const trimmed = candidate.trim();
+    if (!trimmed) {
+      continue;
+    }
+    const key = trimmed.toLowerCase();
+    if (seen.has(key)) {
+      continue;
+    }
+    seen.add(key);
+    result.push(trimmed);
+  }
+
+  return result;
+}
 
 export function buildPageMetadata(pageKey, path, locale = DEFAULT_LOCALE) {
   const activeLocale = normalizeLocale(locale);
@@ -20,18 +80,22 @@ export function buildPageMetadata(pageKey, path, locale = DEFAULT_LOCALE) {
   return {
     title: pageMeta.title,
     description: pageMeta.description,
+    keywords: buildKeywords(),
     alternates,
     openGraph: {
       title: ogTitle,
       description: ogDescription,
       url: alternates.canonical,
+      siteName: SITE_NAME,
       locale: ogLocale,
       type: "website",
+      images: [DEFAULT_OG_IMAGE],
     },
     twitter: {
-      card: "summary",
+      card: "summary_large_image",
       title: pageMeta.twitter?.title ?? ogTitle,
       description: pageMeta.twitter?.description ?? ogDescription,
+      images: [DEFAULT_OG_IMAGE],
     },
   };
 }
@@ -59,22 +123,35 @@ export function buildProjectMetadata(slug, locale = DEFAULT_LOCALE) {
   const ogLocale =
     detailMeta.locale ?? (activeLocale === "id" ? "id_ID" : "en_US");
   const ogTitle = `${project.title} | ${detailMeta.ogTitleSuffix}`;
+  const safeProjectMedia = getSafeMediaUrl(project.media_url);
+  const ogImage =
+    safeProjectMedia && !isVideoMediaUrl(safeProjectMedia)
+      ? {
+          url: toAbsoluteMediaUrl(safeProjectMedia),
+          alt: project.title,
+        }
+      : DEFAULT_OG_IMAGE;
+  const techStack = Array.isArray(project.tech_stack) ? project.tech_stack : [];
 
   return {
     title: `${project.title} | ${detailMeta.titleSuffix}`,
     description: project.description,
+    keywords: buildKeywords(techStack),
     alternates,
     openGraph: {
       title: ogTitle,
       description: project.description,
       url: alternates.canonical,
+      siteName: SITE_NAME,
       locale: ogLocale,
       type: "article",
+      images: [ogImage],
     },
     twitter: {
-      card: "summary",
+      card: "summary_large_image",
       title: ogTitle,
       description: project.description,
+      images: [ogImage],
     },
   };
 }

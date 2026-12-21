@@ -13,6 +13,7 @@ const notFoundMeta = getUiDictionary(NOT_FOUND_LOCALE).metadata.notFound;
 export const metadata = {
   title: notFoundMeta.title,
   description: notFoundMeta.description,
+  keywords: null,
   alternates: null,
   openGraph: null,
   twitter: null,
