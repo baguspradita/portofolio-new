@@ -10,7 +10,7 @@ Personal portfolio website for Muhamad Bagus Pradita Kalifatullah, a Full-Stack 
 
 - **Bilingual subpath routing**: Indonesian is served at the root (`/`) as the default locale, and English is served under `/en/`, with synchronized `hreflang` alternates and a persistent language switcher.
 - **Static export**: Built with Next.js App Router using `output: "export"` and `trailingSlash: true`, producing plain static assets in `out/` with no runtime server dependency.
-- **Project case studies and filter catalog**: Dedicated project detail pages generated statically via `generateStaticParams()`, paired with a client-side catalog (`src/components/ProjectsCatalog.jsx`) that filters published projects by category or technology (`Full-Stack`, `REST API`, `Laravel`, `PHP`, `Flutter`, `Express`).
+- **Project case studies and filter catalog**: Dedicated project detail pages generated statically via `generateStaticParams()`, paired with a client-side catalog (`src/components/ProjectsCatalog.jsx`) that filters published projects by category or technology (`Full-Stack`, `REST API`, `Laravel`, `PHP`, `Flutter`).
 - **Experience timeline and certificate modal**: Work, organization, education, and certification timeline with an accessible certificate preview dialog (`src/components/CertificatePreviewButton.jsx`) portaled to `document.body` using `createPortal`, background `inert`, keyboard focus trapping, focus restoration, and `Escape` dismissal.
 - **A4 print-to-PDF portfolio builder**: Dedicated print views at `/portfolio-pdf/` and `/en/portfolio-pdf/` styled with `@page` (`size: A4 portrait`) and `@media print` rules for clean browser PDF export.
 - **Technical SEO**: Static `sitemap.xml` (`src/app/sitemap.js`), `robots.txt` (`src/app/robots.js`), JSON-LD `Schema.org` site graph (`src/lib/i18n/schema.js`), Open Graph cover image (`public/og-cover.png`), canonical URLs, and bilingual `hreflang` tags.
@@ -59,7 +59,6 @@ All routes are statically exported with trailing slashes. Project detail pages a
 │   │   ├── bnsp-operator-komputer-madya.webp
 │   │   └── inixindo-ai-prompt-engineering.webp
 │   ├── projects/
-│   │   ├── aethernote.webp
 │   │   ├── perpustakaan-muhi.webp
 │   │   ├── restapi-kede.webp
 │   │   ├── simagang-sleman.webp

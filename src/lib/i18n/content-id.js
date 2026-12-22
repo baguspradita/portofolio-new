@@ -88,21 +88,6 @@ export const contentId = {
         "Rangkaian pengujian otomatis dengan Pest PHP yang mencakup alur pendaftaran dan penempatan.",
       ],
     },
-    aethernote: {
-      title: "AetherNote",
-      role: "Solo Developer",
-      problem:
-        "Dibutuhkan aplikasi catatan pribadi dan jurnal harian yang ringan dengan penyimpanan cloud persisten serta akses privat untuk setiap pengguna.",
-      solution:
-        "Membangun REST API Express.js yang terhubung ke PostgreSQL di Supabase dengan autentikasi JWT serta antarmuka HTML, CSS, dan JavaScript murni yang dipublikasikan pada platform Vercel.",
-      description:
-        "Aplikasi web catatan digital dan jurnal pribadi yang dibangun dengan REST API Express.js, PostgreSQL di Supabase, autentikasi JWT, serta frontend HTML, CSS, dan JavaScript yang dikonfigurasi untuk publikasi pada platform Vercel.",
-      highlights: [
-        "REST API Express.js yang terhubung ke PostgreSQL pada platform Supabase.",
-        "Autentikasi JWT untuk melindungi catatan dan entri jurnal pengguna.",
-        "Frontend ringan berbasis HTML, CSS, dan JavaScript yang dipublikasikan pada platform Vercel.",
-      ],
-    },
     "kede-ecommerce-api": {
       title: "E-Commerce Backend with Laravel Passport",
       role: "Backend Developer",

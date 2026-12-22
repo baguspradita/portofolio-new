@@ -7,7 +7,7 @@ import { DEFAULT_LOCALE } from "@/lib/i18n/config";
 import { getPublishedProjects } from "@/lib/projects";
 
 const ALL_FILTER_KEY = "all";
-const CORE_FILTER_KEYS = ["Full-Stack", "REST API", "Laravel", "PHP", "Flutter", "Express"];
+const CORE_FILTER_KEYS = ["Full-Stack", "REST API", "Laravel", "PHP", "Flutter"];
 
 function matchesFilter(project, filterKey) {
   if (filterKey === ALL_FILTER_KEY) return true;

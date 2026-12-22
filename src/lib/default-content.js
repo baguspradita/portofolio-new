@@ -319,32 +319,6 @@ export const defaultContent = {
       sort_order: 2,
     },
     {
-      id: "44444444-4444-4444-8444-444444444401",
-      slug: "aethernote",
-      title: "AetherNote",
-      project_type: "Full-Stack",
-      role: "Solo Developer",
-      problem:
-        "Personal note-taking and journaling workflows required a lightweight web application with persistent cloud storage and authenticated private access.",
-      solution:
-        "Built an Express.js REST API backed by PostgreSQL on Supabase with JWT authentication and a vanilla HTML, CSS, and JavaScript client deployed on Vercel.",
-      description:
-        "A digital notes and journaling web application built with an Express.js REST API, PostgreSQL on Supabase, JWT authentication, and a vanilla HTML, CSS, and JavaScript frontend configured for Vercel deployment.",
-      highlights: [
-        "Express.js REST API connected to PostgreSQL hosted on Supabase.",
-        "JWT authentication protecting user notes and journal entries.",
-        "Lightweight HTML, CSS, and JavaScript frontend deployed on Vercel.",
-      ],
-      tech_stack: ["JavaScript", "Express", "Supabase"],
-      github_url: "https://github.com/baguspradita/AetherNote.git",
-      github_backend_url: null,
-      github_frontend_url: null,
-      demo_url: "https://aether-note-beta.vercel.app/",
-      media_url: "/projects/aethernote.webp",
-      is_published: true,
-      sort_order: 3,
-    },
-    {
       id: "44444444-4444-4444-8444-444444444403",
       slug: "kede-ecommerce-api",
       title: "E-Commerce Backend with Laravel Passport",
@@ -378,7 +352,7 @@ export const defaultContent = {
       demo_label: "API Docs",
       media_url: "/projects/restapi-kede.webp",
       is_published: true,
-      sort_order: 4,
+      sort_order: 3,
     },
     {
       id: "44444444-4444-4444-8444-444444444406",
@@ -414,7 +388,7 @@ export const defaultContent = {
       demo_url: null,
       media_url: null,
       is_published: true,
-      sort_order: 5,
+      sort_order: 4,
     },
     {
       id: "44444444-4444-4444-8444-444444444407",
@@ -450,7 +424,7 @@ export const defaultContent = {
       demo_url: null,
       media_url: "/projects/stunting.webp",
       is_published: true,
-      sort_order: 6,
+      sort_order: 5,
     },
     {
       id: "44444444-4444-4444-8444-444444444408",
@@ -485,7 +459,7 @@ export const defaultContent = {
       demo_url: null,
       media_url: null,
       is_published: true,
-      sort_order: 7,
+      sort_order: 6,
     },
   ],
   socialLinks: [
