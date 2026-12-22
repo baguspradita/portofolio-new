@@ -23,6 +23,14 @@ export const metadata = {
   metadataBase: new URL(SITE_URL),
   ...buildPageMetadata("home", "/", DEFAULT_LOCALE),
   authors: [{ name: "Muhamad Bagus Pradita Kalifatullah" }],
+  icons: {
+    icon: [
+      { url: "/assets/favicon.svg", type: "image/svg+xml" },
+      { url: "/favicon.ico", sizes: "48x48" },
+    ],
+    shortcut: "/assets/favicon.svg",
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
   robots: {
     index: true,
     follow: true,
