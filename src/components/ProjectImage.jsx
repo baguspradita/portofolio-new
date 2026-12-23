@@ -6,6 +6,8 @@ import { ImageOff } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const LOADING_BAR_DELAY_MS = 120;
+// tailwind-merge keeps both h-full and aspect-*, so skip default h-full when callers control aspect ratio
+const ASPECT_UTILITY_PATTERN = /(?:^|\s)(?:[a-z0-9-]+:)*aspect-/;
 
 function ProjectImageInner({
   src,
@@ -57,12 +59,16 @@ function ProjectImageInner({
   }, [isHighPriority]);
 
   const { status, wasCached } = loadState;
+  const hasAspectClass =
+    typeof containerClassName === "string" &&
+    ASPECT_UTILITY_PATTERN.test(containerClassName);
 
   if (status === "error") {
     return (
       <div
         className={cn(
-          "relative flex h-full w-full flex-col items-center justify-center gap-2 bg-muted/40 p-4 text-center",
+          "relative flex w-full flex-col items-center justify-center gap-2 bg-muted/40 p-4 text-center",
+          !hasAspectClass && "h-full",
           containerClassName
         )}
       >
@@ -83,7 +89,13 @@ function ProjectImageInner({
   const isLoaded = status === "loaded";
 
   return (
-    <div className={cn("relative h-full w-full", containerClassName)}>
+    <div
+      className={cn(
+        "relative w-full",
+        !hasAspectClass && "h-full",
+        containerClassName
+      )}
+    >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         ref={imgRef}

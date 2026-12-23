@@ -1,3 +1,4 @@
+import { getPublishedBlogPosts } from "@/lib/blog";
 import {
   DEFAULT_LOCALE,
   SITE_URL,
@@ -380,4 +381,213 @@ export function buildContactPageSchema(locale = DEFAULT_LOCALE) {
     navKey: "contact",
     locale,
   });
+}
+
+function resolvePostImageUrl(post) {
+  const safeCover = getSafeMediaUrl(post?.cover_image);
+  if (safeCover && !isVideoMediaUrl(safeCover)) {
+    return toAbsoluteAssetUrl(safeCover) ?? DEFAULT_OG_IMAGE_URL;
+  }
+  return DEFAULT_OG_IMAGE_URL;
+}
+
+function buildPostAuthorNodes(post, activeLocale) {
+  const ownerName = getLocalizedContent(activeLocale)
+    .profile.full_name.trim()
+    .toLowerCase();
+  const rawAuthors = Array.isArray(post?.authors) ? post.authors : [];
+
+  const authors = rawAuthors
+    .filter((name) => typeof name === "string" && name.trim())
+    .map((name) => {
+      const trimmed = name.trim();
+      if (trimmed.toLowerCase() === ownerName) {
+        return { "@id": PERSON_ID };
+      }
+
+      const affiliationName =
+        typeof post?.affiliation === "string" ? post.affiliation.trim() : "";
+
+      return {
+        "@type": "Person",
+        name: trimmed,
+        ...(affiliationName
+          ? {
+              affiliation: {
+                "@type": UNIVERSITY_NAME_PATTERN.test(affiliationName)
+                  ? "CollegeOrUniversity"
+                  : "Organization",
+                name: affiliationName,
+              },
+            }
+          : {}),
+      };
+    });
+
+  return authors.length > 0 ? authors : [{ "@id": PERSON_ID }];
+}
+
+function extractUniqueSafeUrls(urls = []) {
+  const result = [];
+  const seen = new Set();
+
+  for (const candidate of urls) {
+    const safeUrl = getSafeHttpUrl(candidate);
+    if (!safeUrl || seen.has(safeUrl)) {
+      continue;
+    }
+    seen.add(safeUrl);
+    result.push(safeUrl);
+  }
+
+  return result;
+}
+
+export function buildBlogPageSchema(locale = DEFAULT_LOCALE) {
+  const activeLocale = normalizeLocale(locale);
+  const canonical = toLocalizedAbsoluteUrl("/blog", activeLocale);
+  const dict = getUiDictionary(activeLocale);
+  const blogMeta = dict.metadata.blog;
+  const navLinks = dict.navbar.links;
+  const posts = getPublishedBlogPosts().filter(
+    (post) => typeof post?.slug === "string" && post.slug.trim()
+  );
+  const breadcrumbId = `${canonical}#breadcrumb`;
+
+  const blogNode = {
+    "@type": "Blog",
+    "@id": `${canonical}#blog`,
+    url: canonical,
+    name: blogMeta.title,
+    description: blogMeta.description,
+    inLanguage: toSchemaLanguage(activeLocale),
+    author: { "@id": PERSON_ID },
+    isPartOf: { "@id": WEBSITE_ID },
+    breadcrumb: { "@id": breadcrumbId },
+    blogPost: posts.map((post) => {
+      const slug = post.slug.trim();
+      const postUrl = toLocalizedAbsoluteUrl(`/blog/${slug}`, activeLocale);
+      const isJournal = post.type === "journal";
+      const summary =
+        post.summary?.[activeLocale] ?? post.summary?.[DEFAULT_LOCALE] ?? "";
+
+      return {
+        "@type": isJournal ? "ScholarlyArticle" : "BlogPosting",
+        "@id": `${postUrl}#${isJournal ? "article" : "post"}`,
+        headline: post.title,
+        description: summary,
+        url: postUrl,
+        inLanguage: post.original_language === "en" ? "en" : "id",
+        ...(post.date_published ? { datePublished: post.date_published } : {}),
+        image: resolvePostImageUrl(post),
+      };
+    }),
+  };
+
+  const breadcrumb = createBreadcrumbNode(
+    [
+      { name: navLinks.home, path: "/" },
+      { name: navLinks.blog, path: "/blog" },
+    ],
+    activeLocale,
+    breadcrumbId
+  );
+
+  return {
+    "@context": SCHEMA_CONTEXT,
+    "@graph": [blogNode, breadcrumb],
+  };
+}
+
+export function buildBlogPostSchema(post, locale = DEFAULT_LOCALE) {
+  if (!post || typeof post.slug !== "string" || !post.slug.trim()) {
+    return null;
+  }
+
+  const activeLocale = normalizeLocale(locale);
+  const dict = getUiDictionary(activeLocale);
+  const navLinks = dict.navbar.links;
+  const slug = post.slug.trim();
+  const canonical = toLocalizedAbsoluteUrl(`/blog/${slug}`, activeLocale);
+  const imageUrl = resolvePostImageUrl(post);
+  const description =
+    post.summary?.[activeLocale] ?? post.summary?.[DEFAULT_LOCALE] ?? "";
+  const inLanguage = post.original_language === "en" ? "en" : "id";
+  const authors = buildPostAuthorNodes(post, activeLocale);
+  const keywords = Array.isArray(post.tags)
+    ? post.tags.filter((item) => typeof item === "string" && item.trim())
+    : [];
+
+  const breadcrumb = createBreadcrumbNode(
+    [
+      { name: navLinks.home, path: "/" },
+      { name: navLinks.blog, path: "/blog" },
+      { name: post.title, path: `/blog/${slug}` },
+    ],
+    activeLocale,
+    `${canonical}#breadcrumb`
+  );
+
+  if (post.type === "journal") {
+    const journal = post.journal;
+    const sameAs = extractUniqueSafeUrls([post.external_url, post.doi_url]);
+    const licenseUrl =
+      getSafeHttpUrl(journal?.license_url) ?? journal?.license ?? undefined;
+    const isPartOf = journal?.name
+      ? {
+          "@type": "PublicationIssue",
+          ...(journal.issue ? { issueNumber: String(journal.issue) } : {}),
+          ...(post.issue_date ? { datePublished: post.issue_date } : {}),
+          isPartOf: {
+            "@type": "Periodical",
+            name: journal.name,
+            ...(journal.issn ? { issn: journal.issn } : {}),
+          },
+        }
+      : undefined;
+
+    const scholarlyArticle = {
+      "@type": "ScholarlyArticle",
+      "@id": `${canonical}#article`,
+      headline: post.title,
+      description,
+      ...(post.abstract_original ? { abstract: post.abstract_original } : {}),
+      inLanguage,
+      ...(post.date_published ? { datePublished: post.date_published } : {}),
+      author: authors,
+      ...(isPartOf ? { isPartOf } : {}),
+      ...(journal?.pages ? { pagination: String(journal.pages) } : {}),
+      ...(licenseUrl ? { license: licenseUrl } : {}),
+      ...(sameAs.length > 0 ? { sameAs } : {}),
+      url: canonical,
+      image: imageUrl,
+      ...(keywords.length > 0 ? { keywords } : {}),
+    };
+
+    return {
+      "@context": SCHEMA_CONTEXT,
+      "@graph": [scholarlyArticle, breadcrumb],
+    };
+  }
+
+  const blogPosting = {
+    "@type": "BlogPosting",
+    "@id": `${canonical}#post`,
+    headline: post.title,
+    description,
+    inLanguage,
+    ...(post.date_published ? { datePublished: post.date_published } : {}),
+    author: authors,
+    publisher: { "@id": PERSON_ID },
+    isPartOf: { "@id": WEBSITE_ID },
+    mainEntityOfPage: canonical,
+    url: canonical,
+    image: imageUrl,
+    ...(keywords.length > 0 ? { keywords } : {}),
+  };
+
+  return {
+    "@context": SCHEMA_CONTEXT,
+    "@graph": [blogPosting, breadcrumb],
+  };
 }

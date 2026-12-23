@@ -1,3 +1,4 @@
+import { getBlogPostBySlug } from "@/lib/blog";
 import {
   DEFAULT_LOCALE,
   SITE_URL,
@@ -151,6 +152,65 @@ export function buildProjectMetadata(slug, locale = DEFAULT_LOCALE) {
       card: "summary_large_image",
       title: ogTitle,
       description: project.description,
+      images: [ogImage],
+    },
+  };
+}
+
+export function buildBlogPostMetadata(slug, locale = DEFAULT_LOCALE) {
+  const activeLocale = normalizeLocale(locale);
+  const detailMeta = getUiDictionary(activeLocale).metadata.blogDetail;
+  const post = getBlogPostBySlug(slug);
+
+  if (!post) {
+    return {
+      title: detailMeta.notFoundTitle,
+      robots: {
+        index: false,
+        follow: false,
+      },
+    };
+  }
+
+  const alternates = getLocaleAlternates(`/blog/${post.slug}`, activeLocale);
+  const ogLocale =
+    detailMeta.locale ?? (activeLocale === "id" ? "id_ID" : "en_US");
+  const description =
+    post.summary?.[activeLocale] ?? post.summary?.[DEFAULT_LOCALE] ?? "";
+  const ogTitle = `${post.title} | ${detailMeta.ogTitleSuffix}`;
+  const safeCoverImage = getSafeMediaUrl(post.cover_image);
+  const ogImage =
+    safeCoverImage && !isVideoMediaUrl(safeCoverImage)
+      ? {
+          url: toAbsoluteMediaUrl(safeCoverImage),
+          alt: post.cover_alt || post.title,
+        }
+      : DEFAULT_OG_IMAGE;
+  const tags = Array.isArray(post.tags) ? post.tags : [];
+  const authors = Array.isArray(post.authors)
+    ? post.authors.filter((author) => typeof author === "string" && author.trim())
+    : [];
+
+  return {
+    title: `${post.title} | ${detailMeta.titleSuffix}`,
+    description,
+    keywords: buildKeywords(tags),
+    alternates,
+    openGraph: {
+      title: ogTitle,
+      description,
+      url: alternates.canonical,
+      siteName: SITE_NAME,
+      locale: ogLocale,
+      type: "article",
+      ...(post.date_published ? { publishedTime: post.date_published } : {}),
+      ...(authors.length > 0 ? { authors } : {}),
+      images: [ogImage],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: ogTitle,
+      description,
       images: [ogImage],
     },
   };

@@ -28,6 +28,8 @@ All routes are statically exported with trailing slashes. Project detail pages a
 | `/projects/` | `/en/projects/` | Full project catalog with category and stack filters | Indexed |
 | `/projects/[slug]/` | `/en/projects/[slug]/` | Individual project case study detail page | Indexed |
 | `/experience/` | `/en/experience/` | Work history, organizations, education, and certifications | Indexed |
+| `/blog/` | `/en/blog/` | Blog posts and peer-reviewed journal publications | Indexed |
+| `/blog/[slug]/` | `/en/blog/[slug]/` | Individual blog post or journal publication summary and citation page | Indexed |
 | `/contact/` | `/en/contact/` | Direct email copy action and external profile links | Indexed |
 | `/portfolio-pdf/` | `/en/portfolio-pdf/` | Printable A4 portfolio view for PDF export | `noindex, nofollow` |
 
@@ -73,6 +75,9 @@ All routes are statically exported with trailing slashes. Project detail pages a
 ├── src/
 │   ├── app/
 │   │   ├── (site)/
+│   │   │   ├── blog/
+│   │   │   │   ├── [slug]/page.js
+│   │   │   │   └── page.js
 │   │   │   ├── contact/page.js
 │   │   │   ├── experience/page.js
 │   │   │   ├── projects/
@@ -82,6 +87,9 @@ All routes are statically exported with trailing slashes. Project detail pages a
 │   │   │   └── page.js
 │   │   ├── en/
 │   │   │   ├── (site)/
+│   │   │   │   ├── blog/
+│   │   │   │   │   ├── [slug]/page.js
+│   │   │   │   │   └── page.js
 │   │   │   │   ├── contact/page.js
 │   │   │   │   ├── experience/page.js
 │   │   │   │   ├── projects/
@@ -98,6 +106,8 @@ All routes are statically exported with trailing slashes. Project detail pages a
 │   │   └── sitemap.js
 │   ├── components/
 │   │   ├── pages/
+│   │   │   ├── BlogListPageView.jsx
+│   │   │   ├── BlogPostPageView.jsx
 │   │   │   ├── ContactPageView.jsx
 │   │   │   ├── ExperiencePageView.jsx
 │   │   │   ├── HomePageView.jsx
@@ -112,7 +122,9 @@ All routes are statically exported with trailing slashes. Project detail pages a
 │   │   │   ├── ScrollReveal.jsx
 │   │   │   └── separator.jsx
 │   │   ├── About.jsx
+│   │   ├── BlogCatalog.jsx
 │   │   ├── CertificatePreviewButton.jsx
+│   │   ├── CitationCopyButton.jsx
 │   │   ├── Contact.jsx
 │   │   ├── ExperienceTimeline.jsx
 │   │   ├── Footer.jsx
@@ -141,6 +153,7 @@ All routes are statically exported with trailing slashes. Project detail pages a
 │       │   ├── metadata.js
 │       │   ├── schema.js
 │       │   └── ui.js
+│       ├── blog.js
 │       ├── default-content.js
 │       ├── icons.js
 │       ├── projects.js

@@ -77,6 +77,7 @@ export default function Navbar({
     { key: "home", label: navbarUi.links.home, href: "/" },
     { key: "projects", label: navbarUi.links.projects, href: "/projects" },
     { key: "experience", label: navbarUi.links.experience, href: "/experience" },
+    { key: "blog", label: navbarUi.links.blog, href: "/blog" },
     { key: "contact", label: navbarUi.links.contact, href: "/contact" },
   ];
 
