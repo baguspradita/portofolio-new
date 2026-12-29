@@ -208,6 +208,12 @@
   page-break-after: avoid;
 }
 
+.portfolio-print-sheet {
+  --primary: oklch(0.488 0.207 264.376);
+  --primary-foreground: oklch(0.985 0.002 264);
+  --ring: oklch(0.488 0.207 264.376);
+}
+
 @media print {
   html:has(.portfolio-print-root),
   body:has(.portfolio-print-root) {
@@ -215,6 +221,12 @@
     color: #18181b !important;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
+  }
+
+  .portfolio-print-sheet {
+    --primary: oklch(0.488 0.207 264.376);
+    --primary-foreground: oklch(0.985 0.002 264);
+    --ring: oklch(0.488 0.207 264.376);
   }
 
   .portfolio-print-root a {

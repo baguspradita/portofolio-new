@@ -20,6 +20,7 @@ export default function PortfolioPdfPageView({ locale = DEFAULT_LOCALE }) {
       locale={activeLocale}
       ui={dict.portfolioPdf}
       langToggleUi={dict.languageToggle}
+      themeToggleUi={dict.themeToggle}
       fallbackLabels={dict.projects.fallbackLabels}
     />
   );

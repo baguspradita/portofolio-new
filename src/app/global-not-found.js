@@ -1,8 +1,9 @@
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import RootLayoutShell, { ROOT_LAYOUT_ICONS } from "@/components/RootLayoutShell";
 import { Button } from "@/components/ui/button";
-import { DEFAULT_LOCALE, localizePath } from "@/lib/i18n/config";
+import { DEFAULT_LOCALE, SITE_URL, localizePath } from "@/lib/i18n/config";
 import { getLocalizedContent } from "@/lib/i18n/content";
 import { getUiDictionary } from "@/lib/i18n/ui";
 import { ArrowLeft, ArrowRight } from "lucide-react";
@@ -11,25 +12,23 @@ const NOT_FOUND_LOCALE = DEFAULT_LOCALE;
 const notFoundMeta = getUiDictionary(NOT_FOUND_LOCALE).metadata.notFound;
 
 export const metadata = {
+  metadataBase: new URL(SITE_URL),
   title: notFoundMeta.title,
   description: notFoundMeta.description,
-  keywords: null,
-  alternates: null,
-  openGraph: null,
-  twitter: null,
+  icons: ROOT_LAYOUT_ICONS,
   robots: {
     index: false,
     follow: false,
   },
 };
 
-export default function NotFound() {
+export default function GlobalNotFound() {
   const content = getLocalizedContent(NOT_FOUND_LOCALE);
   const dict = getUiDictionary(NOT_FOUND_LOCALE);
   const ui = dict.notFound;
 
   return (
-    <>
+    <RootLayoutShell lang={NOT_FOUND_LOCALE}>
       <Navbar
         brandHandle={content.profile.brand_handle}
         locale={NOT_FOUND_LOCALE}
@@ -74,6 +73,6 @@ export default function NotFound() {
         socialLinks={content.socialLinks}
         locale={NOT_FOUND_LOCALE}
       />
-    </>
+    </RootLayoutShell>
   );
 }

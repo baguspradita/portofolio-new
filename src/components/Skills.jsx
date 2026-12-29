@@ -13,7 +13,7 @@ export default function Skills({ categories, locale = DEFAULT_LOCALE }) {
     : localizedCategories;
 
   return (
-    <section id="skills" className="py-12 md:py-20 bg-muted/30 border-t border-border">
+    <section id="skills" className="py-12 md:py-20 bg-muted/30 border-t border-border scroll-mt-20">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <ScrollReveal>
           <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-10">

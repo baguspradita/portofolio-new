@@ -6,6 +6,9 @@ const nextConfig = {
     unoptimized: true,
   },
   devIndicators: false,
+  experimental: {
+    globalNotFound: true,
+  },
 };
 
 export default nextConfig;

@@ -31,13 +31,14 @@ const VARIANT_STYLES = {
   pdf: {
     group: "border-zinc-500 dark:border-zinc-400 bg-white dark:bg-zinc-800",
     divider: "border-l border-zinc-500 dark:border-zinc-400",
-    active: "bg-blue-700 text-white dark:bg-blue-700 dark:text-white",
+    active:
+      "bg-primary text-primary-foreground dark:bg-primary dark:text-primary-foreground",
     inactive:
-      "bg-white text-zinc-700 hover:bg-zinc-50 active:bg-zinc-100 dark:bg-zinc-800 dark:text-zinc-200 dark:hover:bg-zinc-700 dark:active:bg-zinc-600 focus-visible:outline-blue-700 dark:focus-visible:outline-blue-400",
+      "bg-white text-zinc-700 hover:bg-zinc-50 active:bg-zinc-100 dark:bg-zinc-800 dark:text-zinc-200 dark:hover:bg-zinc-700 dark:active:bg-zinc-600 focus-visible:outline-ring",
     switching:
-      "bg-blue-50 text-blue-800 dark:bg-blue-950/60 dark:text-blue-200 focus-visible:outline-blue-700 dark:focus-visible:outline-blue-400 cursor-wait",
-    progressBar: "bg-blue-700 dark:bg-blue-400",
-    progressTrack: "bg-blue-700/20 dark:bg-blue-400/20",
+      "bg-primary/10 text-zinc-900 dark:bg-primary/15 dark:text-zinc-100 focus-visible:outline-ring cursor-wait",
+    progressBar: "bg-primary",
+    progressTrack: "bg-primary/20",
   },
 };
 

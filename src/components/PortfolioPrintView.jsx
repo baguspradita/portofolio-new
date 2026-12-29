@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import LanguageToggle from "@/components/LanguageToggle";
+import ThemeToggle from "@/components/ThemeToggle";
 import {
   EditorialProgressBar,
   HairlineSpinner,
@@ -42,13 +43,13 @@ const BASIC_EMAIL_PATTERN = /^[^\s@<>?]+@[^\s@<>?]+\.[^\s@<>?]+$/;
 const PORTFOLIO_ROUTE_PATTERN =
   /^\/(?:$|projects(?:\/|$)|experience(?:\/|$)|contact(?:\/|$)|portfolio-pdf(?:\/|$))/i;
 const DOCUMENT_LINK_CLASS =
-  "inline-flex items-center min-h-[44px] sm:min-h-0 print:min-h-0 py-1 sm:py-0 print:py-0 max-w-full min-w-0 [overflow-wrap:anywhere] text-blue-700 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 rounded-xs";
+  "inline-flex items-center min-h-[44px] lg:min-h-0 print:min-h-0 py-1 lg:py-0 print:py-0 max-w-full min-w-0 [overflow-wrap:anywhere] text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring rounded-xs";
 const PRESET_BUTTON_BASE_CLASS =
   "min-h-[44px] lg:min-h-9 px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px]";
 const PRESET_BUTTON_ACTIVE_CLASS =
-  "bg-blue-700 text-white hover:bg-blue-800 active:bg-blue-900 focus-visible:outline-white";
+  "bg-primary text-primary-foreground hover:bg-primary/90 active:bg-[color-mix(in_oklab,var(--primary),black_18%)] dark:hover:bg-primary/90 dark:active:bg-[color-mix(in_oklab,var(--primary),white_15%)] focus-visible:outline-primary-foreground";
 const PRESET_BUTTON_INACTIVE_CLASS =
-  "bg-white text-zinc-700 hover:bg-zinc-50 active:bg-zinc-100 dark:bg-zinc-800 dark:text-zinc-200 dark:hover:bg-zinc-700 dark:active:bg-zinc-600 focus-visible:outline-blue-700 dark:focus-visible:outline-blue-400";
+  "bg-white text-zinc-700 hover:bg-zinc-50 active:bg-zinc-100 dark:bg-zinc-800 dark:text-zinc-200 dark:hover:bg-zinc-700 dark:active:bg-zinc-600 focus-visible:outline-ring";
 
 function toAbsolutePortfolioUrl(path = "", locale = DEFAULT_LOCALE) {
   const activeLocale = normalizeLocale(locale);
@@ -264,8 +265,8 @@ function PrintThumbnail({ mediaUrl, alt, loadingText, errorText }) {
           <EditorialProgressBar
             active={status === "loading"}
             className="w-16"
-            barClassName="bg-blue-700"
-            trackClassName="bg-blue-700/15"
+            barClassName="bg-primary"
+            trackClassName="bg-primary/15"
           />
           <span className="sr-only">
             {status === "loading" ? loadingText : ""}
@@ -275,7 +276,7 @@ function PrintThumbnail({ mediaUrl, alt, loadingText, errorText }) {
 
       {status === "error" ? (
         <div className="print:hidden absolute inset-0 flex items-center justify-center bg-zinc-50 p-2 text-center">
-          <span className="text-[11px] font-medium leading-snug text-zinc-600">
+          <span className="text-xs font-medium leading-snug text-zinc-600">
             {errorText}
           </span>
         </div>
@@ -304,10 +305,10 @@ function PrintSectionHeading({ index, title, countLabel, rightSlot }) {
   return (
     <div className="print-keep-with-next break-after-avoid flex flex-wrap items-baseline justify-between gap-2">
       <div className="flex items-baseline gap-2 min-w-0">
-        <span className="font-mono text-xs print:text-[10.5px] font-semibold text-blue-700 shrink-0">
+        <span className="font-mono text-xs print:text-[10.5px] font-semibold text-primary shrink-0">
           {index}
         </span>
-        <h2 className="text-base sm:text-lg print:text-[13.5px] font-bold tracking-tight text-zinc-900">
+        <h2 className="text-lg print:text-[13.5px] font-bold tracking-tight text-zinc-900">
           {title}
         </h2>
         {countLabel && (
@@ -359,10 +360,10 @@ function ProjectPrintCard({
     <article className="border border-zinc-200 rounded-md p-4 print:p-3.5 break-inside-avoid print-avoid-break">
       <header className="flex flex-col sm:flex-row print:flex-row sm:items-start print:items-start sm:justify-between print:justify-between gap-1.5 sm:gap-3 print:gap-3 pb-2 print:pb-1.5 border-b border-zinc-200/80">
         <div className="min-w-0">
-          <p className="font-mono text-xs print:text-[10px] font-medium text-blue-700">
+          <p className="font-mono text-xs print:text-[10px] font-medium text-primary">
             {metaLine}
           </p>
-          <h3 className="text-sm sm:text-[15px] print:text-[12.5px] font-semibold leading-snug text-zinc-900 mt-0.5">
+          <h3 className="text-base print:text-[12.5px] font-semibold leading-snug text-zinc-900 mt-0.5">
             {project?.title}
           </h3>
         </div>
@@ -418,7 +419,7 @@ function ProjectPrintCard({
       </div>
 
       {highlights.length > 0 && (
-        <ul className="mt-2 print:mt-1.5 space-y-1 print:space-y-0.5 text-xs sm:text-[13px] print:text-[10px] leading-relaxed print:leading-[1.38] text-zinc-700 list-disc pl-4 marker:text-blue-600">
+        <ul className="mt-2 print:mt-1.5 space-y-1 print:space-y-0.5 text-sm sm:text-[0.8125rem] print:text-[10px] leading-relaxed print:leading-[1.38] text-zinc-700 list-disc pl-4 marker:text-primary">
           {highlights.map((item, idx) => (
             <li key={`${idx}-${item}`}>{item}</li>
           ))}
@@ -459,10 +460,7 @@ function ProjectPrintCard({
                     className={DOCUMENT_LINK_CLASS}
                   >
                     <span>
-                      {labelPrefix}:{" "}
-                      <span className="font-mono">
-                        {formatDisplayUrl(repo.url)}
-                      </span>
+                      {labelPrefix}: {formatDisplayUrl(repo.url)}
                     </span>
                   </a>
                 );
@@ -475,10 +473,7 @@ function ProjectPrintCard({
                   className={DOCUMENT_LINK_CLASS}
                 >
                   <span>
-                    {demoLink.label}:{" "}
-                    <span className="font-mono">
-                      {formatDisplayUrl(demoLink.url)}
-                    </span>
+                    {demoLink.label}: {formatDisplayUrl(demoLink.url)}
                   </span>
                 </a>
               )}
@@ -501,6 +496,7 @@ export default function PortfolioPrintView({
   locale = DEFAULT_LOCALE,
   ui,
   langToggleUi,
+  themeToggleUi,
   fallbackLabels,
 }) {
   const [preset, setPreset] = useState("curated");
@@ -594,14 +590,14 @@ export default function PortfolioPrintView({
 
   return (
     <div className="portfolio-print-root min-h-screen bg-zinc-100 dark:bg-zinc-950 print:min-h-0 print:bg-white">
-      <header className="sticky top-0 z-30 border-b border-zinc-200 bg-white/95 backdrop-blur text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900/95 dark:text-zinc-100 print:hidden">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6 py-2.5">
+      <header className="md:sticky md:top-0 z-30 border-b border-zinc-200 bg-white/95 backdrop-blur text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900/95 dark:text-zinc-100 print:hidden">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 py-2.5 sm:py-3">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
               <nav aria-label={pdfUi.breadcrumbAriaLabel} className="shrink-0">
                 <Link
                   href={homePath}
-                  className="inline-flex items-center gap-1.5 min-h-[44px] lg:min-h-9 px-2.5 py-1.5 rounded-md border border-zinc-500 bg-white text-xs font-medium text-zinc-800 hover:bg-zinc-50 hover:text-blue-700 active:bg-zinc-100 dark:border-zinc-400 dark:bg-zinc-800 dark:text-zinc-100 dark:hover:bg-zinc-700 dark:hover:text-blue-300 dark:active:bg-zinc-600 dark:active:text-zinc-100 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:focus-visible:outline-blue-400"
+                  className="inline-flex items-center gap-1.5 min-h-[44px] lg:min-h-9 px-2.5 py-1.5 rounded-md border border-zinc-500 bg-white text-xs font-medium text-zinc-800 hover:bg-zinc-50 hover:text-primary active:bg-zinc-100 dark:border-zinc-400 dark:bg-zinc-800 dark:text-zinc-100 dark:hover:bg-zinc-700 dark:hover:text-zinc-100 dark:active:bg-zinc-600 dark:active:text-zinc-100 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                 >
                   <ArrowLeft className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   <span>{pdfUi.backToPortfolio}</span>
@@ -617,6 +613,12 @@ export default function PortfolioPrintView({
                 locale={activeLocale}
                 variant="pdf"
                 ui={langToggleUi}
+              />
+
+              <ThemeToggle
+                locale={activeLocale}
+                ui={themeToggleUi}
+                className="min-h-[44px] min-w-[44px] lg:min-h-9 lg:min-w-9 border border-zinc-500 dark:border-zinc-500 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               />
 
               <div
@@ -652,14 +654,14 @@ export default function PortfolioPrintView({
                 </button>
               </div>
 
-              <label className="inline-flex items-center gap-2 min-h-[44px] lg:min-h-9 px-3 py-1.5 rounded-md border border-zinc-500 bg-white text-xs font-medium text-zinc-800 cursor-pointer hover:bg-zinc-100 active:bg-zinc-200 dark:border-zinc-400 dark:bg-zinc-800 dark:text-zinc-100 dark:hover:bg-zinc-700 dark:active:bg-zinc-600 transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-blue-700 dark:has-[:focus-visible]:ring-blue-400 select-none">
+              <label className="inline-flex items-center gap-2 min-h-[44px] lg:min-h-9 px-3 py-1.5 rounded-md border border-zinc-500 bg-white text-xs font-medium text-zinc-800 cursor-pointer hover:bg-zinc-100 active:bg-zinc-200 dark:border-zinc-400 dark:bg-zinc-800 dark:text-zinc-100 dark:hover:bg-zinc-700 dark:active:bg-zinc-600 transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring select-none">
                 <input
                   type="checkbox"
                   checked={includeScreenshots}
                   onChange={(event) =>
                     setIncludeScreenshots(event.target.checked)
                   }
-                  className="h-4 w-4 accent-blue-700 rounded cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:focus-visible:outline-blue-400"
+                  className="h-4 w-4 accent-primary rounded cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                 />
                 <span>{pdfUi.includeScreenshots}</span>
               </label>
@@ -669,7 +671,7 @@ export default function PortfolioPrintView({
                 onClick={handlePrint}
                 disabled={isPreparingPrint}
                 aria-busy={isPreparingPrint}
-                className="inline-flex items-center gap-1.5 min-h-[44px] lg:min-h-9 px-3.5 py-1.5 rounded-md bg-blue-700 hover:bg-blue-800 active:bg-blue-900 disabled:opacity-70 disabled:hover:bg-blue-700 disabled:cursor-not-allowed text-white text-xs font-semibold transition-[background-color,color,opacity] duration-200 ease-out motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 dark:focus-visible:outline-blue-400"
+                className="inline-flex items-center gap-1.5 min-h-[44px] lg:min-h-9 px-3.5 py-1.5 rounded-md bg-primary hover:bg-primary/90 active:bg-[color-mix(in_oklab,var(--primary),black_18%)] dark:hover:bg-primary/90 dark:active:bg-[color-mix(in_oklab,var(--primary),white_15%)] disabled:opacity-70 disabled:hover:bg-primary dark:disabled:hover:bg-primary disabled:cursor-not-allowed text-primary-foreground text-xs font-semibold transition-[background-color,color,opacity] duration-200 ease-out motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               >
                 {isPreparingPrint ? (
                   <HairlineSpinner
@@ -713,21 +715,23 @@ export default function PortfolioPrintView({
       </header>
 
       <div className="py-6 px-3 sm:px-6 print:p-0 print:m-0">
-        <div className="mx-auto max-w-[210mm] bg-white text-zinc-900 border border-zinc-300 shadow-sm px-[13mm] py-[11mm] print:max-w-none print:w-full print:border-0 print:shadow-none print:p-0">
+        <div className="portfolio-print-sheet mx-auto max-w-[210mm] bg-white text-zinc-900 border border-zinc-300 shadow-sm px-5 py-6 sm:px-8 sm:py-8 md:px-[13mm] md:py-[11mm] print:max-w-none print:w-full print:border-0 print:shadow-none print:p-0">
           <main id="main-content" ref={sheetMainRef}>
             <section className="pb-4 border-b border-zinc-200 break-inside-avoid print-avoid-break">
-              <div className="grid grid-cols-1 sm:grid-cols-12 print:grid-cols-12 gap-4 items-start">
-                <div className="sm:col-span-7 print:col-span-7 min-w-0 space-y-1.5">
-                  <h1 className="text-2xl sm:text-[26px] print:text-[22px] font-bold tracking-tight leading-tight text-zinc-900">
+              <div className="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_300px] print:grid-cols-12 gap-4 items-start">
+                <div className="print:col-span-7 min-w-0 space-y-1.5">
+                  <h1 className="text-2xl sm:text-[1.625rem] print:text-[22px] font-bold tracking-tight leading-tight text-zinc-900">
                     {fullName}
                   </h1>
-                  <p className="text-sm sm:text-base print:text-[12.5px] font-semibold text-blue-700">
+                  <p className="text-sm sm:text-base print:text-[12.5px] font-semibold text-primary">
                     {roleTitle}
                   </p>
-                  <p className="font-sans text-xs print:text-[10px] text-zinc-600 flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                  <p className="font-sans text-xs print:text-[10px] text-zinc-600 flex flex-col items-start gap-0.5 print:flex-row print:items-center print:gap-x-2">
                     {location && <span>{location}</span>}
                     {location && availabilityText && (
-                      <span aria-hidden="true">·</span>
+                      <span aria-hidden="true" className="hidden print:inline">
+                        ·
+                      </span>
                     )}
                     {availabilityText && (
                       <span className="inline-flex items-center gap-1.5 text-zinc-800">
@@ -741,14 +745,9 @@ export default function PortfolioPrintView({
                       </span>
                     )}
                   </p>
-                  {aboutBio1 && (
-                    <p className="text-sm print:text-[11px] leading-relaxed print:leading-[1.5] text-zinc-700 pt-0.5">
-                      {aboutBio1}
-                    </p>
-                  )}
                 </div>
 
-                <div className="sm:col-span-5 print:col-span-5 min-w-0 border-l-2 border-blue-600 pl-3.5">
+                <div className="print:col-span-5 min-w-0 border-l-2 border-primary pl-3.5">
                   <dl className="space-y-1 sm:space-y-1.5 print:space-y-1.5 text-xs print:text-[10.5px]">
                     <div className="grid grid-cols-[64px_1fr] print:grid-cols-[56px_1fr] gap-2 items-baseline">
                       <dt className="font-sans text-xs print:text-[9.5px] font-medium text-zinc-600">
@@ -759,7 +758,7 @@ export default function PortfolioPrintView({
                           href={portfolioHomeUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className={`${DOCUMENT_LINK_CLASS} font-mono text-xs print:text-[10px] font-medium break-all`}
+                          className={`${DOCUMENT_LINK_CLASS} font-sans text-xs print:text-[10px] font-medium`}
                         >
                           {portfolioDisplayHost}
                         </a>
@@ -778,7 +777,7 @@ export default function PortfolioPrintView({
                             href={social.href}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className={`${DOCUMENT_LINK_CLASS} font-mono text-xs print:text-[10px] font-medium break-all`}
+                            className={`${DOCUMENT_LINK_CLASS} font-sans text-xs print:text-[10px] font-medium`}
                           >
                             {social.display}
                           </a>
@@ -793,7 +792,7 @@ export default function PortfolioPrintView({
                         <dd className="min-w-0">
                           <a
                             href={`mailto:${contactEmail}`}
-                            className={`${DOCUMENT_LINK_CLASS} font-mono text-xs print:text-[10px] font-medium break-all`}
+                            className={`${DOCUMENT_LINK_CLASS} font-sans text-xs print:text-[10px] font-medium`}
                           >
                             {contactEmail}
                           </a>
@@ -803,6 +802,11 @@ export default function PortfolioPrintView({
                   </dl>
                 </div>
               </div>
+              {aboutBio1 && (
+                <p className="mt-3.5 pt-3 border-t border-zinc-200/80 print:mt-2.5 print:pt-2.5 text-sm print:text-[11px] leading-relaxed print:leading-[1.5] text-zinc-700 text-left md:text-justify print:text-justify hyphens-auto">
+                  {aboutBio1}
+                </p>
+              )}
             </section>
 
             <section className="py-4 print:py-3.5 border-b border-zinc-200 break-inside-avoid print-avoid-break">
@@ -852,10 +856,10 @@ export default function PortfolioPrintView({
                     >
                       <div className="flex flex-col sm:flex-row print:flex-row sm:items-start print:items-start sm:justify-between print:justify-between gap-1 sm:gap-4 print:gap-4">
                         <div className="min-w-0">
-                          <h3 className="text-sm sm:text-[15px] print:text-[12px] font-semibold text-zinc-900 leading-snug">
+                          <h3 className="text-base print:text-[12px] font-semibold text-zinc-900 leading-snug">
                             {work?.role}
                           </h3>
-                          <p className="text-xs sm:text-sm print:text-[11px] font-medium text-blue-700">
+                          <p className="text-xs sm:text-sm print:text-[11px] font-medium text-primary">
                             {work?.organization}
                           </p>
                         </div>
@@ -868,7 +872,7 @@ export default function PortfolioPrintView({
                       </div>
 
                       {summaryList.length > 0 && (
-                        <ul className="mt-2 print:mt-1.5 space-y-1.5 print:space-y-1 text-xs sm:text-sm print:text-[10.5px] leading-relaxed print:leading-[1.45] text-zinc-700 list-disc pl-4 marker:text-blue-600">
+                        <ul className="mt-2 print:mt-1.5 space-y-1.5 print:space-y-1 text-xs sm:text-sm print:text-[10.5px] leading-relaxed print:leading-[1.45] text-zinc-700 list-disc pl-4 marker:text-primary">
                           {summaryList.map((bullet, bIdx) => (
                             <li key={`${bIdx}-${bullet}`}>{bullet}</li>
                           ))}
@@ -915,8 +919,7 @@ export default function PortfolioPrintView({
                     className={`${DOCUMENT_LINK_CLASS} font-sans text-xs print:text-[10px] font-medium`}
                   >
                     <span>
-                      {pdfUi.fullCatalogLabel}{" "}
-                      <span className="font-mono">{catalogUrl}</span>
+                      {pdfUi.fullCatalogLabel} {catalogUrl}
                     </span>
                   </a>
                 }
@@ -940,7 +943,7 @@ export default function PortfolioPrintView({
                     <button
                       type="button"
                       onClick={() => setPreset("all")}
-                      className="mt-3 inline-flex items-center min-h-[44px] lg:min-h-9 px-3 py-1.5 rounded-md border border-zinc-500 bg-white text-xs font-medium text-zinc-800 hover:bg-zinc-50 hover:text-blue-700 active:bg-zinc-100 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 print:hidden"
+                      className="mt-3 inline-flex items-center min-h-[44px] lg:min-h-9 px-3 py-1.5 rounded-md border border-zinc-500 bg-white text-xs font-medium text-zinc-800 hover:bg-zinc-50 hover:text-primary active:bg-zinc-100 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring print:hidden"
                     >
                       {formatTemplate(pdfUi.presetAllTemplate, {
                         count: publishedProjects.length,
@@ -949,7 +952,7 @@ export default function PortfolioPrintView({
                   ) : (
                     <Link
                       href={homePath}
-                      className="mt-3 inline-flex items-center gap-1.5 min-h-[44px] lg:min-h-9 px-3 py-1.5 rounded-md border border-zinc-500 bg-white text-xs font-medium text-zinc-800 hover:bg-zinc-50 hover:text-blue-700 active:bg-zinc-100 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 print:hidden"
+                      className="mt-3 inline-flex items-center gap-1.5 min-h-[44px] lg:min-h-9 px-3 py-1.5 rounded-md border border-zinc-500 bg-white text-xs font-medium text-zinc-800 hover:bg-zinc-50 hover:text-primary active:bg-zinc-100 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring print:hidden"
                     >
                       <ArrowLeft
                         className="h-3.5 w-3.5 shrink-0"
@@ -984,7 +987,7 @@ export default function PortfolioPrintView({
               />
               <div className="mt-2.5 print:mt-2 grid grid-cols-1 sm:grid-cols-2 print:grid-cols-2 gap-4 print:gap-3.5 items-start">
                 <div className="min-w-0 space-y-2 print:space-y-1.5">
-                  <h3 className="font-sans text-xs sm:text-[13px] print:text-[10.5px] font-semibold text-zinc-900">
+                  <h3 className="font-sans text-[0.9375rem] print:text-[10.5px] font-semibold text-zinc-900">
                     {sectionsUi.educationSubheading}
                   </h3>
                   <div className="divide-y divide-zinc-200 border-y border-zinc-200">
@@ -993,10 +996,10 @@ export default function PortfolioPrintView({
                         key={edu?.id ?? `edu-${idx}`}
                         className="py-2.5 print:py-2 break-inside-avoid print-avoid-break space-y-0.5"
                       >
-                        <h4 className="text-xs sm:text-sm print:text-[11px] font-semibold text-zinc-900 leading-snug">
+                        <h4 className="text-sm print:text-[11px] font-semibold text-zinc-900 leading-snug">
                           {edu?.degree}
                         </h4>
-                        <p className="text-xs print:text-[10px] font-medium text-blue-700">
+                        <p className="text-xs print:text-[10px] font-medium text-primary">
                           {edu?.institution}
                         </p>
                         {(edu?.period || edu?.location) && (
@@ -1007,7 +1010,7 @@ export default function PortfolioPrintView({
                           </p>
                         )}
                         {edu?.details && (
-                          <p className="text-xs sm:text-[13px] print:text-[10px] leading-relaxed print:leading-[1.38] text-zinc-700 pt-0.5">
+                          <p className="text-sm sm:text-[0.8125rem] print:text-[10px] leading-relaxed print:leading-[1.38] text-zinc-700 pt-0.5">
                             {edu.details}
                           </p>
                         )}
@@ -1017,7 +1020,7 @@ export default function PortfolioPrintView({
                 </div>
 
                 <div className="min-w-0 space-y-2 print:space-y-1.5">
-                  <h3 className="font-sans text-xs sm:text-[13px] print:text-[10.5px] font-semibold text-zinc-900">
+                  <h3 className="font-sans text-[0.9375rem] print:text-[10.5px] font-semibold text-zinc-900">
                     {sectionsUi.certificationsSubheading}
                   </h3>
                   <div className="divide-y divide-zinc-200 border-y border-zinc-200">
@@ -1031,10 +1034,10 @@ export default function PortfolioPrintView({
                           key={cert?.id ?? `cert-${idx}`}
                           className="py-2.5 print:py-2 break-inside-avoid print-avoid-break space-y-0.5"
                         >
-                          <h4 className="text-xs sm:text-sm print:text-[11px] font-semibold text-zinc-900 leading-snug">
+                          <h4 className="text-sm print:text-[11px] font-semibold text-zinc-900 leading-snug">
                             {cert?.title}
                           </h4>
-                          <p className="text-xs print:text-[10px] font-medium text-blue-700">
+                          <p className="text-xs print:text-[10px] font-medium text-primary">
                             {[cert?.issuer, cert?.period]
                               .filter(Boolean)
                               .join(" · ")}
@@ -1045,7 +1048,7 @@ export default function PortfolioPrintView({
                             </p>
                           )}
                           {cert?.description && (
-                            <p className="text-xs sm:text-[13px] print:text-[10px] leading-relaxed print:leading-[1.38] text-zinc-700 pt-0.5">
+                            <p className="text-sm sm:text-[0.8125rem] print:text-[10px] leading-relaxed print:leading-[1.38] text-zinc-700 pt-0.5">
                               {cert.description}
                             </p>
                           )}
@@ -1082,7 +1085,7 @@ export default function PortfolioPrintView({
                 href={portfolioHomeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`${DOCUMENT_LINK_CLASS} font-mono sm:whitespace-nowrap print:whitespace-nowrap`}
+                className={`${DOCUMENT_LINK_CLASS} font-sans sm:whitespace-nowrap print:whitespace-nowrap`}
               >
                 {portfolioHomeUrl}
               </a>
