@@ -30,10 +30,10 @@ import {
 import { ArrowLeft, Printer } from "lucide-react";
 
 const CURATED_PROJECT_SLUGS = [
+  "bagita-pos",
   "simagang-sleman",
   "e-retribusi-diskominfo-sleman",
   "e-stunting-diskominfo-sleman",
-  "muhi-library",
 ];
 const MAX_CURATED_PROJECTS = 4;
 const MAX_HIGHLIGHTS_PER_PROJECT = 3;

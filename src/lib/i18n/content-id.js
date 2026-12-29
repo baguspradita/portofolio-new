@@ -51,6 +51,22 @@ export const contentId = {
     },
   },
   projects: {
+    "bagita-pos": {
+      title: "bagitaPOS: Sistem Kasir (POS) & Back-Office untuk UMKM Indonesia",
+      role: "Pengembang Mandiri",
+      problem:
+        "Banyak UMKM masih mengandalkan pencatatan kasir manual, pembayaran QRIS statis tanpa nominal otomatis, pengelolaan stok yang rawan selisih, serta sistem terpisah saat berkembang dari satu toko ke banyak cabang.",
+      solution:
+        "Membangun platform POS dan back-office berbasis Next.js 16 dan MySQL 8 yang mendukung mode privat satu toko maupun multi-outlet/SaaS dalam satu codebase, dilengkapi konversi QRIS Dinamis EMVCo lokal, buku besar stok append-only, penguncian transaksi MySQL FOR UPDATE, rekonsiliasi shift, dan penyimpanan media WebP hibrida lokal/S3.",
+      description:
+        "Sistem Point of Sale dan back-office full-stack untuk UMKM Indonesia berbasis Next.js 16, React 19, TypeScript, Drizzle ORM, dan MySQL 8 yang mencakup struk thermal, QRIS Dinamis EMVCo, stock ledger, kontrol shift, audit diff, dan penyimpanan media S3 hibrida.",
+      highlights: [
+        "Kasir POS responsif dengan pencarian nama/SKU/barcode (F2, /, Ctrl+K), kuantitas desimal, pintasan bayar (F4), dan cetak struk thermal 58mm/80mm pada 12 halaman App Router dan 31 endpoint API.",
+        "Konverter lokal QRIS Statis ke QRIS Dinamis EMVCo (tag 01=12, 54, dan CRC-16/CCITT-FALSE tag 63) dengan auto-decode gambar dan fallback aman tanpa biaya payment gateway maupun webhook.",
+        "Mutasi stok berbasis buku besar append-only (stock_ledger), auto-SKU prefix kategori terkunci atomik, buka/tutup shift dengan selisih kas, void khusus pemilik dengan pengembalian stok otomatis, serta log audit before/after.",
+        "RBAC (owner/cashier), cookie sesi HttpOnly (user_sessions), rate-limit login, proteksi CSRF same-origin, idempotensi checkout, optimasi Sharp WebP lokal/S3 (R2/B2/MinIO/AWS), GET /api/health, 19 file uji Vitest, dan GitHub Actions CI.",
+      ],
+    },
     "muhi-library": {
       title: "Muhi Library: Automated Lending & Fine Management System",
       role: "Solo Developer",
